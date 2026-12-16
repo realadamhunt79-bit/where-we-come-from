@@ -8,14 +8,14 @@ GG = lambda n: "great-" * n + "grand"
 # Each chapter: id, side, year (for the era dial), era label, kicker, title, sub, img, caption,
 # paragraphs, links [(label, url)], places [place ids], ornament key, facts [(big, small)]
 CHAPTERS = [
- dict(id="peter-margaret", photos=[('f_pm_children.jpg', "Peter and Margaret with their children, Jim (Hector's Pops) and Judith"), ('f_pm_special.jpg', 'Peter and Margaret, dressed for a special day'), ('f_pm_ritz.jpg', 'At the Ritz for their diamond wedding anniversary'), ('f_pm_smiles.jpg', 'Margaret and Peter, all smiles'), ('f_pm_dayout.jpg', 'A family day out with Margaret and Peter'), ('f_pm_grandchild.jpg', 'Margaret with a new grandchild')], side="leech", year=1955, era="Post-war Britain", kicker="Hector's great-grandparents",
-  title="The bank manager and his nurse", sub="Peter Leech and Margaret Stubbs", img="ventnor.jpg",
-  caption="The hospital on the Undercliff at Ventnor, Isle of Wight: beds out on the balconies, where Peter was a patient and Margaret was his nurse",
+ dict(id="peter-margaret", photos=[('f_pm_children.jpg', "Peter and Maggie with their children, Jim (Hector's Pops) and Judith"), ('f_pm_special.jpg', 'Peter and Maggie, dressed for a special day'), ('f_pm_ritz.jpg', 'At the Ritz for their diamond wedding anniversary'), ('f_pm_smiles.jpg', 'Maggie and Peter, all smiles'), ('f_pm_dayout.jpg', 'A family day out with Maggie and Peter'), ('f_pm_grandchild.jpg', 'Maggie with a new grandchild')], side="leech", year=1955, era="Post-war Britain", kicker="Hector's great-grandparents",
+  title="The bank manager and his nurse", sub="Peter Leech and Maggie Stubbs", img="ventnor.jpg",
+  caption="The hospital on the Undercliff at Ventnor, Isle of Wight: beds out on the balconies, where Peter was a patient and Maggie was his nurse",
   body=[
-   "Peter Leech (Hector's great-grandfather) was a Sutton boy, born in the spring of 1928. Margaret Stubbs (Hector's great-grandmother) grew up across the Mersey from Liverpool, in Wallasey. Their two worlds might never have touched. They met on the Isle of Wight.",
+   "Peter Leech (Hector's great-grandfather) was a Sutton boy, born in the spring of 1928. Maggie Stubbs (Hector's great-grandmother) grew up across the Mersey from Liverpool, in Wallasey. Their two worlds might never have touched. They met on the Isle of Wight.",
    "As a young man Peter fell ill with tuberculosis and was sent to the [[Royal National Hospital for Diseases of the Chest|" + W("Royal_National_Hospital_for_Diseases_of_the_Chest") + "]] at Ventnor. It was a remarkable place: a line of buildings [[more than a quarter of a mile long|https://artsandculture.google.com/asset/the-royal-national-hospital-ventnor-isle-of-wight-b-quinlan-aerofilms-ltd/-AEfIt58GaEUMg]] on the island's sheltered south coast, where every patient had a bedroom of his own looking out to sea. The cure was rest, fresh air and time. [[Patients stayed for months|https://wellcomelibrary.org/moh/report/b18237745/117]], and were allowed up for a few hours a day only as they mended.",
-   "Margaret was one of his nurses. She had come down from Wallasey to work there, at a time when [[nurses for chest wards were hard to find|https://wellcomelibrary.org/moh/report/b19787078/19]], because so many people were frightened of catching TB. Peter got better. They were married in Wallasey at the end of 1955 and made their home in Sutton.",
-   "Peter spent his working life in banking and became a bank manager. He joined before there was any such thing as NatWest: [[National Westminster Bank|" + W("National_Westminster_Bank") + "]] was made out of older banks and [[opened its doors on 1 January 1970|https://www.natwestgroup.com/heritage/companies/national-westminster-bank-plc.html]], so one New Year's morning he went to work and found a new name over the door. A branch manager then was somebody in his town, the man people came to for advice, who knew their families and decided whether to lend. Peter was proud of the local businesses he helped to get going, and some of the people he lent to became firm friends of his and Margaret's for the rest of their lives.",
+   "Maggie was one of his nurses. She had come down from Wallasey to work there, at a time when [[nurses for chest wards were hard to find|https://wellcomelibrary.org/moh/report/b19787078/19]], because so many people were frightened of catching TB. Peter got better. They were married in Wallasey at the end of 1955 and made their home in Sutton.",
+   "Peter spent his working life in banking and became a bank manager. He joined before there was any such thing as NatWest: [[National Westminster Bank|" + W("National_Westminster_Bank") + "]] was made out of older banks and [[opened its doors on 1 January 1970|https://www.natwestgroup.com/heritage/companies/national-westminster-bank-plc.html]], so one New Year's morning he went to work and found a new name over the door. A branch manager then was somebody in his town, the man people came to for advice, who knew their families and decided whether to lend. Peter was proud of the local businesses he helped to get going, and some of the people he lent to became firm friends of his and Maggie's for the rest of their lives.",
    "Maggie, as everyone called her, became head teacher of the local school, St Dunstan's. She was known for her eloquence and her wonderful schoolmarm manner: the girl from Merseyside had grown up to be a picture of English gentlewomanliness.",
    "She lived into her nineties. Their son Jim is Hector's grandfather, his Pops."],
   links=[("Ventnor Botanic Garden, where the hospital stood", W("Ventnor_Botanic_Garden")), ("Tuberculosis in Britain", W("History_of_tuberculosis"))],
@@ -23,30 +23,30 @@ CHAPTERS = [
   facts=[("1955", "married in Wallasey"), ("¼ mile", "of hospital on the cliff"), ("1 Jan 1970", "NatWest opens its doors")]),
 
  dict(id="wallasey", side="leech", year=1927, era="Between the wars", kicker="Hector's great-great-grandparents",
-  title="The girl from Wallasey", sub="Harold Stubbs and Alice Verdin, Margaret's parents", img="wallasey.jpg",
-  caption="New Brighton, at the tip of Wallasey, where Margaret grew up looking across the river at Liverpool",
+  title="The girl from Wallasey", sub="Harold Stubbs and Alice Verdin, Maggie's parents", img="wallasey.jpg",
+  caption="New Brighton, at the tip of Wallasey, where Maggie grew up looking across the river at Liverpool",
   body=[
-   "Margaret Anna Stubbs was born on 14 October 1927, the only child of Harold Stubbs, a clerk, and Alice Verdin (Hector's great-great-grandparents). They had married at Christ Church, Claughton, in Birkenhead in June 1920.",
+   "Maggie Anna Stubbs was born on 14 October 1927, the only child of Harold Stubbs, a clerk, and Alice Verdin (Hector's great-great-grandparents). They had married at Christ Church, Claughton, in Birkenhead in June 1920.",
    "Harold was born in Stafford in 1890, and Stafford was his middle name. That was no coincidence: in this family a child's middle name was the place where they were born, a custom that has come all the way down to Hector. At twenty Harold was [[a clerk in a manufacturer's office|https://www.familysearch.org/ark:/61903/1:1:XW3F-3VD]] on the edge of Chester. Alice was born in Birkenhead in 1892, a boatman's daughter, and at nineteen she was [[a typist for a soap manufacturer|https://www.familysearch.org/ark:/61903/1:1:XW3V-LG8]]. The great soap works at [[Port Sunlight|" + W("Port_Sunlight") + "]], with its model village for the workers, was three miles from her door. Typing was a step up for a boatman's daughter: clean, skilled work in an office, though most firms expected a woman to leave when she married.",
-   "Margaret grew up in Wallasey, looking across the river at Liverpool. At the tip of the town was [[New Brighton|" + W("New_Brighton,_Merseyside") + "]], one of the busiest seaside resorts in the north, with its pier, its ballroom and its fairground, and when she was six one of the biggest open-air swimming pools in the world opened on the promenade.",
-   "She was eleven when the war came. Wallasey had docks of its own and Liverpool was just over the water, and in 1940 and 1941 the bombs fell on both. Her mother died in 1947, when Margaret was nineteen, and her father in 1952, at home in Dawlish Road. Margaret, still in her twenties, settled his affairs. Soon afterwards she went south to nurse on the Isle of Wight."],
+   "Maggie grew up in Wallasey, looking across the river at Liverpool. At the tip of the town was [[New Brighton|" + W("New_Brighton,_Merseyside") + "]], one of the busiest seaside resorts in the north, with its pier, its ballroom and its fairground, and when she was six one of the biggest open-air swimming pools in the world opened on the promenade.",
+   "She was eleven when the war came. Wallasey had docks of its own and Liverpool was just over the water, and in 1940 and 1941 the bombs fell on both. Her mother died in 1947, when Maggie was nineteen, and her father in 1952, at home in Dawlish Road. Maggie, still in her twenties, settled his affairs. Soon afterwards she went south to nurse on the Isle of Wight."],
   links=[("New Brighton Lido", W("New_Brighton_Lido")), ("The Liverpool Blitz", W("Liverpool_Blitz"))],
-  places=["wallasey", "birkenhead", "portsunlight"], orn="waves", facts=[("1927", "Margaret is born"), ("3 miles", "to the soap works"), ("1934", "the great lido opens")]),
+  places=["wallasey", "birkenhead", "portsunlight"], orn="waves", facts=[("1927", "Maggie is born"), ("3 miles", "to the soap works"), ("1934", "the great lido opens")]),
 
  dict(id="verdin", side="leech", year=1871, era="Victorian Cheshire", kicker="Hector's great-great-great-grandparents and beyond",
   title="The boatmen of the River Weaver", sub="The Verdins of Northwich and Birkenhead, 1764 to 1912", img="weaver.jpg",
   caption="A salt barge on the River Weaver: Hector's great-great-great-great-grandparents were crammed aboard one to be counted on census night, 1871",
   body=[
-   "For a hundred and fifty years Margaret's mother's family, the Verdins, worked the rivers of Cheshire, sailing barges loaded with salt.",
+   "For a hundred and fifty years Maggie's mother's family, the Verdins, worked the rivers of Cheshire, sailing barges loaded with salt.",
    "The first we know of is Theobald Verdon, who married Mary Broome in Liverpool on New Year's Eve 1764. A year later their son John was baptised at Witton, beside Northwich, and [[the register gives Theobald's trade: flatman|https://www.familysearch.org/ark:/61903/1:1:NCCP-ZPJ]].",
    "A flat was the lorry of its day, a broad sailing barge [[about seventy feet long|https://citizan.org.uk/blog/2020/May/20/work-horse-mersey/]] with a flat bottom, so that it could sit on the mud at low tide and float off again. Under Northwich lie thick beds of salt left by an ancient sea. Men boiled it out of brine in huge iron pans, and the flats carried it down the [[River Weaver|" + W("River_Weaver") + "]] and the Mersey to the ships at Liverpool, coming back with coal for the fires.",
    "In the census of 1871 John Verdin (Hector's great-great-great-great-grandfather), aged 32, [[is written down as a captain|https://www.familysearch.org/ark:/61903/1:1:VBNF-ZPF]]. With him are Elizabeth, “Captain's Wife”, and their little boys, William, 6, and John, 5. No street is given, and no wonder: the whole family were crammed aboard their boat that night, squeezed into the little cabin at the stern with its stove, its bunks and its lockers for clothes. The boys would have known the ropes before they could read.",
-   "Six-year-old William grew up to be Margaret's grandfather (Hector's great-great-great-grandfather). He settled in Birkenhead, married a bricklayer's daughter, Maggie Lacey, in 1889, and [[was still a flatman in 1911|https://www.familysearch.org/ark:/61903/1:1:XW3V-LGD]], when steam and the railways had taken most of the trade. He died in August 1912, aged 47, the last boatman in the family. His daughter Alice went to work in an office."],
+   "Six-year-old William grew up to be Maggie's grandfather (Hector's great-great-great-grandfather). He settled in Birkenhead, married a bricklayer's daughter, Maggie Lacey, in 1889, and [[was still a flatman in 1911|https://www.familysearch.org/ark:/61903/1:1:XW3V-LGD]], when steam and the railways had taken most of the trade. He died in August 1912, aged 47, the last boatman in the family. His daughter Alice went to work in an office."],
   links=[("Mersey flats", W("Mersey_flat")), ("Lion Salt Works museum", W("Lion_Salt_Works")), ("Anderton Boat Lift", W("Anderton_Boat_Lift"))],
   places=["northwich", "liverpool", "birkenhead"], orn="barge", facts=[("150 years", "on the rivers"), ("70 ft", "a Mersey flat"), ("4", "people in one cabin")]),
 
  dict(id="stubbs", side="leech", year=1871, era="Victorian Stafford", kicker="Hector's great-great-great-grandparents",
-  title="The telegraph boy", sub="John Stubbs and Anna Smallwood, Margaret's grandparents", img="telegraph.jpg",
+  title="The telegraph boy", sub="John Stubbs and Anna Smallwood, Maggie's grandparents", img="telegraph.jpg",
   caption="A telegraph boy on the run, as John Stubbs was in Stafford at fifteen",
   body=[
    "John Stubbs was born in Stafford in about 1856, a carpenter's son and one of at least eight children. [[At fifteen he was a telegraph messenger|https://www.familysearch.org/ark:/61903/1:1:V5TJ-WZQ]].",
@@ -88,7 +88,7 @@ CHAPTERS = [
   body=[
    "Behind these families stand older ones still: Hector's grandparents many times over, in the days of Queen Anne and the first King Georges.",
    "Winifred Cook's people had lived around Tetbury for generations, in the wool and stone country of the southern Cotswolds. The family tree reaches back to Richard Mann and Sarah Bayly, married in 1709; to Thomas Browning and Elizabeth Price, married at Luckington in 1713; and to William Buckingham and Sarah Exell, married at Hawkesbury in 1727. They lived and worked in villages around Tetbury that still look much as they did. Their work went unrecorded, but in villages like these nearly everyone lived off the land, so they were almost certainly farm workers: ploughing, sowing and harvesting, and minding the sheep whose wool made the Cotswolds rich.",
-   "On Margaret's side the river families reach back to Theobald Verdon's wedding in Liverpool in 1764, and to Edward Gandy and Katherine Malbone, married at Witton, beside Northwich, in 1772.",
+   "On Maggie's side the river families reach back to Theobald Verdon's wedding in Liverpool in 1764, and to Edward Gandy and Katherine Malbone, married at Witton, beside Northwich, in 1772.",
    "And the Smallwoods and Cookes were carpenters and blacksmiths in Betchton and Hassall, two Cheshire villages a mile or two apart."],
   links=[("The Cotswolds", W("Cotswolds")), ("The Cotswold wool trade", W("Cotswold_sheep"))],
   places=["luckington", "hawkesbury", "tetbury", "northwich"], orn="sheep", facts=[("1709", "oldest Leech-side wedding"), ("1764", "Theobald the flatman marries"), ("300+", "years of family")]),
@@ -225,9 +225,9 @@ CHAPTERS = [
 ]
 
 PLACES = {
- "ventnor": ("Ventnor, Isle of Wight", 50.5935, -1.2064, "leech", "The chest hospital where Peter recovered and Margaret nursed. Now Ventnor Botanic Garden.", "peter-margaret"),
+ "ventnor": ("Ventnor, Isle of Wight", 50.5935, -1.2064, "leech", "The chest hospital where Peter recovered and Maggie nursed. Now Ventnor Botanic Garden.", "peter-margaret"),
  "sutton": ("Sutton, Surrey", 51.3618, -0.1945, "leech", "Home of the Leeches for three generations.", "sutton"),
- "wallasey": ("Wallasey and New Brighton", 53.4370, -3.0450, "leech", "Where Margaret grew up, looking across at Liverpool.", "wallasey"),
+ "wallasey": ("Wallasey and New Brighton", 53.4370, -3.0450, "leech", "Where Maggie grew up, looking across at Liverpool.", "wallasey"),
  "birkenhead": ("Birkenhead", 53.3934, -3.0300, "leech", "Harold and Alice married at Christ Church, Claughton, 1920. William Verdin settled here.", "verdin"),
  "portsunlight": ("Port Sunlight", 53.3540, -2.9980, "leech", "The soap works where Alice was a typist.", "wallasey"),
  "northwich": ("Northwich and Witton", 53.2620, -2.5170, "leech", "Salt town on the River Weaver; Theobald the flatman's son baptised here, 1765.", "verdin"),
@@ -276,7 +276,7 @@ JOURNEYS = [  # [from, to, side, label]
  ["bottesford", "kingston", "ridgewell", "Fred Hudson comes to teach in Kingston, by 1907"],
  ["thaxted", "radwinter", "ridgewell", "The Jarvises move to Wimbish and Radwinter"],
  ["leytonstone", "kingslynn", "ridgewell", "Dorothy follows the RAF to Norfolk"],
- ["wallasey", "ventnor", "leech", "Margaret goes south to nurse, 1950s"],
+ ["wallasey", "ventnor", "leech", "Maggie goes south to nurse, 1950s"],
  ["sutton", "ventnor", "leech", "Peter sent to the island to mend his lungs"],
  ["cherington", "sutton", "leech", "Winifred Cook marries Sydney Leech, 1924"],
  ["stafford", "chester", "leech", "John Stubbs moves to the railway"],
@@ -354,9 +354,9 @@ TIMELINE = [
  (1901, "Joseph Hunt at Post Office headquarters", "hunt", "ridgewell"),
  (1911, "Coronation summer in John Ridgewell's park", "john-ridgewell", "ridgewell"),
  (1917, "Percy Hunt goes to war", "percy-nancie", "ridgewell"),
- (1927, "Margaret born in Wallasey", "wallasey", "leech"),
+ (1927, "Maggie born in Wallasey", "wallasey", "leech"),
  (1931, "Reginald marries Dorothy", "reginald-dorothy", "ridgewell"),
- (1955, "Peter marries his nurse, Margaret", "peter-margaret", "leech"),
+ (1955, "Peter marries his nurse, Maggie", "peter-margaret", "leech"),
  (1970, "NatWest opens its doors", "peter-margaret", "leech"),
  (1984, "BT Centre rises on the old telegraph ground", "jim-clare", "both"),
  (1991, "Daniel, now Adam, is born", "jim-clare", "both"),
@@ -366,12 +366,12 @@ TIMELINE = [
 timeline_html = "".join(f'<a class="tl {s}" href="#{t}"><span class="y">{y}</span><span class="e">{html.escape(e)}</span></a>' for y, e, t, s in TIMELINE)
 
 PLACES_TO_VISIT = [
- ("leech", [("Ventnor Botanic Garden, Isle of Wight", "Built on the site of the hospital where Peter recovered and Margaret nursed.", "https://www.botanic.co.uk/"),
+ ("leech", [("Ventnor Botanic Garden, Isle of Wight", "Built on the site of the hospital where Peter recovered and Maggie nursed.", "https://www.botanic.co.uk/"),
    ("Cherington, Gloucestershire", "The Cotswold village of the Cooks, and the Trouble House inn on the road nearby.", W("Cherington,_Gloucestershire")),
    ("Sutton, Surrey", "The streets off Lind Road where the Leeches lived for three generations.", W("Sutton,_London")),
    ("Ancient High House, Stafford", "A Tudor house on the street John Stubbs ran his telegrams along.", W("Ancient_High_House")),
    ("Lion Salt Works and Anderton Boat Lift", "The salt and the River Weaver that the Verdin barges carried.", W("Lion_Salt_Works")),
-   ("Mersey Ferry to New Brighton", "Margaret's Wallasey, from the water.", W("Mersey_Ferry"))]),
+   ("Mersey Ferry to New Brighton", "Maggie's Wallasey, from the water.", W("Mersey_Ferry"))]),
  ("ridgewell", [("St James's Park and Green Park", "John Ridgewell's flower beds, outside Buckingham Palace.", "https://www.royalparks.org.uk/visit/parks/st-jamess-park"),
    ("Radwinter, Thaxted and Saffron Walden", "The farm village, the Jarvis church of 1566, and the museum's jug from the great fire.", W("Thaxted")),
    ("The Postal Museum and Postman's Park", "Joseph Hunt's world, a short walk from where he worked.", "https://www.postalmuseum.org/"),
