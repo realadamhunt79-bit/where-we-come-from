@@ -161,7 +161,7 @@ CHAPTERS = [
   links=[("Epping Forest", W("Epping_Forest")), ("Milk churns", W("Milk_churn"))],
   places=["leytonstone", "chingford"], orn="churn", facts=[("3 a.m.", "the milk train arrives"), ("3", "rounds a day"), ("11", "people in one house")]),
 
- dict(id="percy-nancie", side="ridgewell", year=1917, era="The Great War", kicker="Hector's great-great-grandparents",
+ dict(id="percy-nancie", photos=[('p_percy1.jpg', 'Percy in uniform, 1917'), ('p_percy2.jpg', 'The same sitting, cap on'), ('p_letter1.jpg', 'His letter home from camp at Redhill, March 1917'), ('p_wedding.jpg', 'Percy and Nancie on their wedding day')], side="ridgewell", year=1917, era="The Great War", kicker="Hector's great-great-grandparents",
   title="Percy and Nancie", sub="Percy Hunt and Nancie Hudson, Celia's parents", img="kingston.jpg",
   caption="The Thames at Kingston, where Percy and Nancie grew up",
   body=[
@@ -174,7 +174,7 @@ CHAPTERS = [
   links=[("Battle of Arras, 1917", W("Battle_of_Arras_(1917)")), ("Battle of Cambrai", W("Battle_of_Cambrai_(1917)"))],
   places=["kingston", "arras", "harrogate"], orn="paint", facts=[("1898", "born in Kingston"), ("“until his fingers grow back”", "the doctor's note"), ("58 years", "married")]),
 
- dict(id="hunt", side="ridgewell", year=1901, era="Edwardian London", kicker="Hector's great-great-great-grandparents",
+ dict(id="hunt", photos=[('p_hunts.jpg', 'Grandma and Grandad Hunt: Joseph Hunt and Anne Lake')], side="ridgewell", year=1901, era="Edwardian London", kicker="Hector's great-great-great-grandparents",
   title="The Post Office man", sub="Joseph Hunt and Anne Lake, Celia's grandparents", img="sorting.jpg",
   caption="Sorting the London post in 1912, while Joseph Hunt worked at Post Office headquarters. Look for the shelf marked Kingston Road.",
   body=[
@@ -198,7 +198,7 @@ CHAPTERS = [
   links=[("Glove making", W("Glove")), ("Torrington Museum", "https://www.torringtonmuseum.org.uk/")],
   places=["torrington", "wearegiffard"], orn="counter", facts=[("1000", "women sewing gloves"), ("8", "men cutting leather"), ("1851", "mayor of Torrington")]),
 
- dict(id="hudson", side="ridgewell", year=1907, era="Edwardian England", kicker="Hector's great-great-great-grandparents",
+ dict(id="hudson", photos=[('p_hudsons1910.jpg', 'Fred and Hattie with Nancie and Bernard, about 1910'), ('p_hudson_wedding_group.jpg', 'A family wedding: Nancie and Bernard sit at the front, Fred and Hattie far left of the middle row')], side="ridgewell", year=1907, era="Edwardian England", kicker="Hector's great-great-great-grandparents",
   title="The schoolmaster and the grocer's daughter", sub="Fred Hudson and Hattie Langrish, Nancie's parents", img="saddler.jpg",
   caption="A village saddler's workshop, like Joseph Hudson's in Bottesford, where Fred grew up",
   body=[
@@ -302,10 +302,13 @@ def chapter_html(c, i):
     else:
         pic = f'<div class="kb"><img src="img/{c["img"]}" alt="" loading="lazy"></div>'
     side = c["side"]
+    album = ""
+    if c.get("photos"):
+        album = '<div class="album">' + "".join(f'<a href="img/{f}" target="_blank" rel="noopener"><img src="img/{f}" alt="{html.escape(t)}" loading="lazy"><span>{html.escape(t)}</span></a>' for f, t in c["photos"]) + '</div>'
     return f'''
 <section class="chapter {side}" id="{c["id"]}" data-year="{c["year"]}" data-era="{html.escape(c["era"])}">
   <svg class="flourish" viewBox="0 0 400 60" aria-hidden="true"><path d="M10 30 C 60 -5, 110 65, 160 30 S 240 -5, 200 30 S 160 55, 200 30 C 240 5, 290 65, 340 30 S 380 20, 390 30"/><circle cx="200" cy="30" r="4"/></svg>
-  <figure class="plate reveal">{pic}<figcaption>{html.escape(c["caption"])}</figcaption></figure>
+  <figure class="plate reveal">{pic}<figcaption>{html.escape(c["caption"])}</figcaption>{album}</figure>
   <div class="text">
     <div class="kicker reveal">{html.escape(c["kicker"])}</div>
     <h2 class="reveal">{html.escape(c["title"])}</h2>
