@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where We Come From · the Leeches and the Ridgewells</title>
+<meta name="description" content="A family history for Hector: the Leeches and the Ridgewells.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Where We Come From">
+<meta property="og:description" content="The Leeches and the Ridgewells: a family history for Hector.">
+<meta property="og:image" content="img/cover.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='50' height='100' fill='%231f4466'/><rect x='50' width='50' height='100' fill='%232f5d43'/><circle cx='50' cy='50' r='26' fill='%23f6efe0' stroke='%23b08d4a' stroke-width='4'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Cinzel:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="progress"></div>
+
+<nav id="topnav">
+  <a href="#top" class="brand">Where We Come From</a>
+  <div class="links">
+    <a href="#tree">Family tree</a>
+    <a href="#timeline">Timeline</a>
+    <a href="#leeches" class="l">The Leeches</a>
+    <a href="#ridgewells" class="r">The Ridgewells</a>
+    <a href="#map">Map</a>
+    <a href="#visit">Visit</a>
+  </div>
+</nav>
+
+<div id="era" aria-live="polite"><span class="year">2025</span><span class="label">Hector's year</span></div>
+<div id="spine" aria-hidden="true"></div>
+
+<header id="top" class="hero">
+  <div class="half left"></div><div class="half right"></div>
+  <canvas id="ink"></canvas>
+  <div class="card">
+    <svg class="corner ctl" viewBox="0 0 100 100"><path d="M5 95 V40 C5 15 15 5 40 5 H95 M20 95 V45 C20 28 28 20 45 20 H95"/><circle cx="40" cy="40" r="5"/></svg>
+    <svg class="corner cbr" viewBox="0 0 100 100"><path d="M5 95 V40 C5 15 15 5 40 5 H95 M20 95 V45 C20 28 28 20 45 20 H95"/><circle cx="40" cy="40" r="5"/></svg>
+    <div class="kick">A family history</div>
+    <h1><span>Where We</span><span>Come From</span></h1>
+    <svg class="swash" viewBox="0 0 300 40"><path d="M5 20 C 60 0, 90 40, 150 20 S 240 0, 295 20"/></svg>
+    <p class="subtitle">the Leeches and the Ridgewells</p>
+    <p class="for">For Hector · Christmas 2026</p>
+    <a class="scroll" href="#foreword"><span>Begin</span><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></a>
+  </div>
+</header>
+
+<section id="foreword" class="foreword">
+  <div class="kick reveal">Foreword</div>
+  <p class="drop reveal">Every family is a river with two sources. This site follows the two that reach Hector through his mother, Emma: the <a href="#leeches" class="l">Leeches</a>, who came to us by way of the Cotswolds, the Mersey and the salt barges of the River Weaver, and the <a href="#ridgewells" class="r">Ridgewells</a>, whose roots run back through London's royal parks into the fields of Essex.</p>
+  <ul class="teasers">
+    <li class="reveal"><a href="#cook">A butler who rose to run a whole country estate, and whose pocket watch is still in the family.</a></li>
+    <li class="reveal"><a href="#stubbs">A boy who ran telegrams through the streets of Stafford at fifteen.</a></li>
+    <li class="reveal"><a href="#verdin">A family who lived in the cabin of a salt barge.</a></li>
+    <li class="reveal"><a href="#john-ridgewell">A gardener who tended the flower beds outside Buckingham Palace in the summer of a coronation.</a></li>
+    <li class="reveal"><a href="#woolmer">A milkman who poured London's breakfast milk into its own jugs at dawn.</a></li>
+    <li class="reveal"><a href="#lake">A mayor who employed a thousand women to sew gloves at their cottage windows.</a></li>
+    <li class="reveal"><a href="#hudson">A schoolmaster whose old car rang like a bell.</a></li>
+    <li class="reveal"><a href="#peter-margaret">And a young man from Sutton, sent to an island hospital to mend his lungs, who married his nurse.</a></li>
+  </ul>
+  <p class="reveal">The oldest of them were married in an Essex church in 1566, when Shakespeare was two years old. The youngest was born in 2025. Fifteen generations lie between them, and every one of them led, in the end, to Hector.</p>
+  <p class="sign reveal">With love from Uncle Adam (previously Daniel Leech), Christmas 2026</p>
+</section>
+
+<section id="tree" class="treewrap">
+  <div class="kick reveal">The family tree</div>
+  <h2 class="reveal">Everyone here leads to Hector</h2>
+  <p class="hint reveal">Hover over a name to light up its line down to Hector. Click to read their story.</p>
+  <div class="treebox"><svg id="treesvg" viewBox="0 0 1200 760" preserveAspectRatio="xMidYMid meet"></svg><div id="treetip"></div></div>
+  <div class="legend"><span class="l">The Leech side</span><span class="r">The Ridgewell side</span><span class="t">Where they meet</span></div>
+</section>
+
+<section id="timeline" class="timeline">
+  <div class="kick reveal">Four hundred and sixty years</div>
+  <h2 class="reveal">A timeline</h2>
+  <div class="tlwrap"><div class="tltrack">{{TIMELINE}}</div></div>
+  <p class="hint">Scroll sideways, or drag, and click any moment to jump to its story.</p>
+</section>
+
+<section id="leeches" class="divider leech">
+  <svg class="bigswirl" viewBox="0 0 600 600" aria-hidden="true"><path d="M300 300 m-6 0 a6 6 0 1 1 12 0 a18 18 0 1 1 -36 0 a36 36 0 1 1 72 0 a60 60 0 1 1 -120 0 a90 90 0 1 1 180 0 a126 126 0 1 1 -252 0 a168 168 0 1 1 336 0 a216 216 0 1 1 -432 0"/></svg>
+  <div class="inner">
+    <div class="kick">Part one</div>
+    <h2>The Leeches</h2>
+    <div class="rule"></div>
+    <p class="italic">Grandad Jim's family</p>
+    <p class="places">Sutton · The Cotswolds · Stafford · The Mersey · The River Weaver</p>
+  </div>
+</section>
+{{LEECH}}
+
+<section id="ridgewells" class="divider ridgewell">
+  <svg class="bigswirl" viewBox="0 0 600 600" aria-hidden="true"><path d="M300 300 m-6 0 a6 6 0 1 1 12 0 a18 18 0 1 1 -36 0 a36 36 0 1 1 72 0 a60 60 0 1 1 -120 0 a90 90 0 1 1 180 0 a126 126 0 1 1 -252 0 a168 168 0 1 1 336 0 a216 216 0 1 1 -432 0"/></svg>
+  <div class="inner">
+    <div class="kick">Part two</div>
+    <h2>The Ridgewells</h2>
+    <div class="rule"></div>
+    <p class="italic">Granny Clare's family</p>
+    <p class="places">Essex · The royal parks · Leytonstone · Kingston · Devon · Bottesford</p>
+  </div>
+</section>
+{{RIDGEWELL}}
+
+<section class="divider both">
+  <div class="inner">
+    <div class="kick">Where the rivers meet</div>
+    <h2>Jim and Clare</h2>
+    <div class="rule"></div>
+  </div>
+</section>
+{{BOTH}}
+
+<section id="hector" class="hector" data-year="2025" data-era="Hector's year">
+  <div class="kick reveal">And the story goes on</div>
+  <h2 class="reveal">Hector</h2>
+  <div class="rule"></div>
+  <p class="reveal">Emma married Charles, and in 2025 their son was born: Hector. His middle name Sutton comes from his grandfather Jim, and it is also the name of the town where the Leeches made their home.</p>
+  <p class="reveal">On his mother's side, behind him stand boatmen and butlers, telegraph boys and tailors, a gardener at the palace gates, a milkman, a mayor, a bank manager and the nurse who looked after him. This story is theirs, and it is his.</p>
+  <p class="reveal small">His father's family, the Instones, have stories of their own, waiting for another book.</p>
+  <div class="constellation" aria-hidden="true"></div>
+</section>
+
+<section id="map" class="mapsec">
+  <div class="kick reveal">Where they lived</div>
+  <h2 class="reveal">The family map</h2>
+  <div class="mapbtns">
+    <button data-filter="all" class="on">Everyone</button>
+    <button data-filter="leech" class="l">The Leeches</button>
+    <button data-filter="ridgewell" class="r">The Ridgewells</button>
+    <button data-filter="journeys">Journeys</button>
+  </div>
+  <div id="leaflet"></div>
+  <p class="hint">Click a pin to read the story that happened there. The dotted lines are the moves that brought the families together.</p>
+</section>
+
+<section id="visit" class="visit">
+  <div class="kick reveal">Places to visit</div>
+  <h2 class="reveal">Where you can still stand where they stood</h2>
+  <div class="visitgrid">{{VISIT}}</div>
+</section>
+
+<section id="sources" class="sources">
+  <div class="kick reveal">Where this came from</div>
+  <h2 class="reveal">Sources and thanks</h2>
+  <p>The births, marriages and deaths come from the General Register Office indexes, searched through <a href="https://www.freebmd.org.uk/" target="_blank" rel="noopener">FreeBMD</a> and its volunteers. The households come from the census returns of 1841 to 1921 and the 1939 Register, and the older generations from parish registers in Essex, Cheshire, Staffordshire, Devon, Leicestershire and Surrey, read through <a href="https://www.familysearch.org/" target="_blank" rel="noopener">FamilySearch</a>.</p>
+  <p>Newspaper reports, wills and probate records, school and army records, and the reports of London's Medical Officers of Health (in the <a href="https://wellcomecollection.org/" target="_blank" rel="noopener">Wellcome Collection</a>) filled in the rest. Family memories came from those who still hold them.</p>
+  <p>The two paintings of the royal parks are by Lady Victoria Manners (1906–07) and the sorting-office photograph dates from 1912. All the other illustrations were made for the book.</p>
+  <p class="sign">Put together for Hector by his Uncle Adam (previously Daniel Leech), Christmas 2026</p>
+</section>
+
+<footer>
+  <svg class="swash" viewBox="0 0 300 40"><path d="M5 20 C 60 0, 90 40, 150 20 S 240 0, 295 20"/></svg>
+  <p>“Every family is a river with two sources.”</p>
+  <p class="small">Where We Come From · The Leeches and the Ridgewells · Christmas 2026</p>
+  <a href="#top" class="totop">Back to the beginning ↑</a>
+</footer>
+
+<script>window.FAMILY = {{DATA}};</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

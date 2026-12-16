@@ -3,29 +3,470 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Where We Come From: the Leeches and the Ridgewells</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
-<style>
-  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#f6efe0;color:#2b2a26;font-family:'Cormorant Garamond',Georgia,serif;text-align:center}
-  .band{position:fixed;top:0;bottom:0;width:50%}
-  .l{left:0;background:#1f4466}.r{right:0;background:#2f5d43}
-  main{position:relative;background:#f6efe0;border:1px solid #b08d4a;padding:56px 48px;margin:24px;max-width:560px;box-shadow:0 0 0 12px #f6efe0}
-  .k{letter-spacing:.3em;font-size:13px;color:#b08d4a;text-transform:uppercase}
-  h1{font-weight:500;font-size:clamp(40px,8vw,64px);line-height:1.05;margin:18px 0}
-  .s{font-style:italic;font-size:22px;margin:0}
-  hr{width:80px;border:0;border-top:1px solid #b08d4a;margin:28px auto}
-  p{font-size:19px;line-height:1.5}
-</style>
+<title>Where We Come From · the Leeches and the Ridgewells</title>
+<meta name="description" content="A family history for Hector: the Leeches and the Ridgewells.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Where We Come From">
+<meta property="og:description" content="The Leeches and the Ridgewells: a family history for Hector.">
+<meta property="og:image" content="img/cover.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='50' height='100' fill='%231f4466'/><rect x='50' width='50' height='100' fill='%232f5d43'/><circle cx='50' cy='50' r='26' fill='%23f6efe0' stroke='%23b08d4a' stroke-width='4'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Cinzel:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<div class="band l"></div><div class="band r"></div>
-<main>
-  <div class="k">A family history</div>
-  <h1>Where We Come From</h1>
-  <p class="s">the Leeches and the Ridgewells</p>
-  <hr>
-  <p>For Hector, Christmas 2026.</p>
-  <p>Maps, photographs and old documents, and the stories behind the stories, are on their way to this page. Please come back soon.</p>
-</main>
+<div id="progress"></div>
+
+<nav id="topnav">
+  <a href="#top" class="brand">Where We Come From</a>
+  <div class="links">
+    <a href="#tree">Family tree</a>
+    <a href="#timeline">Timeline</a>
+    <a href="#leeches" class="l">The Leeches</a>
+    <a href="#ridgewells" class="r">The Ridgewells</a>
+    <a href="#map">Map</a>
+    <a href="#visit">Visit</a>
+  </div>
+</nav>
+
+<div id="era" aria-live="polite"><span class="year">2025</span><span class="label">Hector's year</span></div>
+<div id="spine" aria-hidden="true"></div>
+
+<header id="top" class="hero">
+  <div class="half left"></div><div class="half right"></div>
+  <canvas id="ink"></canvas>
+  <div class="card">
+    <svg class="corner ctl" viewBox="0 0 100 100"><path d="M5 95 V40 C5 15 15 5 40 5 H95 M20 95 V45 C20 28 28 20 45 20 H95"/><circle cx="40" cy="40" r="5"/></svg>
+    <svg class="corner cbr" viewBox="0 0 100 100"><path d="M5 95 V40 C5 15 15 5 40 5 H95 M20 95 V45 C20 28 28 20 45 20 H95"/><circle cx="40" cy="40" r="5"/></svg>
+    <div class="kick">A family history</div>
+    <h1><span>Where We</span><span>Come From</span></h1>
+    <svg class="swash" viewBox="0 0 300 40"><path d="M5 20 C 60 0, 90 40, 150 20 S 240 0, 295 20"/></svg>
+    <p class="subtitle">the Leeches and the Ridgewells</p>
+    <p class="for">For Hector · Christmas 2026</p>
+    <a class="scroll" href="#foreword"><span>Begin</span><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></a>
+  </div>
+</header>
+
+<section id="foreword" class="foreword">
+  <div class="kick reveal">Foreword</div>
+  <p class="drop reveal">Every family is a river with two sources. This site follows the two that reach Hector through his mother, Emma: the <a href="#leeches" class="l">Leeches</a>, who came to us by way of the Cotswolds, the Mersey and the salt barges of the River Weaver, and the <a href="#ridgewells" class="r">Ridgewells</a>, whose roots run back through London's royal parks into the fields of Essex.</p>
+  <ul class="teasers">
+    <li class="reveal"><a href="#cook">A butler who rose to run a whole country estate, and whose pocket watch is still in the family.</a></li>
+    <li class="reveal"><a href="#stubbs">A boy who ran telegrams through the streets of Stafford at fifteen.</a></li>
+    <li class="reveal"><a href="#verdin">A family who lived in the cabin of a salt barge.</a></li>
+    <li class="reveal"><a href="#john-ridgewell">A gardener who tended the flower beds outside Buckingham Palace in the summer of a coronation.</a></li>
+    <li class="reveal"><a href="#woolmer">A milkman who poured London's breakfast milk into its own jugs at dawn.</a></li>
+    <li class="reveal"><a href="#lake">A mayor who employed a thousand women to sew gloves at their cottage windows.</a></li>
+    <li class="reveal"><a href="#hudson">A schoolmaster whose old car rang like a bell.</a></li>
+    <li class="reveal"><a href="#peter-margaret">And a young man from Sutton, sent to an island hospital to mend his lungs, who married his nurse.</a></li>
+  </ul>
+  <p class="reveal">The oldest of them were married in an Essex church in 1566, when Shakespeare was two years old. The youngest was born in 2025. Fifteen generations lie between them, and every one of them led, in the end, to Hector.</p>
+  <p class="sign reveal">With love from Uncle Adam (previously Daniel Leech), Christmas 2026</p>
+</section>
+
+<section id="tree" class="treewrap">
+  <div class="kick reveal">The family tree</div>
+  <h2 class="reveal">Everyone here leads to Hector</h2>
+  <p class="hint reveal">Hover over a name to light up its line down to Hector. Click to read their story.</p>
+  <div class="treebox"><svg id="treesvg" viewBox="0 0 1200 760" preserveAspectRatio="xMidYMid meet"></svg><div id="treetip"></div></div>
+  <div class="legend"><span class="l">The Leech side</span><span class="r">The Ridgewell side</span><span class="t">Where they meet</span></div>
+</section>
+
+<section id="timeline" class="timeline">
+  <div class="kick reveal">Four hundred and sixty years</div>
+  <h2 class="reveal">A timeline</h2>
+  <div class="tlwrap"><div class="tltrack"><a class="tl ridgewell" href="#thaxted"><span class="y">1566</span><span class="e">Jacob Jarvis marries Catherine Pory in Thaxted</span></a><a class="tl ridgewell" href="#thaxted"><span class="y">1637</span><span class="e">Abraham Jarvis marries Maria Overall</span></a><a class="tl leech" href="#leech-roots"><span class="y">1709</span><span class="e">Richard Mann marries Sarah Bayly, Cotswolds</span></a><a class="tl leech" href="#verdin"><span class="y">1764</span><span class="e">Theobald Verdon, flatman, marries in Liverpool</span></a><a class="tl ridgewell" href="#lake"><span class="y">1851</span><span class="e">Thomas Hancock Lake: mayor, 1,000 glove-makers</span></a><a class="tl ridgewell" href="#radwinter"><span class="y">1866</span><span class="e">John Ridgewell born in Radwinter</span></a><a class="tl leech" href="#verdin"><span class="y">1871</span><span class="e">The Verdins live aboard their barge; John Stubbs runs telegrams</span></a><a class="tl ridgewell" href="#radwinter"><span class="y">1874</span><span class="e">The great fire of Radwinter</span></a><a class="tl leech" href="#cook"><span class="y">1893</span><span class="e">John Cook marries Emma Compton in Tetbury</span></a><a class="tl leech" href="#sutton"><span class="y">1897</span><span class="e">George John Leech marries in Sutton</span></a><a class="tl ridgewell" href="#hunt"><span class="y">1901</span><span class="e">Joseph Hunt at Post Office headquarters</span></a><a class="tl ridgewell" href="#john-ridgewell"><span class="y">1911</span><span class="e">Coronation summer in John Ridgewell&#x27;s park</span></a><a class="tl ridgewell" href="#percy-nancie"><span class="y">1917</span><span class="e">Percy Hunt joins the Queen&#x27;s Westminster Rifles</span></a><a class="tl leech" href="#wallasey"><span class="y">1927</span><span class="e">Margaret born in Wallasey</span></a><a class="tl ridgewell" href="#reginald-dorothy"><span class="y">1931</span><span class="e">Reginald marries Dorothy</span></a><a class="tl leech" href="#peter-margaret"><span class="y">1955</span><span class="e">Peter marries his nurse, Margaret</span></a><a class="tl leech" href="#peter-margaret"><span class="y">1970</span><span class="e">NatWest opens its doors</span></a><a class="tl both" href="#jim-clare"><span class="y">1984</span><span class="e">BT Centre rises on the old telegraph ground</span></a><a class="tl both" href="#jim-clare"><span class="y">1991</span><span class="e">Daniel, now Adam, is born</span></a><a class="tl both" href="#hector"><span class="y">2025</span><span class="e">Hector is born</span></a></div></div>
+  <p class="hint">Scroll sideways, or drag, and click any moment to jump to its story.</p>
+</section>
+
+<section id="leeches" class="divider leech">
+  <svg class="bigswirl" viewBox="0 0 600 600" aria-hidden="true"><path d="M300 300 m-6 0 a6 6 0 1 1 12 0 a18 18 0 1 1 -36 0 a36 36 0 1 1 72 0 a60 60 0 1 1 -120 0 a90 90 0 1 1 180 0 a126 126 0 1 1 -252 0 a168 168 0 1 1 336 0 a216 216 0 1 1 -432 0"/></svg>
+  <div class="inner">
+    <div class="kick">Part one</div>
+    <h2>The Leeches</h2>
+    <div class="rule"></div>
+    <p class="italic">Grandad Jim's family</p>
+    <p class="places">Sutton · The Cotswolds · Stafford · The Mersey · The River Weaver</p>
+  </div>
+</section>
+
+<section class="chapter leech" id="peter-margaret" data-year="1955" data-era="Post-war Britain">
+  <svg class="flourish" viewBox="0 0 400 60" aria-hidden="true"><path d="M10 30 C 60 -5, 110 65, 160 30 S 240 -5, 200 30 S 160 55, 200 30 C 240 5, 290 65, 340 30 S 380 20, 390 30"/><circle cx="200" cy="30" r="4"/></svg>
+  <figure class="plate reveal"><div class="kb"><img src="img/ventnor.jpg" alt="" loading="lazy"></div><figcaption>The hospital on the cliffs at Ventnor, Isle of Wight, where Peter was a patient and Margaret was his nurse</figcaption></figure>
+  <div class="text">
+    <div class="kicker reveal">Hector&#x27;s great-grandparents</div>
+    <h2 class="reveal">The bank manager and his nurse</h2>
+    <div class="sub reveal">Peter Leech and Margaret Stubbs</div>
+    <div class="rule"></div>
+    <div class="ornament" data-orn="lungs"></div>
+    <div class="facts reveal"><div class="fact"><span class="big" data-count="1955">1955</span><span class="small">married in Wallasey</span></div><div class="fact"><span class="big" data-count="¼ mile">¼ mile</span><span class="small">of hospital on the cliff</span></div><div class="fact"><span class="big" data-count="1 Jan 1970">1 Jan 1970</span><span class="small">NatWest opens its doors</span></div></div>
+    <div class="body"><p>Peter Leech <span class="gen">(Hector's great-grandfather)</span> was a Sutton boy, born in the spring of 1928. Margaret Stubbs <span class="gen">(Hector's great-grandmother)</span> grew up across the Mersey from Liverpool, in Wallasey. Their two worlds might never have touched. They met on the Isle of Wight.</p><p>As a young man Peter fell ill with a disease of the lungs, most likely tuberculosis, and was sent to the <a href="https://en.wikipedia.org/wiki/Royal_National_Hospital_for_Diseases_of_the_Chest" target="_blank" rel="noopener">Royal National Hospital for Diseases of the Chest</a> at Ventnor. It was a remarkable place: a line of buildings more than a quarter of a mile long on the island's sheltered south coast, where every patient had a bedroom of his own looking out to sea. The cure was rest, fresh air and time. Patients stayed for months, and were allowed up for a few hours a day only as they mended.</p><p>Margaret was one of his nurses. She had come down from Wallasey to work there, at a time when nurses for chest wards were hard to find, because so many people were frightened of catching TB. Peter got better. They were married in Wallasey at the end of 1955 and made their home in Sutton.</p><p>Peter spent his working life in banking and became a bank manager. He joined before there was any such thing as NatWest: <a href="https://en.wikipedia.org/wiki/National_Westminster_Bank" target="_blank" rel="noopener">National Westminster Bank</a> was made out of older banks and opened its doors on 1 January 1970, so one New Year's morning he went to work and found a new name over the door. A branch manager then was somebody in his town, the man people came to for advice, who knew their families and decided whether to lend.</p><p>Margaret lived into her nineties. Their son Jim is Hector's grandfather.</p></div>
+    <div class="extras reveal">
+      <div><h4>On the map</h4><div class="chips"><button class="placechip" data-place="ventnor">Ventnor, Isle of Wight</button><button class="placechip" data-place="sutton">Sutton, Surrey</button><button class="placechip" data-place="wallasey">Wallasey and New Brighton</button></div></div>
+      <div><h4>Read more</h4><ul><li><a href="https://en.wikipedia.org/wiki/Ventnor_Botanic_Garden" target="_blank" rel="noopener">Ventnor Botanic Garden, where the hospital stood</a></li><li><a href="https://en.wikipedia.org/wiki/History_of_tuberculosis" target="_blank" rel="noopener">Tuberculosis in Britain</a></li></ul></div>
+    </div>
+  </div>
+</section>
+<section class="chapter leech" id="wallasey" data-year="1927" data-era="Between the wars">
+  <svg class="flourish" viewBox="0 0 400 60" aria-hidden="true"><path d="M10 30 C 60 -5, 110 65, 160 30 S 240 -5, 200 30 S 160 55, 200 30 C 240 5, 290 65, 340 30 S 380 20, 390 30"/><circle cx="200" cy="30" r="4"/></svg>
+  <figure class="plate reveal"><div class="kb"><img src="img/wallasey.jpg" alt="" loading="lazy"></div><figcaption>New Brighton, at the tip of Wallasey, where Margaret grew up looking across the river at Liverpool</figcaption></figure>
+  <div class="text">
+    <div class="kicker reveal">Hector&#x27;s great-great-grandparents</div>
+    <h2 class="reveal">The girl from Wallasey</h2>
+    <div class="sub reveal">Harold Stubbs and Alice Verdin, Margaret&#x27;s parents</div>
+    <div class="rule"></div>
+    <div class="ornament" data-orn="waves"></div>
+    <div class="facts reveal"><div class="fact"><span class="big" data-count="1927">1927</span><span class="small">Margaret is born</span></div><div class="fact"><span class="big" data-count="3 miles">3 miles</span><span class="small">to the soap works</span></div><div class="fact"><span class="big" data-count="1934">1934</span><span class="small">the great lido opens</span></div></div>
+    <div class="body"><p>Margaret Anna Stubbs was born on 14 October 1927, the only child of Harold Stubbs, a clerk, and Alice Verdin <span class="gen">(Hector's great-great-grandparents)</span>. They had married at Christ Church, Claughton, in Birkenhead in June 1920.</p><p>Harold was born in Stafford in 1890, and Stafford was even his middle name. At twenty he was a clerk in a manufacturer's office on the edge of Chester. Alice was born in Birkenhead in 1892, a boatman's daughter, and at nineteen she was a typist for a soap manufacturer. The great soap works at <a href="https://en.wikipedia.org/wiki/Port_Sunlight" target="_blank" rel="noopener">Port Sunlight</a>, with its model village for the workers, was three miles from her door. Typing was a step up for a boatman's daughter: clean, skilled work in an office, though most firms expected a woman to leave when she married.</p><p>Margaret grew up in Wallasey, looking across the river at Liverpool. At the tip of the town was <a href="https://en.wikipedia.org/wiki/New_Brighton,_Merseyside" target="_blank" rel="noopener">New Brighton</a>, one of the busiest seaside resorts in the north, with its pier, its ballroom and its fairground, and when she was six one of the biggest open-air swimming pools in the world opened on the promenade.</p><p>She was eleven when the war came. Wallasey had docks of its own and Liverpool was just over the water, and in 1940 and 1941 the bombs fell on both. Her mother died in 1947, when Margaret was nineteen, and her father in 1952, at home in Dawlish Road. Margaret, still in her twenties, settled his affairs. Soon afterwards she went south to nurse on the Isle of Wight.</p></div>
+    <div class="extras reveal">
+      <div><h4>On the map</h4><div class="chips"><button class="placechip" data-place="wallasey">Wallasey and New Brighton</button><button class="placechip" data-place="birkenhead">Birkenhead</button><button class="placechip" data-place="portsunlight">Port Sunlight</button></div></div>
+      <div><h4>Read more</h4><ul><li><a href="https://en.wikipedia.org/wiki/New_Brighton_Lido" target="_blank" rel="noopener">New Brighton Lido</a></li><li><a href="https://en.wikipedia.org/wiki/Liverpool_Blitz" target="_blank" rel="noopener">The Liverpool Blitz</a></li></ul></div>
+    </div>
+  </div>
+</section>
+<section class="chapter leech" id="verdin" data-year="1871" data-era="Victorian Cheshire">
+  <svg class="flourish" viewBox="0 0 400 60" aria-hidden="true"><path d="M10 30 C 60 -5, 110 65, 160 30 S 240 -5, 200 30 S 160 55, 200 30 C 240 5, 290 65, 340 30 S 380 20, 390 30"/><circle cx="200" cy="30" r="4"/></svg>
+  <figure class="plate reveal"><div class="kb"><img src="img/weaver.jpg" alt="" loading="lazy"></div><figcaption>A salt barge on the River Weaver: Hector&#x27;s great-great-great-great-grandparents lived and worked aboard one</figcaption></figure>
+  <div class="text">
+    <div class="kicker reveal">Hector&#x27;s great-great-great-grandparents and beyond</div>
+    <h2 class="reveal">The boatmen of the River Weaver</h2>
+    <div class="sub reveal">The Verdins of Northwich and Birkenhead, 1764 to 1912</div>
+    <div class="rule"></div>
+    <div class="ornament" data-orn="barge"></div>
+    <div class="facts reveal"><div class="fact"><span class="big" data-count="150 years">150 years</span><span class="small">on the rivers</span></div><div class="fact"><span class="big" data-count="70 ft">70 ft</span><span class="small">a Mersey flat</span></div><div class="fact"><span class="big" data-count="4">4</span><span class="small">people in one cabin</span></div></div>
+    <div class="body"><p>For a hundred and fifty years Margaret's mother's family, the Verdins, worked the rivers of Cheshire, sailing barges loaded with salt.</p><p>The first we know of is Theobald Verdon, who married Mary Broome in Liverpool on New Year's Eve 1764. A year later their son John was baptised at Witton, beside Northwich, and the register gives Theobald's trade: flatman.</p><p>A flat was the lorry of its day, a broad sailing barge about seventy feet long with a flat bottom, so that it could sit on the mud at low tide and float off again. Under Northwich lie thick beds of salt left by an ancient sea. Men boiled it out of brine in huge iron pans, and the flats carried it down the <a href="https://en.wikipedia.org/wiki/River_Weaver" target="_blank" rel="noopener">River Weaver</a> and the Mersey to the ships at Liverpool, coming back with coal for the fires.</p><p>In the census of 1871 John Verdin <span class="gen">(Hector's great-great-great-great-grandfather)</span>, aged 32, is written down as a captain. With him are Elizabeth, “Captain's Wife”, and their little boys, William, 6, and John, 5. No street is given. They were counted aboard their own boat: four people in a cabin at the stern, with a stove, two bunks and lockers for their clothes. The boys would have known the ropes before they could read.</p><p>Six-year-old William grew up to be Margaret's grandfather <span class="gen">(Hector's great-great-great-grandfather)</span>. He settled in Birkenhead, married a bricklayer's daughter, Maggie Lacey, in 1889, and was still a flatman in 1911, when steam and the railways had taken most of the trade. He died in August 1912, aged 47, the last boatman in the family. His daughter Alice went to work in an office.</p></div>
+    <div class="extras reveal">
+      <div><h4>On the map</h4><div class="chips"><button class="placechip" data-place="northwich">Northwich and Witton</button><button class="placechip" data-place="liverpool">Liverpool</button><button class="placechip" data-place="birkenhead">Birkenhead</button></div></div>
+      <div><h4>Read more</h4><ul><li><a href="https://en.wikipedia.org/wiki/Mersey_flat" target="_blank" rel="noopener">Mersey flats</a></li><li><a href="https://en.wikipedia.org/wiki/Lion_Salt_Works" target="_blank" rel="noopener">Lion Salt Works museum</a></li><li><a href="https://en.wikipedia.org/wiki/Anderton_Boat_Lift" target="_blank" rel="noopener">Anderton Boat Lift</a></li></ul></div>
+    </div>
+  </div>
+</section>
+<section class="chapter leech" id="stubbs" data-year="1871" data-era="Victorian Stafford">
+  <svg class="flourish" viewBox="0 0 400 60" aria-hidden="true"><path d="M10 30 C 60 -5, 110 65, 160 30 S 240 -5, 200 30 S 160 55, 200 30 C 240 5, 290 65, 340 30 S 380 20, 390 30"/><circle cx="200" cy="30" r="4"/></svg>
+  <figure class="plate reveal"><div class="kb"><img src="img/telegraph.jpg" alt="" loading="lazy"></div><figcaption>A telegraph boy on the run, as John Stubbs was in Stafford at fifteen</figcaption></figure>
+  <div class="text">
+    <div class="kicker reveal">Hector&#x27;s great-great-great-grandparents</div>
+    <h2 class="reveal">The telegraph boy</h2>
+    <div class="sub reveal">John Stubbs and Anna Smallwood, Margaret&#x27;s grandparents</div>
+    <div class="rule"></div>
+    <div class="ornament" data-orn="morse"></div>
+    <div class="facts reveal"><div class="fact"><span class="big" data-count="15">15</span><span class="small">his age as a telegraph boy</span></div><div class="fact"><span class="big" data-count="1s">1s</span><span class="small">the price of a telegram</span></div><div class="fact"><span class="big" data-count="1851">1851</span><span class="small">carpenter weds blacksmith&#x27;s girl</span></div></div>
+    <div class="body"><p>John Stubbs was born in Stafford in about 1856, a carpenter's son and one of at least eight children. At fifteen he was a telegraph messenger.</p><p>Telegraph boys were the pick of the messenger world. They wore a smart uniform with a cap and a pouch on the belt, and when a message came in they ran with it, whatever the weather. A telegram cost a shilling, so people sent one only when it mattered. A telegraph boy at the gate meant a birth, a death or somebody coming home. John must have run past the <a href="https://en.wikipedia.org/wiki/Ancient_High_House" target="_blank" rel="noopener">Ancient High House</a>, the great timber-framed house on Stafford's main street, a hundred times.</p><p>By 1891 he had moved indoors as a telegraph clerk, tapping out messages in Morse code. Later he went over to the railway, and in 1911 he was a railway clerk at Hoole, beside Chester station.</p><p>His wife, Anna Smallwood, was a railway child, born in about 1852 at <a href="https://en.wikipedia.org/wiki/Crewe" target="_blank" rel="noopener">Crewe</a>, a town the railway company built out of fields to make its engines. She grew up in Wolverhampton, where her father William <span class="gen">(Hector's great-great-great-great-grandfather)</span> was a railway carriage examiner. When a train came in he walked its length, tapping each wheel with a long hammer and listening: a sound wheel rang like a bell, a cracked one gave a dull clunk.</p><p>William came from Cheshire craftsmen. In 1851 he was a journeyman carpenter of 25 in his father's house at Betchton. A mile or two away at Hassall, Ann Cooke was at home with her father Ralph <span class="gen">(a great-great-great-great-great-grandfather)</span>, the village blacksmith, and eight brothers and sisters. Three weeks later William and Ann were married. So Anna's two grandfathers were a carpenter and a blacksmith, and her father spent his working life judging wood and iron.</p></div>
+    <div class="extras reveal">
+      <div><h4>On the map</h4><div class="chips"><button class="placechip" data-place="stafford">Stafford</button><button class="placechip" data-place="chester">Hoole, Chester</button><button class="placechip" data-place="crewe">Crewe</button><button class="placechip" data-place="wolverhampton">Wolverhampton</button><button class="placechip" data-place="hassall">Hassall and Betchton</button></div></div>
+      <div><h4>Read more</h4><ul><li><a href="https://en.wikipedia.org/wiki/Telegram_messenger" target="_blank" rel="noopener">Telegraph messengers</a></li><li><a href="https://en.wikipedia.org/wiki/Morse_code" target="_blank" rel="noopener">Morse code</a></li></ul></div>
+    </div>
+  </div>
+</section>
+<section class="chapter leech" id="sutton" data-year="1897" data-era="Late Victorian Surrey">
+  <svg class="flourish" viewBox="0 0 400 60" aria-hidden="true"><path d="M10 30 C 60 -5, 110 65, 160 30 S 240 -5, 200 30 S 160 55, 200 30 C 240 5, 290 65, 340 30 S 380 20, 390 30"/><circle cx="200" cy="30" r="4"/></svg>
+  <figure class="plate reveal"><div class="kb"><img src="img/sutton.jpg" alt="" loading="lazy"></div><figcaption>New houses going up in Sutton around 1900, painted by George John Leech as the Leeches made Sutton home</figcaption></figure>
+  <div class="text">
+    <div class="kicker reveal">Hector&#x27;s great-great- and great-great-great-grandfathers</div>
+    <h2 class="reveal">The Leeches of Sutton</h2>
+    <div class="sub reveal">George John Leech, house painter, and his son Sydney</div>
+    <div class="rule"></div>
+    <div class="ornament" data-orn="brush"></div>
+    <div class="facts reveal"><div class="fact"><span class="big" data-count="1897">1897</span><span class="small">the Leeches marry in Sutton</span></div><div class="fact"><span class="big" data-count="1847">1847</span><span class="small">the railway reaches Sutton</span></div><div class="fact"><span class="big" data-count="3">3</span><span class="small">generations in Sutton</span></div></div>
+    <div class="body"><p>The Leech name came to Sutton with George John Leech <span class="gen">(Hector's great-great-great-grandfather)</span>, a house painter, born in Islington in about 1867. <a href="https://en.wikipedia.org/wiki/Sutton,_London" target="_blank" rel="noopener">Sutton</a> was turning from a village into a town. The railway had arrived in 1847, and new streets were still going up fifty years later. Every new house needed a painter.</p><p>He married a local girl, Charlotte Richenda Root <span class="gen">(Hector's great-great-great-grandmother)</span>, at Sutton on 24 August 1897. She came from a big Sutton family, with at least nine brothers and sisters.</p><p>A painter then made his own paint, mixing white lead with linseed oil, turpentine and colour until it looked right, and put everything on by brush from the top of a ladder. A good man could make cheap pine look like oak and plain plaster look like marble. The lead was poisonous, and winter meant being laid off without pay when it was too wet to work outside.</p><p>George John did well enough: by 1911 he was a house decorator, hanging wallpaper as well as painting. That year Arthur, 13, Sydney, 11, and Margery, 6, were at home, with Charlotte's sister Agnes, a dressmaker.</p><p>Sydney, born George Sydney Leech on 23 October 1899, was Peter's father <span class="gen">(Hector's great-great-grandfather)</span>. In the summer of 1924 he married Winifred Cook <span class="gen">(Hector's great-great-grandmother)</span>, the daughter of a Cotswold estate bailiff. How a painter's son from Surrey met a bailiff's daughter from Gloucestershire nobody now knows, but Winifred came to live in Sutton, and they had three children, Peter, Mary and Audrey. Sydney died in 1980, aged 80, at home at 66 Hillview Road.</p></div>
+    <div class="extras reveal">
+      <div><h4>On the map</h4><div class="chips"><button class="placechip" data-place="sutton">Sutton, Surrey</button><button class="placechip" data-place="islington">Islington</button></div></div>
+      <div><h4>Read more</h4><ul><li><a href="https://en.wikipedia.org/wiki/Faux_painting" target="_blank" rel="noopener">Faux painting: oak graining and marbling</a></li><li><a href="https://en.wikipedia.org/wiki/Lead_paint" target="_blank" rel="noopener">Lead paint</a></li></ul></div>
+    </div>
+  </div>
+</section>
+<section class="chapter leech" id="cook" data-year="1901" data-era="Edwardian country house">
+  <svg class="flourish" viewBox="0 0 400 60" aria-hidden="true"><path d="M10 30 C 60 -5, 110 65, 160 30 S 240 -5, 200 30 S 160 55, 200 30 C 240 5, 290 65, 340 30 S 380 20, 390 30"/><circle cx="200" cy="30" r="4"/></svg>
+  <figure class="plate reveal"><div class="kb"><img src="img/manor.jpg" alt="" loading="lazy"></div><figcaption>A Cotswold manor like Cherington Park, where John Cook rose from butler to running the whole estate</figcaption></figure>
+  <div class="text">
+    <div class="kicker reveal">Hector&#x27;s great-great-great-grandfather</div>
+    <h2 class="reveal">The man behind the watch</h2>
+    <div class="sub reveal">John Cook, butler and estate bailiff at Cherington Park</div>
+    <div class="rule"></div>
+    <div class="ornament" data-orn="watch"></div>
+    <div class="facts reveal"><div class="fact"><span class="big" data-count="1893">1893</span><span class="small">married in Tetbury</span></div><div class="fact"><span class="big" data-count="1901">1901</span><span class="small">butler</span></div><div class="fact"><span class="big" data-count="1911">1911</span><span class="small">estate bailiff</span></div></div>
+    <div class="body"><p>Peter had a pocket watch that came to him from his grandfather, who was said to have been the head man at a manor house. The story was true.</p><p>John Cook was born in Cirencester in about 1869. His father died when he was small, and his mother married Bruce Burchell, a bootmaker in Tetbury. By the age of 22 John was in service. He married Emma Compton <span class="gen">(Hector's great-great-great-grandmother)</span> in Tetbury on 23 May 1893.</p><p>By 1901 he was the butler at Cherington Park, a Cotswold manor house owned by two unmarried sisters, Constance and Gertrude George. A butler looked after the wine and the silver, waited at table, answered the front door and locked up at night. Most butlers had to live in and stay single, but John had his own home in the village with Emma and their girls, Winifred and Ethel.</p><p>By 1911 he had moved from the dining room to the land. He was the estate bailiff, the man who ran the place day to day: hiring the men, watching over the farms, woods and fences, dealing with the tenants and keeping the accounts. There were farms and plantations, a deer park, and a lake for boating and fishing where poachers were a nuisance.</p><p>On census night John and Emma were up at the big house with the sisters and their chauffeur, so Cherington Park had a motor car, and sixteen-year-old Winifred was minding things at home. John died at Cherington on 11 July 1929, when his grandson Peter was a year old, and that is how the watch came down to him.</p></div>
+    <div class="extras reveal">
+      <div><h4>On the map</h4><div class="chips"><button class="placechip" data-place="cherington">Cherington Park</button><button class="placechip" data-place="tetbury">Tetbury</button><button class="placechip" data-place="cirencester">Cirencester</button></div></div>
+      <div><h4>Read more</h4><ul><li><a href="https://en.wikipedia.org/wiki/Cherington,_Gloucestershire" target="_blank" rel="noopener">Cherington, Gloucestershire</a></li><li><a href="https://en.wikipedia.org/wiki/Butler" target="_blank" rel="noopener">The butler in Edwardian service</a></li><li><a href="https://en.wikipedia.org/wiki/Tetbury" target="_blank" rel="noopener">Tetbury</a></li></ul></div>
+    </div>
+  </div>
+</section>
+<section class="chapter leech" id="leech-roots" data-year="1709" data-era="Queen Anne and the first Georges">
+  <svg class="flourish" viewBox="0 0 400 60" aria-hidden="true"><path d="M10 30 C 60 -5, 110 65, 160 30 S 240 -5, 200 30 S 160 55, 200 30 C 240 5, 290 65, 340 30 S 380 20, 390 30"/><circle cx="200" cy="30" r="4"/></svg>
+  <figure class="plate reveal"><div class="kb"><img src="img/cotswolds.jpg" alt="" loading="lazy"></div><figcaption>The Cotswold hills around Tetbury, home to Winifred Cook&#x27;s family for generations</figcaption></figure>
+  <div class="text">
+    <div class="kicker reveal">Further back · the 1700s</div>
+    <h2 class="reveal">Cotswold stone and Cheshire salt</h2>
+    <div class="sub reveal">The oldest names on the Leech side</div>
+    <div class="rule"></div>
+    <div class="ornament" data-orn="sheep"></div>
+    <div class="facts reveal"><div class="fact"><span class="big" data-count="1709">1709</span><span class="small">oldest Leech-side wedding</span></div><div class="fact"><span class="big" data-count="1764">1764</span><span class="small">Theobald the flatman marries</span></div><div class="fact"><span class="big" data-count="300+">300+</span><span class="small">years of family</span></div></div>
+    <div class="body"><p>Behind these families stand older ones still: Hector's grandparents many times over, in the days of Queen Anne and the first King Georges.</p><p>Winifred Cook's people had lived around Tetbury for generations, in the wool and stone country of the southern Cotswolds. The family tree reaches back to Richard Mann and Sarah Bayly, married in 1709; to Thomas Browning and Elizabeth Price, married at Luckington in 1713; and to William Buckingham and Sarah Exell, married at Hawkesbury in 1727. They were farmers and labourers, weavers and shepherds, in villages that still look much as they did.</p><p>On Margaret's side the river families reach back to Theobald Verdon's wedding in Liverpool in 1764, and to Edward Gandy and Katherine Malbone, married at Witton, beside Northwich, in 1772.</p><p>And the Smallwoods and Cookes, the carpenters and blacksmiths of Betchton and Hassall, had been working wood and iron in the same few Cheshire villages for as long as anyone can tell.</p></div>
+    <div class="extras reveal">
+      <div><h4>On the map</h4><div class="chips"><button class="placechip" data-place="luckington">Luckington</button><button class="placechip" data-place="hawkesbury">Hawkesbury</button><button class="placechip" data-place="tetbury">Tetbury</button><button class="placechip" data-place="northwich">Northwich and Witton</button></div></div>
+      <div><h4>Read more</h4><ul><li><a href="https://en.wikipedia.org/wiki/Cotswolds" target="_blank" rel="noopener">The Cotswolds</a></li><li><a href="https://en.wikipedia.org/wiki/Cotswold_sheep" target="_blank" rel="noopener">The Cotswold wool trade</a></li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="ridgewells" class="divider ridgewell">
+  <svg class="bigswirl" viewBox="0 0 600 600" aria-hidden="true"><path d="M300 300 m-6 0 a6 6 0 1 1 12 0 a18 18 0 1 1 -36 0 a36 36 0 1 1 72 0 a60 60 0 1 1 -120 0 a90 90 0 1 1 180 0 a126 126 0 1 1 -252 0 a168 168 0 1 1 336 0 a216 216 0 1 1 -432 0"/></svg>
+  <div class="inner">
+    <div class="kick">Part two</div>
+    <h2>The Ridgewells</h2>
+    <div class="rule"></div>
+    <p class="italic">Granny Clare's family</p>
+    <p class="places">Essex · The royal parks · Leytonstone · Kingston · Devon · Bottesford</p>
+  </div>
+</section>
+
+<section class="chapter ridgewell" id="maurice-celia" data-year="1960" data-era="Post-war holidays">
+  <svg class="flourish" viewBox="0 0 400 60" aria-hidden="true"><path d="M10 30 C 60 -5, 110 65, 160 30 S 240 -5, 200 30 S 160 55, 200 30 C 240 5, 290 65, 340 30 S 380 20, 390 30"/><circle cx="200" cy="30" r="4"/></svg>
+  <figure class="plate reveal"><div class="kb"><img src="img/torquay.jpg" alt="" loading="lazy"></div><figcaption>Summer by the sea in Torquay, where Celia stepped into the road and met Maurice</figcaption></figure>
+  <div class="text">
+    <div class="kicker reveal">Hector&#x27;s great-grandparents</div>
+    <h2 class="reveal">Maurice and Celia</h2>
+    <div class="sub reveal">Maurice Ridgewell and Celia Hunt</div>
+    <div class="rule"></div>
+    <div class="ornament" data-orn="tennis"></div>
+    <div class="facts reveal"><div class="fact"><span class="big" data-count="Torquay">Torquay</span><span class="small">where they met</span></div><div class="fact"><span class="big" data-count="1977">1977</span><span class="small">joins the tennis club</span></div><div class="fact"><span class="big" data-count="40+ years">40+ years</span><span class="small">with the Rabbits</span></div></div>
+    <div class="body"><p>Maurice Ridgewell and Celia Hunt <span class="gen">(Hector's great-grandparents)</span> met on holiday in <a href="https://en.wikipedia.org/wiki/Torquay" target="_blank" rel="noopener">Torquay</a>. Maurice was there with his friend Richard, who had a <a href="https://en.wikipedia.org/wiki/Lambretta" target="_blank" rel="noopener">Lambretta</a>, and Celia with her friend Julie. The girls decided there weren't many men about, so they went looking.</p><p>Outside the San Remo Hotel, Celia stepped boldly into the road and said, “May I introduce you to the San Remo Hotel?” Richard took one look and said something like, “This one seems a bit tricky for me. Maybe you'd better handle this one, Maurice.” And that was the start of Maurice and Celia.</p><p>Maurice was the son of Reginald Ridgewell, who served in the RAF, and Dorothy Woolmer, a milkman's daughter <span class="gen">(Hector's great-great-grandparents)</span>. Celia was the daughter of Percy Hunt, a civil servant, and Nancie Hudson, a schoolmaster's daughter, both of Kingston upon Thames <span class="gen">(two more of Hector's great-great-grandparents)</span>. Their daughter Clare is Hector's grandmother.</p><p>Maurice made his career in business. He joined a company owned by Americans, worked his way up the ladder, and in the end took over the European side of the business. Over the years he ran businesses of his own as well.</p><p>His great love was tennis. In 1977 he joined St George's Hill Tennis Club in Weybridge, and he was part of the club for more than forty years. He started a group there called the Rabbits, who met every week for friendly games, and for twenty years he and Celia never missed the club's New Year's Eve ball.</p></div>
+    <div class="extras reveal">
+      <div><h4>On the map</h4><div class="chips"><button class="placechip" data-place="torquay">Torquay</button><button class="placechip" data-place="weybridge">St George&#x27;s Hill, Weybridge</button></div></div>
+      <div><h4>Read more</h4><ul><li><a href="https://en.wikipedia.org/wiki/English_Riviera" target="_blank" rel="noopener">The English Riviera</a></li><li><a href="https://en.wikipedia.org/wiki/Lambretta" target="_blank" rel="noopener">Lambretta scooters</a></li></ul></div>
+    </div>
+  </div>
+</section>
+<section class="chapter ridgewell" id="reginald-dorothy" data-year="1931" data-era="Between the wars">
+  <svg class="flourish" viewBox="0 0 400 60" aria-hidden="true"><path d="M10 30 C 60 -5, 110 65, 160 30 S 240 -5, 200 30 S 160 55, 200 30 C 240 5, 290 65, 340 30 S 380 20, 390 30"/><circle cx="200" cy="30" r="4"/></svg>
+  <figure class="plate reveal"><div class="kb"><img src="img/raf.jpg" alt="" loading="lazy"></div><figcaption>RAF ground crew in the 1930s, the life Reginald and Dorothy followed from station to station</figcaption></figure>
+  <div class="text">
+    <div class="kicker reveal">Hector&#x27;s great-great-grandparents</div>
+    <h2 class="reveal">The gardener&#x27;s son and the milkman&#x27;s daughter</h2>
+    <div class="sub reveal">Reginald Ridgewell and Dorothy Woolmer, Maurice&#x27;s parents</div>
+    <div class="rule"></div>
+    <div class="ornament" data-orn="plane"></div>
+    <div class="facts reveal"><div class="fact"><span class="big" data-count="1918">1918</span><span class="small">the RAF is born</span></div><div class="fact"><span class="big" data-count="1931">1931</span><span class="small">Reginald marries Dorothy</span></div><div class="fact"><span class="big" data-count="1969">1969</span><span class="small">Dorothy watches the Moon landing</span></div></div>
+    <div class="body"><p>Reginald Ridgewell was born in 1905, the son of a royal parks gardener <span class="gen">(Hector's great-great-great-grandfather)</span>. Dorothy Woolmer was born in February 1908, a milkman's daughter from Leytonstone <span class="gen">(the milkman is another of Hector's great-great-great-grandfathers)</span>.</p><p>Both lost a parent young. Reginald's mother had died by the time he was six, and he was brought up in Clapham by his father and his big sister Florence. Dorothy was thirteen when her father died, ten days before Christmas. They married in east London in the summer of 1931. He was 26 and she was 23.</p><p>Reginald served in the ranks of the <a href="https://en.wikipedia.org/wiki/Royal_Air_Force" target="_blank" rel="noopener">RAF</a>, a service younger than he was: it was formed in 1918, when he was thirteen. Most of the Air Force worked on the ground, mending engines, patching wings, driving lorries and keeping the stores, and moved from station to station every few years with their families following.</p><p>When war was declared in September 1939, Dorothy was keeping house at 10 Homeland Road in <a href="https://en.wikipedia.org/wiki/King%27s_Lynn" target="_blank" rel="noopener">King's Lynn</a>, in Norfolk. The county was full of airfields, and the RAF stations at <a href="https://en.wikipedia.org/wiki/RAF_Marham" target="_blank" rel="noopener">Marham</a> and Bircham Newton were both a short drive from the town.</p><p>Reginald died in Surrey in 1986. Dorothy lived to ninety and died in 1998, and some of us remember her. She was born a few months before the first aeroplane flight in Britain, when milk still came round in a can, and she lived to see men walk on the moon.</p></div>
+    <div class="extras reveal">
+      <div><h4>On the map</h4><div class="chips"><button class="placechip" data-place="clapham">Clapham</button><button class="placechip" data-place="kingslynn">King&#x27;s Lynn</button><button class="placechip" data-place="marham">RAF Marham</button></div></div>
+      <div><h4>Read more</h4><ul><li><a href="https://en.wikipedia.org/wiki/RAF_Bircham_Newton" target="_blank" rel="noopener">RAF Bircham Newton</a></li><li><a href="https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/1939-register/" target="_blank" rel="noopener">The 1939 Register</a></li></ul></div>
+    </div>
+  </div>
+</section>
+<section class="chapter ridgewell" id="john-ridgewell" data-year="1911" data-era="Coronation summer">
+  <svg class="flourish" viewBox="0 0 400 60" aria-hidden="true"><path d="M10 30 C 60 -5, 110 65, 160 30 S 240 -5, 200 30 S 160 55, 200 30 C 240 5, 290 65, 340 30 S 380 20, 390 30"/><circle cx="200" cy="30" r="4"/></svg>
+  <figure class="plate reveal"><div class="pair"><img src="img/crocuses.jpg" alt="" loading="lazy"><img src="img/gardens.jpg" alt="" loading="lazy"></div><figcaption>Crocuses in St James&#x27;s Park, 1906, and the gardens in front of Buckingham Palace, 1907, by Lady Victoria Manners: John Ridgewell&#x27;s park</figcaption></figure>
+  <div class="text">
+    <div class="kicker reveal">Hector&#x27;s great-great-great-grandfather</div>
+    <h2 class="reveal">The gardener in the royal parks</h2>
+    <div class="sub reveal">John Ridgewell, St James&#x27;s Park and Green Park</div>
+    <div class="rule"></div>
+    <div class="ornament" data-orn="petals"></div>
+    <div class="facts reveal"><div class="fact"><span class="big" data-count="1866">1866</span><span class="small">born in Radwinter</span></div><div class="fact"><span class="big" data-count="22 June 1911">22 June 1911</span><span class="small">the coronation passes his park</span></div><div class="fact"><span class="big" data-count="3">3</span><span class="small">children raised alone</span></div></div>
+    <div class="body"><p>John Ridgewell, Reginald's father, was baptised in the Essex village of Radwinter in May 1866 and started work as a farm boy. Farm wages were poor and London was growing, and by 1891 he had gone to the city.</p><p>His wife, Sarah Blackman <span class="gen">(Hector's great-great-great-grandmother)</span>, was a farm worker's daughter from Calne in Wiltshire who had come to London as a cook. They married in 1897, and in 1901 they were in Battersea, where John worked as a labourer for the gardeners. By the spring of 1911 Sarah had died, still in her thirties, and John was bringing up three children on his own in Clapham: Florence, 12, Reginald, 6, and Elsie, 4. His job is written down as “Park Labourer Gardener”, at <a href="https://en.wikipedia.org/wiki/Green_Park" target="_blank" rel="noopener">Green Park</a> and <a href="https://en.wikipedia.org/wiki/St_James%27s_Park" target="_blank" rel="noopener">St James's Park</a>, the two royal parks beside Buckingham Palace.</p><p>He could hardly have been there in a grander year. On 16 May 1911 King George V unveiled the <a href="https://en.wikipedia.org/wiki/Victoria_Memorial,_London" target="_blank" rel="noopener">Victoria Memorial</a> outside the palace gates, and on 22 June he was <a href="https://en.wikipedia.org/wiki/Coronation_of_George_V_and_Mary" target="_blank" rel="noopener">crowned</a>, and the procession came down the Mall along the edge of John's park.</p><p>A gardener's year in St James's Park began with crocuses and daffodils in the grass. In early summer thousands of young plants, raised under glass in Hyde Park, were bedded out in patterns, and by high summer the beds blazed with scarlet geraniums. The great enemy was fog: every house in London burned coal, and the soot coated the leaves. Until 1905 there were even cows in the park, and visitors could buy a cup of milk fresh from the cow.</p></div>
+    <div class="extras reveal">
+      <div><h4>On the map</h4><div class="chips"><button class="placechip" data-place="stjames">St James&#x27;s Park and Green Park</button><button class="placechip" data-place="battersea">Battersea</button><button class="placechip" data-place="clapham">Clapham</button><button class="placechip" data-place="calne">Calne, Wiltshire</button></div></div>
+      <div><h4>Read more</h4><ul><li><a href="https://www.royalparks.org.uk/visit/parks/st-jamess-park" target="_blank" rel="noopener">The Royal Parks</a></li><li><a href="https://en.wikipedia.org/wiki/Bedding_(horticulture)" target="_blank" rel="noopener">Victorian bedding schemes</a></li></ul></div>
+    </div>
+  </div>
+</section>
+<section class="chapter ridgewell" id="radwinter" data-year="1881" data-era="Victorian Essex">
+  <svg class="flourish" viewBox="0 0 400 60" aria-hidden="true"><path d="M10 30 C 60 -5, 110 65, 160 30 S 240 -5, 200 30 S 160 55, 200 30 C 240 5, 290 65, 340 30 S 380 20, 390 30"/><circle cx="200" cy="30" r="4"/></svg>
+  <figure class="plate reveal"><div class="kb"><img src="img/radwinter.jpg" alt="" loading="lazy"></div><figcaption>Ploughing the heavy Essex clay, the Ridgewells&#x27; work at Radwinter for generations</figcaption></figure>
+  <div class="text">
+    <div class="kicker reveal">Hector&#x27;s great-great-great-great-grandparents</div>
+    <h2 class="reveal">The farm boys of Radwinter</h2>
+    <div class="sub reveal">William and Rebecca Ridgewell, Radwinter, Essex</div>
+    <div class="rule"></div>
+    <div class="ornament" data-orn="plough"></div>
+    <div class="facts reveal"><div class="fact"><span class="big" data-count="11 miles">11 miles</span><span class="small">walked to plough an acre</span></div><div class="fact"><span class="big" data-count="1874">1874</span><span class="small">the great fire</span></div><div class="fact"><span class="big" data-count="95">95</span><span class="small">people made homeless</span></div></div>
+    <div class="body"><p>As far back as the records go, the Ridgewells worked on other people's land at <a href="https://en.wikipedia.org/wiki/Radwinter" target="_blank" rel="noopener">Radwinter</a>, four miles from Saffron Walden. Their name comes from another Essex village, called <a href="https://en.wikipedia.org/wiki/Ridgewell" target="_blank" rel="noopener">Ridgewell</a>.</p><p>In 1881 John was 15 and his brother James was 10, and both were farm labourers. Boys began with the small jobs: scaring birds off the seed, picking stones, leading the horses. A man with a plough and two horses walked about eleven miles to turn over a single acre, and then did it again the next day. Harvest was the hardest month and the best paid, and afterwards the women and children went gleaning, gathering the fallen ears to make their own flour.</p><p>Their father William <span class="gen">(Hector's great-great-great-great-grandfather)</span> was a farm labourer all his life. That year he and his wife Rebecca had six of their children at home, and William's old mother, Rebecca Jarvis <span class="gen">(a great-great-great-great-great-grandmother)</span>, who was 74. Her family's story goes back further than any other in this book.</p><p>Rebecca's own father, Thomas Lagden <span class="gen">(another great-great-great-great-great-grandfather)</span>, was a shepherd for thirty years. At lambing time a shepherd slept out with the flock in a wooden hut on wheels.</p><p>In May 1874, when John was eight, a fire swept through Radwinter. Twenty-four buildings burned and 95 people lost their homes. The rector had the middle of the village rebuilt by a fashionable London architect, which is why this small farming village looks so grand today. John would have remembered that day all his life.</p></div>
+    <div class="extras reveal">
+      <div><h4>On the map</h4><div class="chips"><button class="placechip" data-place="radwinter">Radwinter</button><button class="placechip" data-place="saffronwalden">Saffron Walden</button></div></div>
+      <div><h4>Read more</h4><ul><li><a href="https://en.wikipedia.org/wiki/Gleaning" target="_blank" rel="noopener">Gleaning</a></li><li><a href="https://en.wikipedia.org/wiki/Shepherd%27s_hut" target="_blank" rel="noopener">Shepherd&#x27;s huts</a></li><li><a href="https://en.wikipedia.org/wiki/Saffron_Walden_Museum" target="_blank" rel="noopener">Saffron Walden Museum</a></li></ul></div>
+    </div>
+  </div>
+</section>
+<section class="chapter ridgewell" id="thaxted" data-year="1566" data-era="Elizabethan England">
+  <svg class="flourish" viewBox="0 0 400 60" aria-hidden="true"><path d="M10 30 C 60 -5, 110 65, 160 30 S 240 -5, 200 30 S 160 55, 200 30 C 240 5, 290 65, 340 30 S 380 20, 390 30"/><circle cx="200" cy="30" r="4"/></svg>
+  <figure class="plate reveal"><div class="kb"><img src="img/thaxted.jpg" alt="" loading="lazy"></div><figcaption>Thaxted in Tudor times, where Jacob Jarvis and Catherine Pory married in 1566: the oldest date in this book</figcaption></figure>
+  <div class="text">
+    <div class="kicker reveal">Fifteen generations back</div>
+    <h2 class="reveal">Thaxted, 1566</h2>
+    <div class="sub reveal">The Jarvis family, the oldest names in our tree</div>
+    <div class="rule"></div>
+    <div class="ornament" data-orn="greats"></div>
+    <div class="facts reveal"><div class="fact"><span class="big" data-count="1566">1566</span><span class="small">the oldest wedding</span></div><div class="fact"><span class="big" data-count="460">460</span><span class="small">years ago</span></div><div class="fact"><span class="big" data-count="15">15</span><span class="small">generations to Hector</span></div></div>
+    <div class="body"><p>The old woman of 74 by William Ridgewell's fire in 1881 was born Rebecca Jarvis <span class="gen">(Hector's great-great-great-great-great-grandmother)</span>, and through her the family reaches back four hundred and sixty years, to <a href="https://en.wikipedia.org/wiki/Thaxted" target="_blank" rel="noopener">Thaxted</a>, a small Essex town with a great church and a timber-framed <a href="https://en.wikipedia.org/wiki/Thaxted_Guildhall" target="_blank" rel="noopener">Guildhall</a>.</p><p>On 8 November 1637 Abraham Jarvis married Maria Overall in Thaxted church <span class="gen">(Hector's eleven-times-great-grandparents)</span>. Charles I was king, and the Civil War was five years away. Abraham's parents, Thomas Jarvis and Maria Heler <span class="gen">(twelve times great)</span>, had married in the same church in September 1593, when Elizabeth I was on the throne.</p><p>And Thomas's parents, Jacob Jarvis and Catherine Pory, married there on 8 September 1566. Shakespeare was two years old. That wedding is the oldest date in this book. Jacob and Catherine are Hector's thirteen-times-great-grandparents, fifteen generations back.</p><p>Thaxted had grown rich in the Middle Ages on making knives, and its <a href="https://en.wikipedia.org/wiki/Church_of_St_John_the_Baptist,_Thaxted" target="_blank" rel="noopener">church</a> and Guildhall were already old when Jacob and Catherine were married. Both are still there. Stand in the nave and you are standing where they stood.</p><p>From Thaxted the Jarvises moved a few miles to the villages of Wimbish and Radwinter, and there, over two hundred years, their story joins the Ridgewells'.</p></div>
+    <div class="extras reveal">
+      <div><h4>On the map</h4><div class="chips"><button class="placechip" data-place="thaxted">Thaxted</button><button class="placechip" data-place="radwinter">Radwinter</button></div></div>
+      <div><h4>Read more</h4><ul><li><a href="https://en.wikipedia.org/wiki/Thaxted_Guildhall" target="_blank" rel="noopener">Thaxted Guildhall</a></li><li><a href="https://en.wikipedia.org/wiki/Elizabethan_era" target="_blank" rel="noopener">Elizabethan England</a></li></ul></div>
+    </div>
+  </div>
+</section>
+<section class="chapter ridgewell" id="woolmer" data-year="1911" data-era="Edwardian London">
+  <svg class="flourish" viewBox="0 0 400 60" aria-hidden="true"><path d="M10 30 C 60 -5, 110 65, 160 30 S 240 -5, 200 30 S 160 55, 200 30 C 240 5, 290 65, 340 30 S 380 20, 390 30"/><circle cx="200" cy="30" r="4"/></svg>
+  <figure class="plate reveal"><div class="kb"><img src="img/milkman.jpg" alt="" loading="lazy"></div><figcaption>A milkman&#x27;s round at dawn: Frederick Woolmer&#x27;s working life in Leytonstone</figcaption></figure>
+  <div class="text">
+    <div class="kicker reveal">Hector&#x27;s great-great-great-grandparents</div>
+    <h2 class="reveal">The milkman of Leytonstone</h2>
+    <div class="sub reveal">Frederick Woolmer and Sarah Mills, Dorothy&#x27;s parents</div>
+    <div class="rule"></div>
+    <div class="ornament" data-orn="churn"></div>
+    <div class="facts reveal"><div class="fact"><span class="big" data-count="3 a.m.">3 a.m.</span><span class="small">the milk train arrives</span></div><div class="fact"><span class="big" data-count="3">3</span><span class="small">rounds a day</span></div><div class="fact"><span class="big" data-count="11">11</span><span class="small">people in one house</span></div></div>
+    <div class="body"><p>Dorothy's father, Frederick Woolmer <span class="gen">(Hector's great-great-great-grandfather)</span>, was a milkman in <a href="https://en.wikipedia.org/wiki/Leytonstone" target="_blank" rel="noopener">Leytonstone</a>, on the edge of Epping Forest.</p><p>The milk came in from the country by train, reaching London at three or four in the morning, and then the milkmen set out. There were no bottles on the doorstep. Frederick pushed a handcart, or led a horse and cart, with a great metal churn on board, and measured the milk into each customer's own jug. Nobody had a fridge, so he came round again later in the day. In 1913 a newspaper said London's milkmen did three rounds every weekday and two on Sundays, seven days a week, for less than a pound.</p><p>Frederick's wife Sarah <span class="gen">(Hector's great-great-great-grandmother)</span> was a widow when he married her in 1902. She brought four children with her, and they had four more. On census night in 1911 there were eleven people in the house: Sarah's older children Ethel, Edmund, Harold and Ernest; the little ones Frederick, Stanley, Dorothy and Rosie; and a niece, Lilley Pooley, a “daily girl” who went out cleaning. Three-year-old Dorothy can't have been short of company.</p><p>The years after were hard. Stanley died in 1915, aged about ten. Frederick died in the infirmary at Leytonstone on 15 December 1921, ten days before Christmas, and is buried at <a href="https://en.wikipedia.org/wiki/Chingford_Mount_Cemetery" target="_blank" rel="noopener">Chingford Mount</a>.</p></div>
+    <div class="extras reveal">
+      <div><h4>On the map</h4><div class="chips"><button class="placechip" data-place="leytonstone">Leytonstone</button><button class="placechip" data-place="chingford">Chingford Mount</button></div></div>
+      <div><h4>Read more</h4><ul><li><a href="https://en.wikipedia.org/wiki/Epping_Forest" target="_blank" rel="noopener">Epping Forest</a></li><li><a href="https://en.wikipedia.org/wiki/Milk_churn" target="_blank" rel="noopener">Milk churns</a></li></ul></div>
+    </div>
+  </div>
+</section>
+<section class="chapter ridgewell" id="percy-nancie" data-year="1917" data-era="The Great War">
+  <svg class="flourish" viewBox="0 0 400 60" aria-hidden="true"><path d="M10 30 C 60 -5, 110 65, 160 30 S 240 -5, 200 30 S 160 55, 200 30 C 240 5, 290 65, 340 30 S 380 20, 390 30"/><circle cx="200" cy="30" r="4"/></svg>
+  <figure class="plate reveal"><div class="kb"><img src="img/kingston.jpg" alt="" loading="lazy"></div><figcaption>The Thames at Kingston, where Percy and Nancie grew up</figcaption></figure>
+  <div class="text">
+    <div class="kicker reveal">Hector&#x27;s great-great-grandparents</div>
+    <h2 class="reveal">Percy and Nancie</h2>
+    <div class="sub reveal">Percy Hunt and Nancie Hudson, Celia&#x27;s parents</div>
+    <div class="rule"></div>
+    <div class="ornament" data-orn="paint"></div>
+    <div class="facts reveal"><div class="fact"><span class="big" data-count="1898">1898</span><span class="small">born in Kingston</span></div><div class="fact"><span class="big" data-count="“until his fingers grow back”">“until his fingers grow back”</span><span class="small">the doctor&#x27;s note</span></div><div class="fact"><span class="big" data-count="58 years">58 years</span><span class="small">married</span></div></div>
+    <div class="body"><p>Percy Hunt <span class="gen">(Hector's great-great-grandfather)</span> was born in <a href="https://en.wikipedia.org/wiki/Kingston_upon_Thames" target="_blank" rel="noopener">Kingston upon Thames</a> on 6 September 1898, the seventh of ten children of a Post Office clerk, Joseph Hunt <span class="gen">(Hector's great-great-great-grandfather)</span>. He turned eighteen in the middle of the <a href="https://en.wikipedia.org/wiki/Battle_of_the_Somme" target="_blank" rel="noopener">Battle of the Somme</a>, and in 1917 he joined the <a href="https://en.wikipedia.org/wiki/Queen%27s_Westminsters" target="_blank" rel="noopener">Queen's Westminster Rifles</a>, who fought that year at Arras, near Ypres and at Cambrai.</p><p>The war took the two middle fingers of his hand. When he was discharged, the doctor added a joke to his papers. Soldiers wound <a href="https://en.wikipedia.org/wiki/Puttee" target="_blank" rel="noopener">puttees</a>, long strips of cloth, round their legs above the boot to protect their ankles (the family calls them “puppies”). Percy, the note said, was excused puttees “until his fingers grow back”.</p><p>It left deeper marks too. Percy had <a href="https://en.wikipedia.org/wiki/Shell_shock" target="_blank" rel="noopener">shell shock</a>, what we now call PTSD, and forty years later a dropped plate could still make him jump and leave him shaken.</p><p>After the war he went into the civil service like his father, working for a government ministry, and in the Second World War his office was sent north to <a href="https://en.wikipedia.org/wiki/Harrogate" target="_blank" rel="noopener">Harrogate</a>.</p><p>His joy was painting. On every holiday out came the watercolours, and Celia remembered the train pulling into the station while her father hurried to finish one more picture. His watercolours even illustrated a book on religion.</p><p>Nancie Hudson <span class="gen">(Hector's great-great-grandmother)</span> was born on 15 August 1908, a schoolmaster's daughter, also in Kingston. Her mother died in 1916, when Nancie was seven. Percy and Nancie married in Surrey on 19 April 1933 and were together for fifty-eight years. Percy died in November 1991, aged 93, a few months after his great-grandson Daniel was born. Nancie died the following October.</p></div>
+    <div class="extras reveal">
+      <div><h4>On the map</h4><div class="chips"><button class="placechip" data-place="kingston">Kingston upon Thames</button><button class="placechip" data-place="arras">Arras, France</button><button class="placechip" data-place="harrogate">Harrogate</button></div></div>
+      <div><h4>Read more</h4><ul><li><a href="https://en.wikipedia.org/wiki/Battle_of_Arras_(1917)" target="_blank" rel="noopener">Battle of Arras, 1917</a></li><li><a href="https://en.wikipedia.org/wiki/Battle_of_Cambrai_(1917)" target="_blank" rel="noopener">Battle of Cambrai</a></li></ul></div>
+    </div>
+  </div>
+</section>
+<section class="chapter ridgewell" id="hunt" data-year="1901" data-era="Edwardian London">
+  <svg class="flourish" viewBox="0 0 400 60" aria-hidden="true"><path d="M10 30 C 60 -5, 110 65, 160 30 S 240 -5, 200 30 S 160 55, 200 30 C 240 5, 290 65, 340 30 S 380 20, 390 30"/><circle cx="200" cy="30" r="4"/></svg>
+  <figure class="plate reveal"><div class="archive"><img src="img/sorting.jpg" alt="" loading="lazy"><blockquote>“Post a letter in the morning, and have the answer by teatime.”</blockquote></div><figcaption>Sorting the London post in 1912, while Joseph Hunt worked at Post Office headquarters. Look for the shelf marked Kingston Road.</figcaption></figure>
+  <div class="text">
+    <div class="kicker reveal">Hector&#x27;s great-great-great-grandparents</div>
+    <h2 class="reveal">The Post Office man</h2>
+    <div class="sub reveal">Joseph Hunt and Anne Lake, Celia&#x27;s grandparents</div>
+    <div class="rule"></div>
+    <div class="ornament" data-orn="tube"></div>
+    <div class="facts reveal"><div class="fact"><span class="big" data-count="12">12</span><span class="small">deliveries a day</span></div><div class="fact"><span class="big" data-count="10">10</span><span class="small">children</span></div><div class="fact"><span class="big" data-count="“0 days”">“0 days”</span><span class="small">Phyllis, 1901 census</span></div></div>
+    <div class="body"><p>Celia's grandfather, Joseph Hunt <span class="gen">(Hector's great-great-great-grandfather)</span>, was born in Rochford, Essex, in 1856, into a family of tailors. His grandfather Thomas <span class="gen">(Hector's great-great-great-great-great-grandfather)</span> was a tailor in the village of <a href="https://en.wikipedia.org/wiki/Writtle" target="_blank" rel="noopener">Writtle</a> near Chelmsford, and so was his father, Thomas Robert <span class="gen">(a great-great-great-great-grandfather)</span>: in the census of 1851 the two of them are listed one under the other at Writtle, father and son, both tailors, in the same house. By the time Joseph was a boy his father was a master tailor in Rochford with two men and a boy working for him.</p><p>Joseph went another way. At fourteen he was a clerk, and at twenty-four a telegraph clerk in the civil service, the high technology of the day. In 1885 he married Anne Lake <span class="gen">(Hector's great-great-great-grandmother)</span>, the mayor's granddaughter from Great Torrington, and by 1901 he was in the Secretary's Office at the <a href="https://en.wikipedia.org/wiki/General_Post_Office" target="_blank" rel="noopener">General Post Office</a>: head office.</p><p>He worked in G.P.O. North, the huge new headquarters at <a href="https://en.wikipedia.org/wiki/St_Martin%27s_Le_Grand" target="_blank" rel="noopener">St Martin's-le-Grand</a> beside St Paul's. Next door stood the <a href="https://en.wikipedia.org/wiki/Central_Telegraph_Office" target="_blank" rel="noopener">Central Telegraph Office</a>, with hundreds of machines and a web of tubes that shot telegrams under the streets by air. Post a letter in the morning, and have the answer by teatime: London had twelve deliveries a day.</p><p>Joseph and Anne brought up ten children in Kingston: Mary, John, Robert, Nellie, Doris, Montague, Percy, Phyllis, Kenneth and David. The census of 31 March 1901 gives Phyllis's age as “0 days”. She was born the day the family was counted.</p><p>In 1939, aged 83, Joseph was living at 37 Richmond Park Road, a short walk from the deer. He died on 4 August 1949, aged 92. He was born the year the Crimean War ended and lived to read about the atomic bomb.</p></div>
+    <div class="extras reveal">
+      <div><h4>On the map</h4><div class="chips"><button class="placechip" data-place="stmartins">St Martin&#x27;s-le-Grand</button><button class="placechip" data-place="kingston">Kingston upon Thames</button><button class="placechip" data-place="rochford">Rochford</button><button class="placechip" data-place="writtle">Writtle</button><button class="placechip" data-place="richmondpark">Richmond Park Road</button></div></div>
+      <div><h4>Read more</h4><ul><li><a href="https://www.postalmuseum.org/" target="_blank" rel="noopener">The Postal Museum</a></li><li><a href="https://en.wikipedia.org/wiki/Postman%27s_Park" target="_blank" rel="noopener">Postman&#x27;s Park</a></li><li><a href="https://en.wikipedia.org/wiki/Pneumatic_tube" target="_blank" rel="noopener">Pneumatic tube post</a></li></ul></div>
+    </div>
+  </div>
+</section>
+<section class="chapter ridgewell" id="lake" data-year="1851" data-era="Early Victorian Devon">
+  <svg class="flourish" viewBox="0 0 400 60" aria-hidden="true"><path d="M10 30 C 60 -5, 110 65, 160 30 S 240 -5, 200 30 S 160 55, 200 30 C 240 5, 290 65, 340 30 S 380 20, 390 30"/><circle cx="200" cy="30" r="4"/></svg>
+  <figure class="plate reveal"><div class="kb"><img src="img/gloves.jpg" alt="" loading="lazy"></div><figcaption>Gloves sewn at a cottage window in north Devon: a thousand women did this work for the mayor, Thomas Hancock Lake</figcaption></figure>
+  <div class="text">
+    <div class="kicker reveal">Hector&#x27;s great-great-great-great-great-grandfather</div>
+    <h2 class="reveal">The mayor with a thousand women</h2>
+    <div class="sub reveal">Thomas Hancock Lake, glove maker of Great Torrington</div>
+    <div class="rule"></div>
+    <div class="ornament" data-orn="counter"></div>
+    <div class="facts reveal"><div class="fact"><span class="big" data-count="1000">1000</span><span class="small">women sewing gloves</span></div><div class="fact"><span class="big" data-count="8">8</span><span class="small">men cutting leather</span></div><div class="fact"><span class="big" data-count="1851">1851</span><span class="small">mayor of Torrington</span></div></div>
+    <div class="body"><p>Celia always remembered that there was a mayor in the family, and that he made gloves. She was right.</p><p>Thomas Hancock Lake was Anne Lake's grandfather, Celia's great-great-grandfather and Hector's great-great-great-great-great-grandfather. On census night in 1851 the clerk wrote down his job in eight words: “Mayor Glove Manufacturer Employ 8 Men 1000 Women”. He was 48, a widower, living in <a href="https://en.wikipedia.org/wiki/Great_Torrington" target="_blank" rel="noopener">Great Torrington</a>, a hilltop market town in north Devon, with six children at home.</p><p>Torrington was a glove town. The skins were cut in the master's workshop and sent out in bundles to women who sewed them at home. So picture eight men cutting leather in Well Street, and cottage windows for miles around with a woman at each one, stitching fingers by daylight. Nobody respectable went out without gloves, and Torrington's went to London and abroad.</p><p>A mayor then did real work, and did it unpaid. He chaired the council and sat as a magistrate at the Guildhall, judging his neighbours for drunkenness, small thefts and unpaid debts. The year before, Thomas had been the town's Inspector of Weights and Measures, the man who checked that the shopkeepers' scales were honest.</p><p>He died in February 1863 and was buried at <a href="https://en.wikipedia.org/wiki/Weare_Giffard" target="_blank" rel="noopener">Weare Giffard</a>, down the river. His son John <span class="gen">(Hector's great-great-great-great-grandfather)</span> carried on the business but died young, when his little daughter Anne was about five. Anne grew up, moved to London, and married Joseph Hunt.</p></div>
+    <div class="extras reveal">
+      <div><h4>On the map</h4><div class="chips"><button class="placechip" data-place="torrington">Great Torrington</button><button class="placechip" data-place="wearegiffard">Weare Giffard</button></div></div>
+      <div><h4>Read more</h4><ul><li><a href="https://en.wikipedia.org/wiki/Glove" target="_blank" rel="noopener">Glove making</a></li><li><a href="https://www.torringtonmuseum.org.uk/" target="_blank" rel="noopener">Torrington Museum</a></li></ul></div>
+    </div>
+  </div>
+</section>
+<section class="chapter ridgewell" id="hudson" data-year="1907" data-era="Edwardian England">
+  <svg class="flourish" viewBox="0 0 400 60" aria-hidden="true"><path d="M10 30 C 60 -5, 110 65, 160 30 S 240 -5, 200 30 S 160 55, 200 30 C 240 5, 290 65, 340 30 S 380 20, 390 30"/><circle cx="200" cy="30" r="4"/></svg>
+  <figure class="plate reveal"><div class="kb"><img src="img/saddler.jpg" alt="" loading="lazy"></div><figcaption>A village saddler&#x27;s workshop, like Joseph Hudson&#x27;s in Bottesford, where Fred grew up</figcaption></figure>
+  <div class="text">
+    <div class="kicker reveal">Hector&#x27;s great-great-great-grandparents</div>
+    <h2 class="reveal">The schoolmaster and the grocer&#x27;s daughter</h2>
+    <div class="sub reveal">Fred Hudson and Hattie Langrish, Nancie&#x27;s parents</div>
+    <div class="rule"></div>
+    <div class="ornament" data-orn="bell"></div>
+    <div class="facts reveal"><div class="fact"><span class="big" data-count="14">14</span><span class="small">a pupil teacher</span></div><div class="fact"><span class="big" data-count="1907">1907</span><span class="small">teaching in Kingston</span></div><div class="fact"><span class="big" data-count="2013">2013</span><span class="small">a letter from Australia</span></div></div>
+    <div class="body"><p>Nancie's father, John Frederick Hudson, known as Fred, was a saddler's son from <a href="https://en.wikipedia.org/wiki/Bottesford" target="_blank" rel="noopener">Bottesford</a> in Leicestershire. He grew up at what is now 28 Queen Street, known as “Daddy Hudson's”, where his father Joseph <span class="gen">(Hector's great-great-great-great-grandfather)</span> made saddles and harnesses in the workshop next door. Every farm, cart and carriage depended on horses, and a village needed its saddler as we need a garage.</p><p>Fred and his brother Herbert both became teachers, starting as <a href="https://en.wikipedia.org/wiki/Pupil_teacher" target="_blank" rel="noopener">pupil teachers</a> at fourteen, teaching the little ones by day and studying at night. By 1907 Fred was teaching in Kingston, where he captained the football club, played in the cricket eleven and ran the Teachers' Choral Society.</p><p>That August he married Hattie Langrish <span class="gen">(Hector's great-great-great-grandmother)</span>, the daughter of George Langrish, a master grocer of Kingston, and Ellen, a schoolteacher <span class="gen">(two more great-great-great-great-grandparents)</span>. Hattie died on 19 July 1916, aged 33.</p><p>In 1921 Fred married again and became headmaster of a school at Willingham in Lincolnshire, and he and his bride left for Skegness by motor car.</p><p>He retired to Chapel Street in Bottesford, where people who were children there still remember him: the much-loved Sunday school teacher who gave lessons at his house and drove an old Singer car whose engine rang like a bell. One of his pupils wrote from Australia in 2013 that Mr Hudson had introduced him to Kipling, and he had never forgotten it. Fred died in 1966 and is buried in Bottesford churchyard beside his parents.</p></div>
+    <div class="extras reveal">
+      <div><h4>On the map</h4><div class="chips"><button class="placechip" data-place="bottesford">Bottesford</button><button class="placechip" data-place="kingston">Kingston upon Thames</button><button class="placechip" data-place="willingham">Willingham by Stow</button><button class="placechip" data-place="skegness">Skegness</button></div></div>
+      <div><h4>Read more</h4><ul><li><a href="https://en.wikipedia.org/wiki/Belvoir_Castle" target="_blank" rel="noopener">Belvoir Castle</a></li><li><a href="https://en.wikipedia.org/wiki/Singer_Motors" target="_blank" rel="noopener">Singer Motors</a></li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="divider both">
+  <div class="inner">
+    <div class="kick">Where the rivers meet</div>
+    <h2>Jim and Clare</h2>
+    <div class="rule"></div>
+  </div>
+</section>
+
+<section class="chapter both" id="jim-clare" data-year="1984" data-era="Where the families meet">
+  <svg class="flourish" viewBox="0 0 400 60" aria-hidden="true"><path d="M10 30 C 60 -5, 110 65, 160 30 S 240 -5, 200 30 S 160 55, 200 30 C 240 5, 290 65, 340 30 S 380 20, 390 30"/><circle cx="200" cy="30" r="4"/></svg>
+  <figure class="plate reveal"><div class="kb"><img src="img/wires.jpg" alt="" loading="lazy"></div><figcaption>Telegraph wires over the City of London: the wires that both Jim&#x27;s and Clare&#x27;s great-grandfathers worked</figcaption></figure>
+  <div class="text">
+    <div class="kicker reveal">Where the two families meet</div>
+    <h2 class="reveal">Jim and Clare</h2>
+    <div class="sub reveal">Hector&#x27;s grandparents</div>
+    <div class="rule"></div>
+    <div class="ornament" data-orn="wires"></div>
+    <div class="facts reveal"><div class="fact"><span class="big" data-count="1871">1871</span><span class="small">John Stubbs, telegraph boy</span></div><div class="fact"><span class="big" data-count="1881">1881</span><span class="small">Joseph Hunt, telegraph clerk</span></div><div class="fact"><span class="big" data-count="1984">1984</span><span class="small">BT Centre on the same ground</span></div></div>
+    <div class="body"><p>Jim and Clare are Hector's grandparents. Their son Daniel, now Adam, was born in 1991, and their daughter Emma in 1993.</p><p>Jim spent his whole career at BT, in the years when BT was one of the great carriers of the world's telephone traffic, and he sold its systems across several continents. Clare worked in the buying department at Tesco until Emma was born.</p><p>Here is something neither of them could have known. BT grew out of the Post Office, and both their families were in it long before them. Jim's great-grandfather John Stubbs <span class="gen">(Hector's great-great-great-grandfather)</span> was a telegraph boy in Stafford at fifteen and a telegraph clerk by thirty-five. Clare's great-grandfather Joseph Hunt <span class="gen">(also Hector's great-great-great-grandfather)</span> was a telegraph clerk too, and went on to work at Post Office headquarters in St Martin's-le-Grand. A hundred years before Jim and Clare married, their great-grandfathers were tapping out Morse on the same national wires.</p><p>Next door to Joseph's office stood the <a href="https://en.wikipedia.org/wiki/Central_Telegraph_Office" target="_blank" rel="noopener">Central Telegraph Office</a>, where the country's telegrams were sent and received. It was burnt out in the Blitz and pulled down in 1967, and in 1984 BT built its head office, <a href="https://en.wikipedia.org/wiki/BT_Centre" target="_blank" rel="noopener">BT Centre</a>, on the very same ground. For nearly forty years Jim's company was run from the spot where the telegraph clerks of Joseph's day had worked the wires.</p></div>
+    <div class="extras reveal">
+      <div><h4>On the map</h4><div class="chips"><button class="placechip" data-place="stmartins">St Martin&#x27;s-le-Grand</button><button class="placechip" data-place="stafford">Stafford</button></div></div>
+      <div><h4>Read more</h4><ul><li><a href="https://en.wikipedia.org/wiki/BT_Group" target="_blank" rel="noopener">History of BT</a></li><li><a href="https://en.wikipedia.org/wiki/Electric_telegraphy_in_the_United_Kingdom" target="_blank" rel="noopener">The Post Office telegraph</a></li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="hector" class="hector" data-year="2025" data-era="Hector's year">
+  <div class="kick reveal">And the story goes on</div>
+  <h2 class="reveal">Hector</h2>
+  <div class="rule"></div>
+  <p class="reveal">Emma married Charles, and in 2025 their son was born: Hector. His middle name Sutton comes from his grandfather Jim, and it is also the name of the town where the Leeches made their home.</p>
+  <p class="reveal">On his mother's side, behind him stand boatmen and butlers, telegraph boys and tailors, a gardener at the palace gates, a milkman, a mayor, a bank manager and the nurse who looked after him. This story is theirs, and it is his.</p>
+  <p class="reveal small">His father's family, the Instones, have stories of their own, waiting for another book.</p>
+  <div class="constellation" aria-hidden="true"></div>
+</section>
+
+<section id="map" class="mapsec">
+  <div class="kick reveal">Where they lived</div>
+  <h2 class="reveal">The family map</h2>
+  <div class="mapbtns">
+    <button data-filter="all" class="on">Everyone</button>
+    <button data-filter="leech" class="l">The Leeches</button>
+    <button data-filter="ridgewell" class="r">The Ridgewells</button>
+    <button data-filter="journeys">Journeys</button>
+  </div>
+  <div id="leaflet"></div>
+  <p class="hint">Click a pin to read the story that happened there. The dotted lines are the moves that brought the families together.</p>
+</section>
+
+<section id="visit" class="visit">
+  <div class="kick reveal">Places to visit</div>
+  <h2 class="reveal">Where you can still stand where they stood</h2>
+  <div class="visitgrid"><div class="visitcol leech"><h3>The Leech side</h3><ul><li class="reveal"><a href="https://www.botanic.co.uk/" target="_blank" rel="noopener">Ventnor Botanic Garden, Isle of Wight</a><span>Built on the site of the hospital where Peter recovered and Margaret nursed.</span></li><li class="reveal"><a href="https://en.wikipedia.org/wiki/Cherington,_Gloucestershire" target="_blank" rel="noopener">Cherington, Gloucestershire</a><span>The Cotswold village of the Cooks, and the Trouble House inn on the road nearby.</span></li><li class="reveal"><a href="https://en.wikipedia.org/wiki/Sutton,_London" target="_blank" rel="noopener">Sutton, Surrey</a><span>The streets off Lind Road where the Leeches lived for three generations.</span></li><li class="reveal"><a href="https://en.wikipedia.org/wiki/Ancient_High_House" target="_blank" rel="noopener">Ancient High House, Stafford</a><span>A Tudor house on the street John Stubbs ran his telegrams along.</span></li><li class="reveal"><a href="https://en.wikipedia.org/wiki/Lion_Salt_Works" target="_blank" rel="noopener">Lion Salt Works and Anderton Boat Lift</a><span>The salt and the River Weaver that the Verdin barges carried.</span></li><li class="reveal"><a href="https://en.wikipedia.org/wiki/Mersey_Ferry" target="_blank" rel="noopener">Mersey Ferry to New Brighton</a><span>Margaret&#x27;s Wallasey, from the water.</span></li></ul></div><div class="visitcol ridgewell"><h3>The Ridgewell side</h3><ul><li class="reveal"><a href="https://www.royalparks.org.uk/visit/parks/st-jamess-park" target="_blank" rel="noopener">St James&#x27;s Park and Green Park</a><span>John Ridgewell&#x27;s flower beds, outside Buckingham Palace.</span></li><li class="reveal"><a href="https://en.wikipedia.org/wiki/Thaxted" target="_blank" rel="noopener">Radwinter, Thaxted and Saffron Walden</a><span>The farm village, the Jarvis church of 1566, and the museum&#x27;s jug from the great fire.</span></li><li class="reveal"><a href="https://www.postalmuseum.org/" target="_blank" rel="noopener">The Postal Museum and Postman&#x27;s Park</a><span>Joseph Hunt&#x27;s world, a short walk from where he worked.</span></li><li class="reveal"><a href="https://en.wikipedia.org/wiki/Richmond_Park" target="_blank" rel="noopener">Kingston and Richmond Park</a><span>Where the Hunts and the Hudsons grew up, and the deer at the end of Joseph&#x27;s road.</span></li><li class="reveal"><a href="https://en.wikipedia.org/wiki/Great_Torrington" target="_blank" rel="noopener">Great Torrington, Devon</a><span>Castle Hill, and Whites Lane where the glove factory stood.</span></li><li class="reveal"><a href="https://en.wikipedia.org/wiki/Bottesford" target="_blank" rel="noopener">Bottesford, Leicestershire</a><span>Fred Hudson&#x27;s grave by St Mary&#x27;s, with Belvoir Castle on the hill.</span></li></ul></div></div>
+</section>
+
+<section id="sources" class="sources">
+  <div class="kick reveal">Where this came from</div>
+  <h2 class="reveal">Sources and thanks</h2>
+  <p>The births, marriages and deaths come from the General Register Office indexes, searched through <a href="https://www.freebmd.org.uk/" target="_blank" rel="noopener">FreeBMD</a> and its volunteers. The households come from the census returns of 1841 to 1921 and the 1939 Register, and the older generations from parish registers in Essex, Cheshire, Staffordshire, Devon, Leicestershire and Surrey, read through <a href="https://www.familysearch.org/" target="_blank" rel="noopener">FamilySearch</a>.</p>
+  <p>Newspaper reports, wills and probate records, school and army records, and the reports of London's Medical Officers of Health (in the <a href="https://wellcomecollection.org/" target="_blank" rel="noopener">Wellcome Collection</a>) filled in the rest. Family memories came from those who still hold them.</p>
+  <p>The two paintings of the royal parks are by Lady Victoria Manners (1906–07) and the sorting-office photograph dates from 1912. All the other illustrations were made for the book.</p>
+  <p class="sign">Put together for Hector by his Uncle Adam (previously Daniel Leech), Christmas 2026</p>
+</section>
+
+<footer>
+  <svg class="swash" viewBox="0 0 300 40"><path d="M5 20 C 60 0, 90 40, 150 20 S 240 0, 295 20"/></svg>
+  <p>“Every family is a river with two sources.”</p>
+  <p class="small">Where We Come From · The Leeches and the Ridgewells · Christmas 2026</p>
+  <a href="#top" class="totop">Back to the beginning ↑</a>
+</footer>
+
+<script>window.FAMILY = {"places": {"ventnor": ["Ventnor, Isle of Wight", 50.5935, -1.2064, "leech", "The chest hospital where Peter recovered and Margaret nursed. Now Ventnor Botanic Garden.", "peter-margaret"], "sutton": ["Sutton, Surrey", 51.3618, -0.1945, "leech", "Home of the Leeches for three generations.", "sutton"], "wallasey": ["Wallasey and New Brighton", 53.437, -3.045, "leech", "Where Margaret grew up, looking across at Liverpool.", "wallasey"], "birkenhead": ["Birkenhead", 53.3934, -3.03, "leech", "Harold and Alice married at Christ Church, Claughton, 1920. William Verdin settled here.", "verdin"], "portsunlight": ["Port Sunlight", 53.354, -2.998, "leech", "The soap works where Alice was a typist.", "wallasey"], "northwich": ["Northwich and Witton", 53.262, -2.517, "leech", "Salt town on the River Weaver; Theobald the flatman's son baptised here, 1765.", "verdin"], "liverpool": ["Liverpool", 53.4048, -2.9916, "leech", "Theobald Verdon married Mary Broome, New Year's Eve 1764.", "verdin"], "stafford": ["Stafford", 52.8065, -2.1166, "leech", "John Stubbs, telegraph boy at fifteen. The Ancient High House is on the main street.", "stubbs"], "chester": ["Hoole, Chester", 53.198, -2.87, "leech", "John Stubbs, railway clerk, 1911.", "stubbs"], "crewe": ["Crewe", 53.099, -2.441, "leech", "The railway town where Anna Smallwood was born.", "stubbs"], "wolverhampton": ["Wolverhampton", 52.5862, -2.1288, "leech", "William Smallwood, railway carriage examiner.", "stubbs"], "hassall": ["Hassall and Betchton", 53.13, -2.33, "leech", "Carpenters and blacksmiths: the Smallwoods and the Cookes.", "stubbs"], "islington": ["Islington", 51.5362, -0.1033, "leech", "George John Leech, house painter, was born here about 1867.", "sutton"], "cherington": ["Cherington Park", 51.672, -2.129, "leech", "John Cook, butler and then estate bailiff.", "cook"], "tetbury": ["Tetbury", 51.637, -2.159, "leech", "John Cook married Emma Compton here, 1893.", "cook"], "cirencester": ["Cirencester", 51.719, -1.968, "leech", "John Cook was born here about 1869.", "cook"], "luckington": ["Luckington", 51.555, -2.238, "leech", "Thomas Browning married Elizabeth Price, 1713.", "leech-roots"], "hawkesbury": ["Hawkesbury", 51.583, -2.32, "leech", "William Buckingham married Sarah Exell, 1727.", "leech-roots"], "torquay": ["Torquay", 50.4619, -3.5253, "ridgewell", "Outside the San Remo Hotel, Celia met Maurice.", "maurice-celia"], "weybridge": ["St George's Hill, Weybridge", 51.357, -0.465, "ridgewell", "Maurice's tennis club for over forty years.", "maurice-celia"], "clapham": ["Clapham", 51.462, -0.138, "ridgewell", "John Ridgewell raised his three children here.", "john-ridgewell"], "kingslynn": ["King's Lynn", 52.754, 0.396, "ridgewell", "Dorothy kept house at 10 Homeland Road, 1939.", "reginald-dorothy"], "marham": ["RAF Marham", 52.648, 0.55, "ridgewell", "One of the Norfolk airfields near King's Lynn.", "reginald-dorothy"], "stjames": ["St James's Park and Green Park", 51.5025, -0.1348, "ridgewell", "John Ridgewell's flower beds, beside Buckingham Palace.", "john-ridgewell"], "battersea": ["Battersea", 51.474, -0.155, "ridgewell", "John and Sarah in 1901.", "john-ridgewell"], "calne": ["Calne, Wiltshire", 51.438, -2.005, "ridgewell", "Sarah Blackman's home before she went to London as a cook.", "john-ridgewell"], "radwinter": ["Radwinter", 52.007, 0.34, "ridgewell", "Ridgewell farm labourers; the great fire of 1874.", "radwinter"], "saffronwalden": ["Saffron Walden", 52.022, 0.24, "ridgewell", "The museum keeps a jug from the Radwinter fire.", "radwinter"], "thaxted": ["Thaxted", 51.954, 0.343, "ridgewell", "Jacob Jarvis married Catherine Pory here, 8 September 1566.", "thaxted"], "leytonstone": ["Leytonstone", 51.568, 0.009, "ridgewell", "Frederick Woolmer's milk round.", "woolmer"], "chingford": ["Chingford Mount", 51.617, -0.013, "ridgewell", "Frederick Woolmer is buried here.", "woolmer"], "kingston": ["Kingston upon Thames", 51.4123, -0.3007, "ridgewell", "Home of the Hunts and the Hudsons.", "percy-nancie"], "richmondpark": ["Richmond Park Road", 51.418, -0.288, "ridgewell", "Joseph Hunt, aged 83, in 1939.", "hunt"], "arras": ["Arras, France", 50.291, 2.777, "ridgewell", "Percy's battalion fought here in 1917.", "percy-nancie"], "harrogate": ["Harrogate", 53.9921, -1.5418, "ridgewell", "Percy's office was evacuated here in the Second World War.", "percy-nancie"], "stmartins": ["St Martin's-le-Grand", 51.5155, -0.0975, "both", "G.P.O. headquarters, the Central Telegraph Office, and later BT Centre.", "hunt"], "rochford": ["Rochford", 51.582, 0.706, "ridgewell", "Joseph Hunt born 1856, son of a master tailor.", "hunt"], "writtle": ["Writtle", 51.729, 0.428, "ridgewell", "Thomas and Thomas Robert Hunt, tailors, 1851.", "hunt"], "torrington": ["Great Torrington", 50.954, -4.144, "ridgewell", "Thomas Hancock Lake: mayor, glove maker, employer of a thousand women.", "lake"], "wearegiffard": ["Weare Giffard", 50.966, -4.174, "ridgewell", "Thomas Hancock Lake's grave, 1863.", "lake"], "bottesford": ["Bottesford", 52.943, -0.801, "ridgewell", "Daddy Hudson's saddlery, 28 Queen Street; Fred's grave.", "hudson"], "willingham": ["Willingham by Stow", 53.338, -0.684, "ridgewell", "Fred Hudson, headmaster, 1921.", "hudson"], "skegness": ["Skegness", 53.144, 0.336, "ridgewell", "Fred and his bride drove off here by motor car.", "hudson"]}, "journeys": [["radwinter", "clapham", "ridgewell", "John Ridgewell leaves the farm for London, 1880s"], ["torrington", "kingston", "ridgewell", "Anne Lake moves to London and marries Joseph Hunt, 1885"], ["bottesford", "kingston", "ridgewell", "Fred Hudson comes to teach in Kingston, by 1907"], ["thaxted", "radwinter", "ridgewell", "The Jarvises move to Wimbish and Radwinter"], ["leytonstone", "kingslynn", "ridgewell", "Dorothy follows the RAF to Norfolk"], ["wallasey", "ventnor", "leech", "Margaret goes south to nurse, 1950s"], ["sutton", "ventnor", "leech", "Peter sent to the island to mend his lungs"], ["cherington", "sutton", "leech", "Winifred Cook marries Sydney Leech, 1924"], ["stafford", "chester", "leech", "John Stubbs moves to the railway"], ["northwich", "birkenhead", "leech", "The Verdins come down the river to Birkenhead"], ["torquay", "kingston", "ridgewell", "Celia meets Maurice on holiday"]]};</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="js/app.js"></script>
 </body>
 </html>
