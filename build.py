@@ -8,7 +8,7 @@ GG = lambda n: "great-" * n + "grand"
 # Each chapter: id, side, year (for the era dial), era label, kicker, title, sub, img, caption,
 # paragraphs, links [(label, url)], places [place ids], ornament key, facts [(big, small)]
 CHAPTERS = [
- dict(id="peter-margaret", side="leech", year=1955, era="Post-war Britain", kicker="Hector's great-grandparents",
+ dict(id="peter-margaret", photos=[('f_pm_children.jpg', "Peter and Margaret with their children, Jim (Hector's Pops) and Judith"), ('f_pm_special.jpg', 'Peter and Margaret, dressed for a special day'), ('f_pm_ritz.jpg', 'At the Ritz for their diamond wedding anniversary'), ('f_pm_smiles.jpg', 'Margaret and Peter, all smiles'), ('f_pm_dayout.jpg', 'A family day out with Margaret and Peter'), ('f_pm_grandchild.jpg', 'Margaret with a new grandchild')], side="leech", year=1955, era="Post-war Britain", kicker="Hector's great-grandparents",
   title="The bank manager and his nurse", sub="Peter Leech and Margaret Stubbs", img="ventnor.jpg",
   caption="The hospital on the Undercliff at Ventnor, Isle of Wight: beds out on the balconies, where Peter was a patient and Margaret was his nurse",
   body=[
@@ -93,7 +93,7 @@ CHAPTERS = [
   links=[("The Cotswolds", W("Cotswolds")), ("The Cotswold wool trade", W("Cotswold_sheep"))],
   places=["luckington", "hawkesbury", "tetbury", "northwich"], orn="sheep", facts=[("1709", "oldest Leech-side wedding"), ("1764", "Theobald the flatman marries"), ("300+", "years of family")]),
 
- dict(id="maurice-celia", side="ridgewell", year=1960, era="Post-war holidays", kicker="Hector's great-grandparents",
+ dict(id="maurice-celia", photos=[('f_celia_snow.jpg', 'Celia and her sister Judy in the snow at Harrogate, 1941'), ('f_celia_flowers.jpg', 'Celia and her sister Penje gathering flowers at the Norfolk cottage, in a magazine feature'), ('f_happisburgh.jpg', 'Summer at Happisburgh, 1973: Clare and Nick in the sand'), ('f_cottage.jpg', 'Uncle Adam outside the family cottage in Norfolk')], side="ridgewell", year=1960, era="Post-war holidays", kicker="Hector's great-grandparents",
   title="Maurice and Celia", sub="Maurice Ridgewell and Celia Hunt", img="torquay.jpg",
   caption="Summer by the sea in Torquay, where Celia stepped into the road and met Maurice",
   body=[
@@ -163,7 +163,7 @@ CHAPTERS = [
   links=[("Epping Forest", W("Epping_Forest")), ("Milk churns", W("Milk_churn"))],
   places=["leytonstone", "chingford"], orn="churn", facts=[("3 a.m.", "the milk train arrives"), ("3", "rounds a day"), ("11", "people in one house")]),
 
- dict(id="percy-nancie", photos=[('p_percy1.jpg', 'Percy in uniform, 1917'), ('p_percy2.jpg', 'The same sitting, cap on'), ('p_letter1.jpg', 'His letter home from camp at Redhill, March 1917'), ('p_wedding.jpg', 'Percy and Nancie on their wedding day')], side="ridgewell", year=1917, era="The Great War", kicker="Hector's great-great-grandparents",
+ dict(id="percy-nancie", photos=[('p_percy1.jpg', 'Percy in uniform, 1917'), ('p_percy2.jpg', 'The same sitting, cap on'), ('p_letter1.jpg', 'His letter home from camp at Redhill, March 1917'), ('p_wedding.jpg', 'Percy and Nancie on their wedding day'), ('f_nancie_judy.jpg', 'Nancie with baby Judy, 1937'), ('f_percy_daniel.jpg', 'The last photograph of Percy, and the first of Daniel (now Uncle Adam), a day or two old, 1991')], side="ridgewell", year=1917, era="The Great War", kicker="Hector's great-great-grandparents",
   title="Percy and Nancie", sub="Percy Hunt and Nancie Hudson, Celia's parents", img="kingston.jpg",
   caption="The Thames at Kingston, where Percy and Nancie grew up",
   body=[
@@ -212,7 +212,7 @@ CHAPTERS = [
   links=[("Belvoir Castle", W("Belvoir_Castle")), ("Singer Motors", W("Singer_Motors"))],
   places=["bottesford", "kingston", "willingham", "skegness"], orn="bell", facts=[("14", "a pupil teacher"), ("1907", "teaching in Kingston"), ("2013", "a letter from Australia")]),
 
- dict(id="jim-clare", side="both", year=1984, era="Where the families meet", kicker="Where the two families meet",
+ dict(id="jim-clare", photos=[('f_christmas.jpg', 'Christmas Day 2019 at Hersham: Leeches and Ridgewells around one table'), ('f_weybridge.jpg', "In the garden at Weybridge: Clare (Hector's Nana) with Maurice, Celia and Penje")], side="both", year=1984, era="Where the families meet", kicker="Where the two families meet",
   title="Jim and Clare", sub="Hector's Pops and Nana", img="wires.jpg",
   caption="Telegraph wires over the City of London: the wires that both Jim's and Clare's great-grandfathers worked",
   body=[
