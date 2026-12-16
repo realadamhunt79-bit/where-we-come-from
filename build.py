@@ -142,7 +142,7 @@ CHAPTERS = [
 
  dict(id="thaxted", side="ridgewell", year=1566, era="Elizabethan England", kicker="Fifteen generations back",
   title="Thaxted, 1566", sub="The Jarvis family, the oldest names in our tree", img="thaxted.jpg",
-  caption="Thaxted in Tudor times, where Jacob Jarvis and Catherine Pory married in 1566: the oldest date in this record",
+  caption="Thaxted in Tudor times, the Guildhall with the church spire behind it, where Jacob Jarvis and Catherine Pory married in 1566: the oldest date in this record",
   body=[
    "The old woman of 74 by William Ridgewell's fire in 1881 was born Rebecca Jarvis (Hector's great-great-great-great-great-grandmother), and through her the family reaches back four hundred and sixty years, to [[Thaxted|" + W("Thaxted") + "]], a small Essex town with a great church and a timber-framed [[Guildhall|" + W("Thaxted_Guildhall") + "]].",
    "On 8 November 1637 Abraham Jarvis married Maria Overall in Thaxted church (Hector's eleven-times-great-grandparents). Charles I was king, and the Civil War was five years away. Abraham's parents, Thomas Jarvis and Maria Heler (twelve times great), had married in the same church in September 1593, when Elizabeth I was on the throne.",
