@@ -169,7 +169,7 @@
     const step = scene({ svg, W, H, k, G: H - 8, fx });
     let t = 0, last = performance.now();
     requestAnimationFrame(function f(now) {
-      const dt = Math.min(50, now - last); last = now; t += dt;
+      const dt = Math.min(50, now - last) * 1.25; last = now; t += dt;
       let done;
       try { done = step(t, dt) === false; } catch (e) { console.error(e); done = true; }
       fx.tick(dt);

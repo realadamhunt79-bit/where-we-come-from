@@ -59,7 +59,7 @@
       this.visible = false; this.tickers = []; this.clock = 0; this.last = performance.now(); this.instant = false;
       const loop = now => {
         requestAnimationFrame(loop);
-        const dt = Math.min(now - this.last, 64); this.last = now;
+        const dt = Math.min(now - this.last, 64) * 1.25; this.last = now;
         if (!this.visible || document.hidden || this.instant) return;
         this.clock += dt;
         for (const f of this.tickers) f(dt, this.clock);
@@ -79,7 +79,7 @@
       while (t < ms) {
         await new Promise(r => requestAnimationFrame(r));
         const n = performance.now();
-        if (this.visible && !document.hidden) t += Math.min(n - last, 64);
+        if (this.visible && !document.hidden) t += Math.min(n - last, 64) * 1.25;
         last = n;
         fn(e(Math.min(t / ms, 1)));
       }

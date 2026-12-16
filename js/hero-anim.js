@@ -27,6 +27,7 @@
 
   /* ---------- a pausable clock ---------- */
   let paused = false;
+  const SPEED = 1.25;   // a touch quicker than real time
   const frame = () => new Promise(r => requestAnimationFrame(r));
   async function tween(ms, fn, e = ease) {
     if (reduced || ms <= 0) { fn(1); return; }
@@ -35,7 +36,7 @@
     while (t < ms) {
       await frame();
       const n = performance.now();
-      if (!paused) t += Math.min(n - last, 64);
+      if (!paused) t += Math.min(n - last, 64) * SPEED;
       last = n;
       fn(e(Math.min(t / ms, 1)));
     }
