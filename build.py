@@ -212,7 +212,7 @@ CHAPTERS = [
   links=[("Belvoir Castle", W("Belvoir_Castle")), ("Singer Motors", W("Singer_Motors"))],
   places=["bottesford", "kingston", "willingham", "skegness"], orn="bell", facts=[("14", "a pupil teacher"), ("1907", "teaching in Kingston"), ("2013", "a letter from Australia")]),
 
- dict(id="jim-clare", photos=[('f_christmas.jpg', 'Christmas Day 2019 at Hersham: Leeches and Ridgewells around one table'), ('f_weybridge.jpg', "In the garden at Weybridge: Clare (Hector's Nana) with Maurice, Celia and Penje")], side="both", year=1984, era="Where the families meet", kicker="Where the two families meet",
+ dict(id="jim-clare", feature=("jim_clare_pair.png", "Pops and Nana at Emma and Charles's wedding: one for the camera, and one for each other"), photos=[('f_christmas.jpg', 'Christmas Day 2019 at Hersham: Leeches and Ridgewells around one table'), ('f_weybridge.jpg', "In the garden at Weybridge: Clare (Hector's Nana) with Maurice, Celia and Penje")], side="both", year=1984, era="Where the families meet", kicker="Where the two families meet",
   title="Jim and Clare", sub="Hector's Pops and Nana", img="wires.jpg",
   caption="Telegraph wires over the City of London: the wires that both Jim's and Clare's great-grandfathers worked",
   body=[
@@ -305,12 +305,16 @@ def chapter_html(c, i):
         pic = f'<div class="kb"><img src="img/{c["img"]}" alt="" loading="lazy"></div>'
     side = c["side"]
     album = ""
+    feat = ""
+    if c.get("feature"):
+        ff, ft = c["feature"]
+        feat = f'<div class="feature"><a href="img/{ff}" target="_blank" rel="noopener"><img src="img/{ff}" alt="{html.escape(ft)}" loading="lazy"></a><span>{html.escape(ft)}</span></div>'
     if c.get("photos"):
         album = '<div class="album">' + "".join(f'<a href="img/{f}" target="_blank" rel="noopener"><img src="img/{f}" alt="{html.escape(t)}" loading="lazy"><span>{html.escape(t)}</span></a>' for f, t in c["photos"]) + '</div>'
     return f'''
 <section class="chapter {side}" id="{c["id"]}" data-year="{c["year"]}" data-era="{html.escape(c["era"])}">
   <svg class="flourish" viewBox="0 0 400 60" aria-hidden="true"><path d="M10 30 C 60 -5, 110 65, 160 30 S 240 -5, 200 30 S 160 55, 200 30 C 240 5, 290 65, 340 30 S 380 20, 390 30"/><circle cx="200" cy="30" r="4"/></svg>
-  <figure class="plate reveal">{pic}<figcaption>{html.escape(c["caption"])}</figcaption>{album}</figure>
+  <figure class="plate reveal">{pic}<figcaption>{html.escape(c["caption"])}</figcaption>{album}{feat}</figure>
   <div class="text">
     <div class="kicker reveal">{html.escape(c["kicker"])}</div>
     <h2 class="reveal">{html.escape(c["title"])}</h2>
