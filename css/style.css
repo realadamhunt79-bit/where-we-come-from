@@ -249,7 +249,11 @@ footer .swash path{animation:none;stroke-dashoffset:0;stroke:var(--gold-l)}
 
 @media (max-width:880px){
   body{font-size:18px}
-  .chapter{grid-template-columns:1fr;gap:30px;padding-top:90px}
+  .chapter{grid-template-columns:minmax(0,1fr);gap:30px;padding-top:90px;padding-left:20px;padding-right:20px}
+  .chapter>*{min-width:0}
+  #spine{display:none}
+  html,body{overflow-x:hidden}
+  img,svg,figure{max-width:100%}
   .chapter:nth-of-type(even) .plate{order:0}
   .plate{position:relative;top:0}
   .extras,.visitgrid{grid-template-columns:1fr}
@@ -327,3 +331,16 @@ footer .swash path{animation:none;stroke-dashoffset:0;stroke:var(--gold-l)}
 .scene .print{fill:#fbfaf6;stroke:#cfc8b8;stroke-width:.5}
 .scene .screenpic{fill:#22302a;stroke:#d8bf86;stroke-width:1}
 .scene .phonecap{font-family:-apple-system,'Segoe UI',Roboto,Helvetica,sans-serif;font-size:9px;fill:#f6efe0;letter-spacing:.06em}
+
+/* phones: a vertical timeline, no sideways dragging */
+@media (max-width:700px){
+  .tlwrap{overflow:visible;cursor:auto;padding:10px 20px 0}
+  .tltrack{display:block;width:auto;padding:0 0 0 34px}
+  .tltrack::before{left:14px;right:auto;top:6px;bottom:6px;width:1px;height:auto}
+  .tl{display:block;width:auto;padding:0 0 26px;text-align:left}
+  .tl .y{font-size:26px;margin-bottom:2px}
+  .tl::after{top:12px;left:-25px;margin-left:0}
+  #era{display:none}
+  .hero .scene{display:none!important}
+  .morse{flex-wrap:wrap;height:auto;row-gap:5px;max-width:100%}
+}
