@@ -362,3 +362,6 @@ footer .swash path{animation:none;stroke-dashoffset:0;stroke:var(--gold-l)}
 .hector-album span{font-style:italic;font-size:.9rem;line-height:1.35;opacity:.9}
 @media (max-width:600px){.hector-album{grid-template-columns:1fr 1fr;gap:16px}.hector-album img{aspect-ratio:3/2}}
 .hector-album img.tall{aspect-ratio:4/5;object-position:center 40%}
+
+.cameo{position:fixed;inset:0;pointer-events:none;z-index:45;overflow:hidden}
+.cameo svg{position:absolute;left:0;top:0;overflow:visible}
