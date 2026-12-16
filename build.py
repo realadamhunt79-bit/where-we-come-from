@@ -326,6 +326,12 @@ def chapter_html(c, i):
   </div>
 </section>'''
 
+# chapters run from the most recent generation back to the oldest
+ORDER = ["peter-margaret", "wallasey", "sutton", "stubbs", "cook", "verdin", "leech-roots",
+         "maurice-celia", "reginald-dorothy", "percy-nancie", "john-ridgewell", "woolmer", "hunt", "hudson", "radwinter", "lake", "thaxted",
+         "jim-clare"]
+CHAPTERS.sort(key=lambda c: ORDER.index(c["id"]))
+
 leech = [c for c in CHAPTERS if c["side"] == "leech"]
 ridge = [c for c in CHAPTERS if c["side"] == "ridgewell"]
 both = [c for c in CHAPTERS if c["side"] == "both"]
