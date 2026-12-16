@@ -10,7 +10,7 @@ GG = lambda n: "great-" * n + "grand"
 CHAPTERS = [
  dict(id="peter-margaret", side="leech", year=1955, era="Post-war Britain", kicker="Hector's great-grandparents",
   title="The bank manager and his nurse", sub="Peter Leech and Margaret Stubbs", img="ventnor.jpg",
-  caption="The hospital on the cliffs at Ventnor, Isle of Wight, where Peter was a patient and Margaret was his nurse",
+  caption="The hospital on the Undercliff at Ventnor, Isle of Wight: beds out on the balconies, where Peter was a patient and Margaret was his nurse",
   body=[
    "Peter Leech (Hector's great-grandfather) was a Sutton boy, born in the spring of 1928. Margaret Stubbs (Hector's great-grandmother) grew up across the Mersey from Liverpool, in Wallasey. Their two worlds might never have touched. They met on the Isle of Wight.",
    "As a young man Peter fell ill with tuberculosis and was sent to the [[Royal National Hospital for Diseases of the Chest|" + W("Royal_National_Hospital_for_Diseases_of_the_Chest") + "]] at Ventnor. It was a remarkable place: a line of buildings [[more than a quarter of a mile long|https://artsandculture.google.com/asset/the-royal-national-hospital-ventnor-isle-of-wight-b-quinlan-aerofilms-ltd/-AEfIt58GaEUMg]] on the island's sheltered south coast, where every patient had a bedroom of his own looking out to sea. The cure was rest, fresh air and time. [[Patients stayed for months|https://wellcomelibrary.org/moh/report/b18237745/117]], and were allowed up for a few hours a day only as they mended.",
@@ -71,7 +71,7 @@ CHAPTERS = [
 
  dict(id="cook", side="leech", year=1901, era="Edwardian country house", kicker="Hector's great-great-great-grandfather",
   title="The man behind the watch", sub="John Cook, butler and estate bailiff at Cherington Park", img="manor.jpg",
-  caption="A Cotswold manor like Cherington Park, where John Cook rose from butler to running the whole estate",
+  caption="Cherington Park, painted from a photograph of the house, where John Cook rose from butler to running the whole estate",
   body=[
    "Peter had a pocket watch that came to him from his grandfather, who was said to have been the head man at a manor house. The story was true.",
    "John Cook was born in Cirencester in about 1869. His father died when he was small, and his mother married Bruce Burchell, [[a bootmaker in Tetbury|https://www.familysearch.org/ark:/61903/1:1:W1XY-S6Z]]. By the age of 22 John was in service. He married Emma Compton (Hector's great-great-great-grandmother) in Tetbury on 23 May 1893.",
