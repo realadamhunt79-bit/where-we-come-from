@@ -83,7 +83,7 @@
     ['ha', ['Harold Stubbs', '& Alice Verdin'], '1890–1952 · 1892–1947', 'leech', 450, 200, 250, 78, 'pm', 'wallasey', "great-great-grandparents"],
     ['rd', ['Reginald Ridgewell', '& Dorothy Woolmer'], '1905–1986 · 1908–1998', 'ridgewell', 750, 200, 250, 78, 'mc', 'reginald-dorothy', "great-great-grandparents"],
     ['pn', ['Percy Hunt', '& Nancie Hudson'], '1898–1991 · 1908–1992', 'ridgewell', 1050, 200, 250, 78, 'mc', 'percy-nancie', "great-great-grandparents"],
-    ['pm', ['Peter Leech', '& Margaret Stubbs'], 'a bank manager and his nurse', 'leech', 300, 340, 300, 78, 'jcl', 'peter-margaret', "great-grandparents"],
+    ['pm', ['Peter Leech', '& Maggie Stubbs'], 'a bank manager and his nurse', 'leech', 300, 340, 300, 78, 'jcl', 'peter-margaret', "great-grandparents"],
     ['mc', ['Maurice Ridgewell', '& Celia Hunt'], 'met in Torquay one summer', 'ridgewell', 900, 340, 300, 78, 'jcl', 'maurice-celia', "great-grandparents"],
     ['jud', ['Judith'], "Jim's sister", 'leech', 110, 475, 170, 56, null, 'peter-margaret', "great-aunt"],
     ['jcl', ['Jim (Pops)', '& Clare (Nana)'], 'BT, and Tesco buying', 'both', 600, 475, 280, 70, 'ec', 'jim-clare', "grandparents: Pops and Nana"],

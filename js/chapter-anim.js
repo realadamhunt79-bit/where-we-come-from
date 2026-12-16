@@ -189,7 +189,7 @@
   }
 
   /* =====================================================================
-     1. Peter and Margaret: the sea-air hospital at Ventnor
+     1. Peter and Maggie: the sea-air hospital at Ventnor
      ===================================================================== */
   async function ventnor(S) {
     const L = S.layer();
@@ -221,7 +221,7 @@
     const breeze = S.frag([0, 1, 2].map(i => `<path d="M0 0c8-5 16 5 24 0s16-5 24 0" stroke="${C.blue}" stroke-width=".9" opacity=".45" transform="translate(${600 + i * 210},${40 + i * 9})"/>`).join(''), L);
     [...breeze.children].forEach((b, i) => S.tick((dt, t) => tr(b, 640 - ((t * .05 + i * 230) % 720), 36 + i * 10 + Math.sin(t * .002 + i) * 3)));
     await S.wait(1400);
-    S.say('Margaret, down from Wallasey, was one of his nurses');
+    S.say('Maggie, down from Wallasey, was one of his nurses');
     const nurse = person(S, L, { x: -10, y: 112, s: 1.15, col: C.blue, fill: '#fff', dress: true, hat: 'nurse' });
     await walk(S, nurse, -10, 334, 4200, 112, 112, .34);
     nurse.face(false); nurse.arm(-150, 10);
