@@ -166,52 +166,7 @@
     tw.addEventListener('wheel', e => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) { const max = tw.scrollWidth - tw.clientWidth; if ((e.deltaY > 0 && tw.scrollLeft < max) || (e.deltaY < 0 && tw.scrollLeft > 0)) { tw.scrollLeft += e.deltaY; e.preventDefault(); } } }, { passive: false });
   }
 
-  /* ---------- little animations for each chapter ---------- */
-  const ORN = {
-    lungs: `<svg class="lungs" width="70" height="46" viewBox="0 0 70 46"><path d="M33 6v14c-4 0-8-6-14-6S5 22 5 32s6 10 12 10 14-6 16-12z" fill="none" stroke="#1f4466" stroke-width="1.6"/><path d="M37 6v14c4 0 8-6 14-6s14 8 14 18-6 10-12 10-14-6-16-12z" fill="none" stroke="#1f4466" stroke-width="1.6"/></svg><span>Rest, fresh air and time: the sea-air cure</span>`,
-    waves: `<svg class="waves" width="110" height="40" viewBox="0 0 110 40"><path d="M0 12q10-8 20 0t20 0 20 0 20 0 20 0 20 0" fill="none" stroke="#1f4466" stroke-width="1.5"/><path d="M0 22q10-8 20 0t20 0 20 0 20 0 20 0 20 0" fill="none" stroke="#b08d4a" stroke-width="1.5"/><path d="M0 32q10-8 20 0t20 0 20 0 20 0 20 0 20 0" fill="none" stroke="#1f4466" stroke-width="1.2" opacity=".6"/></svg><span>Across the Mersey from Liverpool</span>`,
-    barge: `<svg width="130" height="60" viewBox="0 0 130 60"><g class="barge"><path d="M15 40h90l-10 10H25z" fill="#5a4630"/><path d="M58 8v32" stroke="#2b2a26" stroke-width="2"/><path d="M60 10q30 14 2 28z" fill="#d8bf86" stroke="#b08d4a"/><rect x="30" y="33" width="24" height="7" fill="#f6efe0" stroke="#b08d4a"/></g><g class="waves"><path d="M0 52q8-6 16 0t16 0 16 0 16 0 16 0 16 0 16 0 16 0" fill="none" stroke="#1f4466" stroke-width="1.4"/></g></svg><span>Four people in a cabin at the stern</span>`,
-    brush: `<svg class="brushstroke" width="140" height="40" viewBox="0 0 140 40"><path d="M5 25c20-14 40 6 60-6s40 10 70-4" fill="none" stroke="#8a6a3c" stroke-width="7" stroke-linecap="round" opacity=".7"/><path d="M5 31c25-8 45 4 70-4s40 6 60-2" fill="none" stroke="#b08d4a" stroke-width="3" stroke-linecap="round"/></svg><span>Graining pine to look like oak, by hand</span>`,
-    watch: `<svg class="watch" width="64" height="74" viewBox="0 0 100 116"><circle cx="50" cy="12" r="7" fill="none" stroke="#b08d4a" stroke-width="3"/><circle cx="50" cy="56" r="40" fill="#f6efe0" stroke="#b08d4a" stroke-width="4"/><circle cx="50" cy="56" r="34" fill="none" stroke="#d8bf86"/>${Array.from({length:12},(_, i)=>`<line x1="50" y1="${i%3?26:24}" x2="50" y2="30" stroke="#2b2a26" stroke-width="${i%3?1.2:2.4}" transform="rotate(${i*30} 50 56)"/>`).join('')}<line class="min" x1="50" y1="56" x2="50" y2="32" stroke="#2b2a26" stroke-width="2.5"/><line class="hand" x1="50" y1="60" x2="50" y2="26" stroke="#9c3b2c" stroke-width="1.2"/><circle cx="50" cy="56" r="3" fill="#2b2a26"/></svg><span>The watch that came down to Peter, still ticking in the family</span>`,
-    sheep: `<svg width="140" height="44" viewBox="0 0 140 44"><path d="M0 40q35-14 70 0t70 0" fill="none" stroke="#2f5d43" stroke-width="1.4"/><g class="sheep"><ellipse cx="30" cy="26" rx="13" ry="8" fill="#fbf7ee" stroke="#6b6457"/><circle cx="43" cy="24" r="4" fill="#2b2a26"/><path d="M24 33v5M36 33v5" stroke="#2b2a26" stroke-width="1.5"/></g></svg><span>Cotswold wool and Cotswold stone</span>`,
-    tennis: `<svg width="120" height="64" viewBox="0 0 120 64"><path d="M0 60h120" stroke="#2f5d43" stroke-width="2"/><path d="M80 60V34M80 34h40" stroke="#b08d4a" stroke-width="1.5"/><path d="M80 38h40M80 44h40M80 50h40M80 56h40" stroke="#d8bf86" stroke-width=".8"/><g class="ball"><circle cx="40" cy="22" r="9" fill="#d9e36b" stroke="#8a9a2c"/><path d="M33 16q7 6 0 13M47 16q-7 6 0 13" fill="none" stroke="#fff" stroke-width="1.4"/></g></svg><span>The Rabbits: friendly games, every week</span>`,
-    plane: `<svg width="220" height="46" viewBox="0 0 220 46" style="overflow:visible"><g class="plane"><path d="M10 24h40l8-4h-48z" fill="#2f5d43"/><path d="M24 12h14v24H24z" fill="none" stroke="#2f5d43" stroke-width="2"/><path d="M8 18v12" stroke="#2f5d43" stroke-width="3"/><circle cx="58" cy="22" r="3" fill="#b08d4a"/></g></svg><span>The young Royal Air Force, born 1918</span>`,
-    petals: `<svg width="70" height="56" viewBox="0 0 70 56"><path d="M35 56V26" stroke="#2f5d43" stroke-width="2"/><path d="M35 28c-10-6-10-20 0-26 10 6 10 20 0 26z" fill="#b48ccc"/><path d="M35 28c-14 0-18-12-12-20 8 4 12 12 12 20z" fill="#9b70b6"/><path d="M35 28c14 0 18-12 12-20-8 4-12 12-12 20z" fill="#9b70b6"/><circle cx="35" cy="22" r="2.5" fill="#f3c34a"/></svg><span>Crocuses in the grass of St James's Park</span>`,
-    plough: `<svg width="150" height="40" viewBox="0 0 150 40"><g fill="none" stroke="#8a6a3c" stroke-width="1.5"><path class="furrow" d="M0 30H150"/><path class="furrow" d="M0 22H150"/><path class="furrow" d="M0 14H150"/></g></svg><span>Eleven miles of walking to plough one acre</span>`,
-    greats: `<div class="greats">Hector's <b></b>grandparents</div>`,
-    churn: `<svg width="120" height="56" viewBox="0 0 120 56"><circle class="sun" cx="90" cy="30" r="14"/><path d="M0 44h120" stroke="#b08d4a"/><path d="M30 14h18l3 6v24H27V20z" fill="#c9c3b5" stroke="#6b6457"/><rect x="33" y="9" width="12" height="5" fill="#6b6457"/></svg><span>Three or four in the morning, when the milk train came in</span>`,
-    paint: `<svg width="150" height="50" viewBox="0 0 150 50"><g class="brushstroke"><path d="M8 30c25-18 45 8 70-6s45 8 66-4" fill="none" stroke="#7aa6c2" stroke-width="10" stroke-linecap="round" opacity=".5"/><path d="M8 38c30-10 50 4 75-4s40 6 60-2" fill="none" stroke="#d7a86e" stroke-width="7" stroke-linecap="round" opacity=".55" style="animation-delay:.6s"/></g></svg><span>Percy's watercolours, finished as the train pulled in</span>`,
-    tube: `<svg class="tube" width="190" height="40" viewBox="0 0 190 40"><rect x="5" y="14" width="180" height="12" rx="6" fill="none" stroke="#b08d4a" stroke-width="1.5"/><rect class="cap" x="10" y="16" width="22" height="8" rx="4" fill="#2f5d43"/></svg><span>Telegrams shot under the streets by air</span>`,
-    counter: `<div class="glovegrid" style="display:grid;grid-template-columns:repeat(25,8px);gap:3px"></div><span class="gcount">0 women</span>`,
-    bell: `<svg width="60" height="44" viewBox="0 0 40 40"><g class="bell"><path d="M20 6c-8 0-11 7-11 14v7l-3 4h28l-3-4v-7c0-7-3-14-11-14z" fill="#d8bf86" stroke="#b08d4a"/><circle cx="20" cy="34" r="3" fill="#b08d4a"/></g></svg><span>An old Singer car whose engine rang like a bell</span>`,
-    wires: `<svg class="wire" width="200" height="50" viewBox="0 0 200 50"><path d="M10 10v40M190 10v40" stroke="#2b2a26" stroke-width="2"/><path d="M10 14q90 22 180 0" fill="none" stroke="#b08d4a" stroke-width="2"/><path d="M10 22q90 22 180 0" fill="none" stroke="#27504f" stroke-width="2"/></svg><span>Stafford · · · — London: the same national wires</span>`,
-  };
-  $$('.ornament').forEach(o => { const k = o.dataset.orn; if (k === 'morse') o.innerHTML = morse(); else if (ORN[k]) o.innerHTML = `<div class="orn">${ORN[k]}</div>`; });
-
-  function morse() {
-    const code = { H: '....', E: '.', C: '-.-.', T: '-', O: '---', R: '.-.' };
-    const bits = []; 'HECTOR'.split('').forEach((ch, i) => { if (i) bits.push('gap'); code[ch].split('').forEach(s => bits.push(s === '.' ? 'dot' : 'dash')); });
-    return `<div class="orn"><div class="morse">${bits.map(b => `<i class="${b}"></i>`).join('')}</div><span>“HECTOR”, tapped out in Morse</span></div>`;
-  }
-  // animate the Morse lamps one after another
-  $$('.morse').forEach(m => {
-    const is = $$('i', m).filter(i => !i.classList.contains('gap')); let k = 0;
-    if (!reduced) setInterval(() => { is.forEach(i => i.classList.remove('on')); is[k % is.length].classList.add('on'); k++; }, 260);
-  });
-  // thirteen greats, appearing one by one
-  $$('.greats b').forEach(b => {
-    let n = 0; const go = () => { if (n >= 13) return; b.textContent += 'great-'; n++; setTimeout(go, 220); };
-    new IntersectionObserver(([e], o) => { if (e.isIntersecting) { go(); o.disconnect(); } }).observe(b);
-  });
-  // a thousand glove-makers, ten to a dot
-  $$('.glovegrid').forEach(gg => {
-    for (let i = 0; i < 100; i++) { const d = document.createElement('i'); d.style.cssText = 'width:8px;height:8px;border-radius:50%;background:#2f5d43;opacity:.12;transition:opacity .3s'; gg.appendChild(d); }
-    const lab = gg.parentNode.querySelector('.gcount');
-    new IntersectionObserver(([e], o) => {
-      if (!e.isIntersecting) return; o.disconnect(); let k = 0;
-      const t = setInterval(() => { if (k >= 100) { clearInterval(t); lab.textContent = '1,000 women, sewing at home'; return; } gg.children[k++].style.opacity = 1; lab.textContent = (k * 10).toLocaleString() + ' women'; }, 30);
-    }).observe(gg);
-  });
+  /* chapter animations live in chapter-anim.js */
 
   /* ---------- count up the numbers in the fact boxes ---------- */
   function countUp(sec) {
