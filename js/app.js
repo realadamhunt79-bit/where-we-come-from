@@ -86,7 +86,7 @@
     ['pm', ['Peter Leech', '& Margaret Stubbs'], 'a bank manager and his nurse', 'leech', 300, 340, 300, 78, 'jcl', 'peter-margaret', "great-grandparents"],
     ['mc', ['Maurice Ridgewell', '& Celia Hunt'], 'met in Torquay one summer', 'ridgewell', 900, 340, 300, 78, 'jcl', 'maurice-celia', "great-grandparents"],
     ['jud', ['Judith'], "Jim's sister", 'leech', 110, 475, 170, 56, null, 'peter-margaret', "great-aunt"],
-    ['jcl', ['Jim', '& Clare'], 'BT, and Tesco buying', 'both', 600, 475, 280, 70, 'ec', 'jim-clare', "grandparents: Pops and Nana"],
+    ['jcl', ['Jim (Pops)', '& Clare (Nana)'], 'BT, and Tesco buying', 'both', 600, 475, 280, 70, 'ec', 'jim-clare', "grandparents: Pops and Nana"],
     ['nick', ['Nick'], "Clare's brother", 'ridgewell', 1090, 475, 170, 56, null, 'maurice-celia', "great-uncle"],
     ['adam', ['Uncle Adam'], 'born Daniel Leech', 'both', 250, 600, 220, 56, null, 'jim-clare', "uncle, who made this"],
     ['ec', ['Emma', '& Charles'], "Hector's parents", 'both', 600, 600, 280, 66, 'hec', 'hector', "parents"],
