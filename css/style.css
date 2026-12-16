@@ -37,7 +37,7 @@ h1,h2,h3{font-family:var(--display);font-weight:500;margin:0}
 .hero .right{right:0;background:var(--green);animation:slideR 1.6s cubic-bezier(.2,.7,.2,1) both}
 @keyframes slideL{from{transform:translateX(-100%)}} @keyframes slideR{from{transform:translateX(100%)}}
 #ink{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
-.hero .card{position:relative;background:var(--cream);padding:70px 80px 56px;text-align:center;max-width:640px;margin:20px;
+.hero .card{position:relative;z-index:2;background:var(--cream);padding:70px 80px 56px;text-align:center;max-width:640px;margin:20px;
   outline:1px solid var(--gold);outline-offset:-16px;box-shadow:0 30px 80px rgba(0,0,0,.3);animation:rise 1.4s .6s cubic-bezier(.2,.7,.2,1) both}
 @keyframes rise{from{opacity:0;transform:translateY(40px) scale(.96)}}
 .hero h1{font-size:clamp(52px,8vw,92px);line-height:.98;font-weight:600;margin:20px 0 6px}
@@ -272,3 +272,58 @@ footer .swash path{animation:none;stroke-dashoffset:0;stroke:var(--gold-l)}
 .plate .album a:nth-child(even) img{transform:rotate(1.4deg)}
 .plate .album a:hover img{transform:rotate(0) scale(1.04);box-shadow:0 14px 28px rgba(43,42,38,.3)}
 .plate .album span{font-style:italic;font-size:.82rem;line-height:1.3;opacity:.85}
+
+/* hero side scenes: the written word and the captured likeness */
+.hero .scene{position:absolute;z-index:1;pointer-events:none;opacity:0;transition:opacity 1.4s ease}
+.hero .scene.on{opacity:1}
+.hero .scene svg{width:100%;height:100%;overflow:visible;display:block}
+.scene.left svg{--bgc:#1f4466}.scene.right svg{--bgc:#2f5d43}
+.scene .ln{fill:none;stroke:#d8bf86;stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round}
+.scene .lf{fill:var(--bgc);stroke:#d8bf86;stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round}
+.scene .thin{stroke-width:.9}.scene .hair{stroke-width:.6;fill:none;stroke:#d8bf86;stroke-linecap:round}
+.scene .gold{stroke:#b08d4a}.scene .ink2{stroke:#9ec3ea}
+.scene .fillln{fill:#d8bf86}
+.scene .hd{font-family:var(--label);font-size:11.5px;letter-spacing:.32em;text-transform:uppercase;fill:#d8bf86}
+.scene .dot{fill:#d8bf86}
+.scene .rule{stroke:#d8bf86;stroke-width:.7;opacity:.4}
+.scene .lab{font-family:var(--display);font-style:italic;font-size:12.5px;fill:#d8bf86;opacity:.85}
+.scene .stroke{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.scene .ink-quill .stroke,.scene .ink-quill .blot,.scene .ink-quill .dotink{stroke:#ead8b0;fill:none}
+.scene .ink-quill .blot,.scene .ink-quill .dotink{fill:#ead8b0;stroke:none}
+.scene .ink-dip .stroke{stroke:#f6efe0}.scene .ink-dip .dotink{fill:#f6efe0}
+.scene .ink-fountain .stroke{stroke:#d9e6f2}.scene .ink-fountain .dotink{fill:#d9e6f2}
+.scene .ink-biro .stroke{stroke:#a9cbef}.scene .ink-biro .dotink{fill:#a9cbef}
+.scene .twin{opacity:.75}
+.scene .tw{font-family:'Special Elite','Courier New',monospace;font-size:16.5px;fill:#f6efe0}
+.scene .vt{font-family:'VT323',ui-monospace,monospace;font-size:21px;fill:#a6e8b0}
+.scene .cursor{fill:#a6e8b0}
+.scene .glow{fill:#a6e8b0;opacity:.85}
+.scene .bubble{fill:rgba(216,191,134,.2);stroke:#d8bf86;stroke-width:1}
+.scene .typing circle{fill:#d8bf86}
+.scene .sms{font-family:-apple-system,'Segoe UI',Roboto,Helvetica,sans-serif;font-size:14px;fill:#f6efe0}
+.scene .tiny{font-family:-apple-system,'Segoe UI',Roboto,Helvetica,sans-serif;font-size:8.5px;fill:#d8bf86;opacity:.8}
+.scene .heart{fill:#e07a6a}
+/* right scene */
+.scene .blob{stroke:#d8bf86;stroke-width:.8}
+.scene .wet{fill:#2b2a26;stroke:#d8bf86;stroke-width:.8}
+.scene .rb{fill:none;stroke-width:2.2}
+.scene .btn{fill:#b5553c;stroke:#d8bf86;stroke-width:1}
+.scene .led{fill:#c9a24a}
+.scene .scrn{fill:#f6efe0;fill-opacity:.15;stroke:#d8bf86;stroke-width:.8}
+.scene .flash{fill:#fffaf0;opacity:0}
+.scene .focus{stroke:#a6e8b0;stroke-width:1.6}
+.scene .gilt{fill:#c9a24a;stroke:#8a6a2e;stroke-width:1}
+.scene .paper{fill:#efe3c6}
+.scene .sil{fill:#2b2a26}.scene .silline{fill:none;stroke:#2b2a26;stroke-width:1.6;stroke-linecap:round}
+.scene .card{fill:#e9dcbc;stroke:#8a6a2e;stroke-width:1}
+.scene .deckle{fill:#f4f1e8;stroke:none}
+.scene .contours path{fill:none;stroke-width:.9;stroke-linecap:round;stroke-linejoin:round}
+.scene .contours.sepia path{stroke:#4a3420}.scene .contours.grey path{stroke:#333}
+.scene .polar{fill:#f6f4ee;stroke:#cfc8b8;stroke-width:.6}
+.scene .develop{fill:#3b3a36}
+.scene .art path,.scene .art rect,.scene .art circle{stroke:#2b2a26;stroke-width:.9;stroke-linejoin:round;stroke-linecap:round}
+.scene .art .garland{fill:none;stroke:#e8c76a;stroke-width:1.2}
+.scene .scrawl{font-family:var(--display);font-style:italic;font-size:15px;fill:#2b2a26}
+.scene .print{fill:#fbfaf6;stroke:#cfc8b8;stroke-width:.5}
+.scene .screenpic{fill:#22302a;stroke:#d8bf86;stroke-width:1}
+.scene .phonecap{font-family:-apple-system,'Segoe UI',Roboto,Helvetica,sans-serif;font-size:9px;fill:#f6efe0;letter-spacing:.06em}
