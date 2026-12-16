@@ -87,7 +87,7 @@ CHAPTERS = [
   caption="The Cotswold hills around Tetbury, home to Winifred Cook's family for generations",
   body=[
    "Behind these families stand older ones still: Hector's grandparents many times over, in the days of Queen Anne and the first King Georges.",
-   "Winifred Cook's people had lived around Tetbury for generations, in the wool and stone country of the southern Cotswolds. The family tree reaches back to Richard Mann and Sarah Bayly, married in 1709; to Thomas Browning and Elizabeth Price, married at Luckington in 1713; and to William Buckingham and Sarah Exell, married at Hawkesbury in 1727. They lived and worked in villages around Tetbury that still look much as they did.",
+   "Winifred Cook's people had lived around Tetbury for generations, in the wool and stone country of the southern Cotswolds. The family tree reaches back to Richard Mann and Sarah Bayly, married in 1709; to Thomas Browning and Elizabeth Price, married at Luckington in 1713; and to William Buckingham and Sarah Exell, married at Hawkesbury in 1727. They lived and worked in villages around Tetbury that still look much as they did. Their work went unrecorded, but most families there lived off the land, so they were probably farm workers, tending crops and sheep.",
    "On Margaret's side the river families reach back to Theobald Verdon's wedding in Liverpool in 1764, and to Edward Gandy and Katherine Malbone, married at Witton, beside Northwich, in 1772.",
    "And the Smallwoods and Cookes were carpenters and blacksmiths in Betchton and Hassall, two Cheshire villages a mile or two apart."],
   links=[("The Cotswolds", W("Cotswolds")), ("The Cotswold wool trade", W("Cotswold_sheep"))],
