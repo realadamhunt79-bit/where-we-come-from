@@ -86,6 +86,7 @@ a.l{color:var(--blue)} a.r{color:var(--green)}
 #treesvg .gen{font-family:var(--label);font-size:10px;letter-spacing:.2em;fill:var(--gold);text-anchor:start}
 #treetip{position:absolute;pointer-events:none;background:var(--ink);color:var(--cream);font-family:var(--display);font-size:16px;padding:8px 12px;border-radius:2px;opacity:0;transition:opacity .2s;max-width:260px;text-align:left}
 .legend span{font-family:var(--label);font-size:11px;letter-spacing:.2em;text-transform:uppercase;margin:0 14px}
+.legend span{display:inline-block;margin-bottom:8px}.legend .t{display:block;margin-top:2px}
 .legend .l{color:var(--blue)}.legend .r{color:var(--green)}.legend .t{color:var(--teal)}
 
 /* timeline */
@@ -330,6 +331,9 @@ footer .swash path{animation:none;stroke-dashoffset:0;stroke:var(--gold-l)}
 .scene .scrawl{font-family:var(--display);font-style:italic;font-size:15px;fill:#2b2a26}
 .scene .print{fill:#fbfaf6;stroke:#cfc8b8;stroke-width:.5}
 .scene .screenpic{fill:#22302a;stroke:#d8bf86;stroke-width:1}
+.scene .contours.light path{stroke:#d9e6f2}
+.scene .shutter{fill:none;stroke:#f6efe0;stroke-width:1.6}
+.scene .filename{font-family:'Courier New',monospace;font-size:8.5px;fill:#8a8478;letter-spacing:.05em}
 .scene .phonecap{font-family:-apple-system,'Segoe UI',Roboto,Helvetica,sans-serif;font-size:9px;fill:#f6efe0;letter-spacing:.06em}
 
 /* phones: a vertical timeline, no sideways dragging */
@@ -387,3 +391,9 @@ footer .swash path{animation:none;stroke-dashoffset:0;stroke:var(--gold-l)}
   .hero .scene.mob.right{order:2;background:var(--green)}
   .hero .scene.mob svg{width:min(88vw,380px);height:auto;aspect-ratio:400/620;margin:0 auto}
 }
+/* little moments travelling along the timeline */
+.tlanim{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:1}
+
+/* the crowd passing over Hector's name */
+.hector h2{transition:opacity 1s,transform .6s ease,text-shadow .6s ease}
+.hector h2.in.fed{text-shadow:0 0 18px rgba(216,191,134,.9);transform:scale(1.04)}
