@@ -900,76 +900,238 @@
     { legs: '#2f3b4f', top: '#7a5a3a', arms: '#7a5a3a', hair: H_.top('#c9a06a'), front: up => [-22, -16, -10, -4].forEach(y => E('path', { d: `M-9.5 ${y} H9.5`, stroke: '#3b2a20', 'stroke-width': .8, opacity: .6 }, up)) },
   ];
   let finaleDone = false;
+  /* little things people do on the way: each gets (t, a, x, y, ctx) while they stand still */
+  const handW = (a, w, x, y) => { const h = handAt(a.f, w), fl = a.flip ? -1 : 1; return [x + fl * h[0] * a.s, y + a.f.bob * a.s + h[1] * a.s]; };
+  const fwd = a => a.flip ? 1 : -1;   // the way they're facing, in screen x
+  const prop = (a, make) => a.props[make.name] || (a.props[make.name] = make());
+  const ACTS = {
+    // Celia: a twirl in her spotty dress
+    twirl: { dur: 1700, act(t, a, x, y, c) { a.flip = Math.floor(t / 210) % 2 === 0 ? a.flip0 : !a.flip0; pose(a.f, { af: 60, ab: -60, hd: 6 }); a.dy = -Math.abs(Math.sin(t / 210 * Math.PI)) * 4 * a.s; if (t > 1300) a.flip = a.flip0; } },
+    // Maurice: a tennis ball out of his pocket, bounce, bounce, bounce
+    ball: { dur: 2000, act(t, a, x, y, c) {
+      const ball = prop(a, function ball() { return E('circle', { r: 3.4, fill: '#d6e04a', ...ST, 'stroke-width': 1 }, c.svg); });
+      pose(a.f, { af: 30, ef: 40, hd: 18 });
+      const [hx, hy] = handW(a, 'f', x, y), p = (t % 500) / 500;
+      ball.setAttribute('cx', hx); ball.setAttribute('cy', lerp(hy + 4 * a.s, y - 3 * a.s, Math.sin(p * Math.PI)));
+      if (t % 500 < c.dt && t > 100) c.fx.text('pok', hx + fwd(a) * 10 * a.s, y - 6 * a.s, { italic: true, size: Math.max(11, 12 * a.s / .8), fill: MUTED, dur: 500, dy: -10 * a.s });
+    } },
+    // Richard: revs an imaginary Lambretta
+    rev: { dur: 1500, act(t, a, x, y, c) { pose(a.f, { af: 80, ef: 10, ab: 76, eb: 10, lean: -10 + Math.sin(t / 40) * 2, hd: -4 }); a.dy = Math.sin(t / 35) * .8 * a.s; if (c.once(a, 't1', t > 150)) c.fx.text('brrm brrm!', x + fwd(a) * 30 * a.s, y - 90 * a.s, { italic: true, bold: true, size: Math.max(11, 15 * a.s / .8), dur: 1100 }); } },
+    // John Cook: consults the pocket watch, then a small bow
+    watch: { dur: 2200, act(t, a, x, y, c) {
+      const w = prop(a, function w() { const g = E('g', {}, c.svg); E('circle', { r: 4.2, fill: '#d4b25a', ...ST, 'stroke-width': 1 }, g); E('circle', { r: 3, fill: CREAM }, g); return g; });
+      const bow = Math.sin(Math.PI * seg(t, 1400, 2200));
+      pose(a.f, { ab: 58 * (1 - bow), eb: 92 * (1 - bow), hd: -6 + bow * 10, lean: -36 * bow });
+      const [hx, hy] = handW(a, 'b', x, y); T(w, hx, hy - 2 * a.s, 0, a.s / .8); w.setAttribute('opacity', 1 - seg(t, 1300, 1450));
+      if (c.once(a, 'tk', t > 400)) c.fx.text('tick', hx, hy - 16 * a.s, { italic: true, size: Math.max(11, 12 * a.s / .8), fill: GOLD_, dur: 700, dy: -12 * a.s });
+      if (c.once(a, 'tc', t > 900)) c.fx.text('tock', hx + 10 * a.s, hy - 16 * a.s, { italic: true, size: Math.max(11, 12 * a.s / .8), fill: GOLD_, dur: 700, dy: -12 * a.s });
+    } },
+    // the crow-scaring boy: CLACK!
+    clack: { dur: 1300, act(t, a, x, y, c) {
+      const cl_ = prop(a, function cl_() { const g = E('g', {}, c.svg); E('rect', { x: -3, y: -12, width: 6, height: 11, rx: 1.2, fill: '#c19a62', ...ST, 'stroke-width': 1 }, g); return g; });
+      pose(a.f, { af: 150 + Math.sin(t / 45) * 25, ef: 10, hd: -6 }); a.dy = -Math.abs(Math.sin(t / 120)) * 6 * a.s;
+      const [hx, hy] = handW(a, 'f', x, y); T(cl_, hx, hy, Math.sin(t / 30) * 25, a.s / .8);
+      if (c.once(a, 'c1', t > 200)) c.fx.text('CLACK!', hx, hy - 14 * a.s, { bold: true, size: Math.max(11, 15 * a.s / .8), fill: '#8a5a34', dur: 600, dy: -16 * a.s, rot: -10, font: "'Cinzel', Georgia, serif" });
+      if (c.once(a, 'c2', t > 700)) c.fx.text('CLACK!', hx + 8 * a.s, hy - 20 * a.s, { bold: true, size: Math.max(11, 15 * a.s / .8), fill: '#8a5a34', dur: 600, dy: -16 * a.s, rot: 12, font: "'Cinzel', Georgia, serif" });
+    } },
+    // Percy: out comes the sketchbook for a quick watercolour
+    sketch: { dur: 2600, act(t, a, x, y, c) {
+      const pad = prop(a, function pad() { const g = E('g', {}, c.svg); E('rect', { x: -9, y: -7, width: 18, height: 13, fill: '#fbf8f1', ...ST, 'stroke-width': 1 }, g); g._dots = []; return g; });
+      pose(a.f, { af: 70, ef: 60, ab: 50 + Math.sin(t / 60) * 14, eb: 70, hd: 12 });
+      const [hx, hy] = handW(a, 'f', x, y); T(pad, hx + fwd(a) * 6 * a.s, hy - 4 * a.s, 0, a.s / .8);
+      const n = Math.floor(seg(t, 300, 2000) * 6);
+      while (pad._dots.length < n) { const i = pad._dots.length; pad._dots.push(E('rect', { x: -7 + (i % 3) * 5, y: i < 3 ? -5 : 0, width: 5, height: i < 3 ? 5 : 5, fill: i < 3 ? '#9cc0d4' : '#8fb07a', opacity: .8 }, pad)); }
+      if (c.once(a, 'ok', t > 2100)) c.fx.text('lovely', hx, hy - 20 * a.s, { italic: true, size: Math.max(11, 12 * a.s / .8), fill: MUTED, dur: 900, dy: -12 * a.s });
+    } },
+    // Nancie: a wave
+    wave: { dur: 1400, act(t, a, x, y, c) { pose(a.f, { af: 160 + Math.sin(t / 90) * 22, ef: 20, hd: -4 }); if (c.once(a, 'w', t > 200)) c.fx.text('yoo-hoo!', x + fwd(a) * 10 * a.s, y - 96 * a.s, { italic: true, size: Math.max(11, 13 * a.s / .8), dur: 1000 }); } },
+    // Peter the bank manager: flips a coin
+    coin: { dur: 1600, act(t, a, x, y, c) {
+      const co = prop(a, function co() { return E('ellipse', { rx: 3.4, ry: 3.4, fill: '#d4b25a', ...ST, 'stroke-width': .9 }, c.svg); });
+      pose(a.f, { af: 40, ef: 70, hd: -10 });
+      const [hx, hy] = handW(a, 'f', x, y), p = seg(t, 200, 1200);
+      co.setAttribute('cx', hx); co.setAttribute('cy', hy - Math.sin(p * Math.PI) * 50 * a.s); co.setAttribute('ry', 3.4 * Math.abs(Math.cos(t / 40)));
+      if (c.once(a, 'tg', t > 1200)) c.fx.text('ting!', hx, hy - 14 * a.s, { italic: true, size: Math.max(11, 12 * a.s / .8), fill: GOLD_, dur: 700, dy: -12 * a.s });
+    } },
+    // Reginald: a salute, then arms out like wings and away
+    salute: { dur: 1500, act(t, a, x, y, c) { if (t < 1000) pose(a.f, { af: 150, ef: 125, hd: 0, lean: 2 }); else { pose(a.f, { af: 92, ab: 92, ef: 0, eb: 0, lean: -12 }); a.zoom = 1.9; } if (c.once(a, 'z', t > 1100)) c.fx.text('neeeow', x - fwd(a) * 16 * a.s, y - 70 * a.s, { italic: true, size: Math.max(11, 13 * a.s / .8), fill: MUTED, dur: 900 }); } },
+    // Dorothy: leaves a pint of milk on the step
+    milk: { dur: 1300, act(t, a, x, y, c) {
+      pose(a.f, { lean: -30 * Math.sin(Math.PI * seg(t, 0, 1000)), af: 40, ef: 10 });
+      if (c.once(a, 'b', t > 500)) { const b = E('g', {}, c.under); E('path', { d: 'M-3 0 L-3 -9 Q-3 -12 -1.5 -13 L-1.5 -15 L1.5 -15 L1.5 -13 Q3 -12 3 -9 L3 0 Z', fill: '#fbfbf8', ...ST, 'stroke-width': 1 }, b); E('rect', { x: -1.6, y: -16.5, width: 3.2, height: 1.8, fill: '#c8c8c8' }, b); T(b, x + fwd(a) * 18 * a.s, y, 0, a.s / .8); c.leave(b, 2600); c.fx.text('clink', x + fwd(a) * 18 * a.s, y - 26 * a.s, { italic: true, size: Math.max(11, 12 * a.s / .8), fill: MUTED, dur: 700, dy: -10 * a.s }); }
+    } },
+    // the gardener: stoops and plants a flower
+    plant: { dur: 1700, act(t, a, x, y, c) {
+      pose(a.f, { lean: -40 * Math.sin(Math.PI * seg(t, 0, 1300)), af: 50, ef: 10, hd: 10 });
+      if (c.once(a, 'f', t > 600)) { const fl = E('g', {}, c.under); const st = E('path', { d: 'M0 0 V-14', stroke: '#4f7a44', 'stroke-width': 1.6 }, fl); E('path', { d: 'M0 -6 Q-5 -8 -6 -11 Q-2 -11 0 -7 Z', fill: '#6f9a5a', ...ST, 'stroke-width': .6 }, fl); const head = E('g', { transform: 'translate(0 -15)' }, fl); [0, 72, 144, 216, 288].forEach(r => E('ellipse', { cx: 0, cy: -3, rx: 2.2, ry: 3, fill: '#e6c3e0', ...ST, 'stroke-width': .5, transform: `rotate(${r})` }, head)); E('circle', { r: 1.6, fill: '#f3d27a' }, head); fl._x = x + fwd(a) * 20 * a.s; fl._y = y; fl._s = a.s / .8; T(fl, fl._x, fl._y, 0, 0); c.grow(fl, 500); c.leave(fl, 3200); }
+    } },
+    // the mayor of glove-makers: holds up a fine glove
+    glove: { dur: 1500, act(t, a, x, y, c) {
+      const g = prop(a, function g() { const e = E('path', { d: 'M-4 0 L-5 -8 L-7 -15 Q-6 -16.5 -5 -15 L-3 -10 L-3 -17 Q-2 -18.5 -1 -17 L0 -10 L1 -18 Q2 -19.5 3 -18 L3 -10 L5 -16 Q6 -17.5 7 -16 L5 -7 L4 0 Z', fill: '#f3ead2', ...ST, 'stroke-width': 1 }, c.svg); return e; });
+      pose(a.f, { af: 150, ef: 10, hd: -8 });
+      const [hx, hy] = handW(a, 'f', x, y); T(g, hx, hy + 2 * a.s, Math.sin(t / 110) * 12, a.s * .9 / .8);
+      if (c.once(a, 'h', t > 300)) c.fx.text('Hear, hear!', x - fwd(a) * 4 * a.s, y - 104 * a.s, { italic: true, size: Math.max(11, 13 * a.s / .8), dur: 1100 });
+    } },
+    // the boatman: rolls on his sea legs
+    ahoy: { dur: 1600, act(t, a, x, y, c) { pose(a.f, { lean: Math.sin(t / 220) * 12, af: 150, ef: 40, ab: 20, hd: -10 }); if (c.once(a, 'a', t > 200)) c.fx.text('Ahoy!', x + fwd(a) * 10 * a.s, y - 96 * a.s, { italic: true, bold: true, size: Math.max(11, 14 * a.s / .8), dur: 1100 }); } },
+    // the tailor: whips out his tape measure
+    tape: { dur: 1600, act(t, a, x, y, c) {
+      const tp = prop(a, function tp() { return E('line', { stroke: '#e6c04a', 'stroke-width': 2.4, 'stroke-dasharray': '1.2 1', 'stroke-linecap': 'butt' }, c.svg); });
+      pose(a.f, { af: 90, ef: 0, ab: 70, eb: 20, hd: 0 });
+      const [hx, hy] = handW(a, 'f', x, y), L = 46 * a.s * Math.sin(Math.PI * seg(t, 100, 1300));
+      tp.setAttribute('x1', hx); tp.setAttribute('y1', hy); tp.setAttribute('x2', hx + fwd(a) * L); tp.setAttribute('y2', hy);
+      if (c.once(a, 's', t > 1300)) c.fx.text('snap!', hx, hy - 12 * a.s, { italic: true, size: Math.max(11, 12 * a.s / .8), fill: MUTED, dur: 600, dy: -10 * a.s });
+    } },
+    // Harold the clerk: a note in the ledger
+    ledger: { dur: 1600, act(t, a, x, y, c) {
+      const bk = prop(a, function bk() { const g = E('g', {}, c.svg); E('rect', { x: -8, y: -6, width: 16, height: 11, fill: '#f6efe0', ...ST, 'stroke-width': 1 }, g); E('line', { x1: 0, y1: -6, x2: 0, y2: 5, ...ST, 'stroke-width': .7 }, g); g._l = []; return g; });
+      pose(a.f, { af: 60, ef: 70, ab: 60 + Math.sin(t / 50) * 10, eb: 80, hd: 16 });
+      const [hx, hy] = handW(a, 'f', x, y); T(bk, hx + fwd(a) * 4 * a.s, hy - 2 * a.s, 0, a.s / .8);
+      const n = Math.floor(seg(t, 200, 1300) * 6);
+      while (bk._l.length < n) { const i = bk._l.length; bk._l.push(E('line', { x1: (i % 2 ? 1.5 : -6.5), x2: (i % 2 ? 6.5 : -1.5), y1: -3.5 + Math.floor(i / 2) * 3, y2: -3.5 + Math.floor(i / 2) * 3, stroke: INK, 'stroke-width': .6 }, bk)); }
+    } },
+    // Alice the typist: taps away at an invisible machine
+    type: { dur: 1600, act(t, a, x, y, c) {
+      pose(a.f, { af: 70, ef: 50 + Math.sin(t / 30) * 14, ab: 66, eb: 54 + Math.cos(t / 33) * 14, hd: 8 });
+      if (c.once(a, 'c', t > 150)) c.fx.text('clack clack', x + fwd(a) * 14 * a.s, y - 70 * a.s, { italic: true, size: Math.max(11, 12 * a.s / .8), fill: MUTED, dur: 900 });
+      if (c.once(a, 'd', t > 1200)) c.fx.text('ding!', x + fwd(a) * 20 * a.s, y - 90 * a.s, { italic: true, bold: true, size: Math.max(11, 13 * a.s / .8), fill: GOLD_, dur: 700 });
+    } },
+    // Pops on the dance floor
+    dance: { dur: 1900, act(t, a, x, y, c) { const s = Math.sin(t / 150); pose(a.f, { af: 150 + s * 25, ab: 150 - s * 25, ef: 20, eb: 20, lean: s * 8, hd: s * 10 }); a.dy = -Math.abs(Math.sin(t / 150)) * 5 * a.s; if (c.once(a, 'w', t > 300)) c.fx.text('woo!', x, y - 100 * a.s, { italic: true, bold: true, size: Math.max(11, 14 * a.s / .8), dur: 900 }); } },
+    // Nana claps along
+    clap: { dur: 1900, act(t, a, x, y, c) { const s = Math.sin(t / 75); pose(a.f, { af: 70 + s * 14, ab: 70 - s * 14, ef: 60, eb: 60, hd: -6 }); } },
+    // Charles leads Emma in a turn
+    lead: { dur: 1900, act(t, a, x, y, c) { pose(a.f, { af: 140, ef: 20, hd: 6 }); } },
+    // Uncle Adam: a selfie
+    selfie: { dur: 1700, act(t, a, x, y, c) {
+      const ph = prop(a, function ph() { return E('rect', { x: -3, y: -5.5, width: 6, height: 11, rx: 1.4, fill: '#2b2a26', ...ST, 'stroke-width': .8 }, c.svg); });
+      pose(a.f, { af: 150, ef: 30, hd: -12 });
+      const [hx, hy] = handW(a, 'f', x, y); T(ph, hx, hy - 4 * a.s, 0, a.s / .8);
+      if (c.once(a, 'f', t > 900)) { const f = E('circle', { cx: hx, cy: hy - 4 * a.s, r: 4, fill: '#fff', opacity: .9 }, c.svg); c.leave(f, 300, true); c.fx.text('click', hx, hy - 18 * a.s, { italic: true, size: Math.max(11, 12 * a.s / .8), fill: MUTED, dur: 700, dy: -10 * a.s }); }
+    } },
+  };
+  const GOLD_ = '#b08d4a';
+  // who does what, and with whom
+  const ROLE = { 0: 'twirl', 1: 'ball', 2: 'rev', 3: 'watch', 5: 'clack', 6: 'sketch', 7: 'wave', 8: 'coin', 10: 'salute', 11: 'milk', 12: 'plant', 13: 'glove', 14: 'ahoy', 15: 'tape', 16: 'ledger', 17: 'type', 18: 'dance', 19: 'clap', 20: 'twirl', 21: 'lead', 22: 'selfie' };
+  const PAIRS = [[1, 0], [6, 7], [8, 9], [18, 19], [21, 20]];   // they walk side by side, and stop together
+
   function finale(word) {
     if (finaleDone) return; finaleDone = true;
     if (!layer) { layer = document.createElement('div'); layer.className = 'cameo'; layer.setAttribute('aria-hidden', 'true'); document.body.appendChild(layer); }
     const W = innerWidth, H = innerHeight;
     const k = cl(Math.min(W / 1000, H / 760) * 1.12, .56, 1.12) * .82;
     const svg = E('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}` }, layer);
-    const actors = [];
+    const under = E('g', {}, svg);
+    const fx = FX(svg);
+    const actors = [], lefts = [];
     const start = () => {
       const fromTop = Math.random() < .62;
       if (fromTop) return [rnd(.04, .96) * W, -rnd(50, 160) * k, 0];
       const side = Math.random() < .5 ? -1 : 1;
       return [side < 0 ? -50 * k : W + 50 * k, rnd(.02, .32) * H, side];
     };
-    const add = (kind, make) => { const [sx, sy, side] = start(); actors.push({ kind, ...make(), sx, sy, side, ox: rnd(-1, 1), oy: rnd(-1, 1), ex: rnd(-1, 1), d: rnd(0, 1700), t1: rnd(2100, 2700), t2: rnd(1500, 2100), s: k * rnd(.9, 1.06), ph: rnd(0, 6), flip: false, lx: sx }); };
+    const STOPS = [.3, .45, .6, .75, .9, 1.15, 1.3];
+    const add = (kind, make, ci) => {
+      const [sx, sy, side] = start();
+      const a = { kind, ci, ...make(), sx, sy, side, ox: rnd(-1, 1), oy: rnd(-1, 1), ex: rnd(-1, 1), d: rnd(0, 2600), t1: rnd(2700, 3500), t2: rnd(2000, 2700), s: k * rnd(.9, 1.06), ph: rnd(0, 6), flip: false, lx: sx, prog: 0, props: {}, flags: {}, speed: 1, zoom: 1, dy: 0, dx: 0 };
+      if (ci != null && ROLE[ci]) a.beat = { name: ROLE[ci], at: STOPS[Math.floor(Math.random() * STOPS.length)] + rnd(-.04, .04), t: 0, done: false };
+      if (ci === 4) a.speed = 1.6;                     // the telegraph boy is always in a hurry
+      if (ci === 5) a.d += 900;                        // the crow boy dawdles in late
+      actors.push(a); return a;
+    };
     const order = CAST.map((o, i) => i).sort(() => Math.random() - .5);
-    // the sheep and rabbits go in behind, the people in front
-    for (let i = 0; i < 4; i++) add('sheep', () => ({ s_: sheep(svg) }));
-    for (let i = 0; i < 3; i++) add('rabbit', () => ({ r: rabbit(svg, i === 0 ? { racket: true, band: true } : { fur: ['#c8b69c', '#a99579'][i - 1] }) }));
-    order.forEach(i => add('fig', () => ({ f: fig(svg, CAST[i]) })));
+    for (let i = 0; i < 4; i++) { const s = add('sheep', () => ({ s_: sheep(svg) })); if (i === 0) s.beat = { name: 'graze', at: .55, t: 0 }; }
+    for (let i = 0; i < 3; i++) { const r = add('rabbit', () => ({ r: rabbit(svg, i === 0 ? { racket: true, band: true } : { fur: ['#c8b69c', '#a99579'][i - 1] }) })); if (i === 0) r.beat = { name: 'rally', at: .8, t: 0 }; }
+    const byCi = {};
+    order.forEach(i => { byCi[i] = add('fig', () => ({ f: fig(svg, CAST[i]) }), i); });
     for (let i = 0; i < 6; i++) add('crow', () => ({ c: crow(svg) }));
-    let t = 0, last = performance.now(), arrived = 0;
+    // couples: the second walks beside the first and keeps step
+    PAIRS.forEach(([l, f]) => {
+      const A = byCi[l], B = byCi[f]; if (!A || !B) return;
+      Object.assign(B, { sx: A.sx, sy: A.sy, side: A.side, ox: A.ox, oy: A.oy, ex: A.ex, d: A.d + 120, t1: A.t1, t2: A.t2, lx: A.sx, dx: 26 * k, partner: A });
+      if (B.beat && A.beat) B.beat.at = A.beat.at;
+      A.partner = B;
+    });
+    // ctx for the little acts
+    const ctx = { svg, under, fx, dt: 16,
+      once(a, key, cond) { if (cond && !a.flags[key]) { a.flags[key] = true; return true; } return false; },
+      leave(el, ms, quick) { lefts.push({ el, t: 0, ms, quick }); },
+      grow(el, ms) { el._g = 0; el._gms = ms; lefts.push({ el, t: 0, ms: 99999, grow: true }); },
+    };
+    const extra = {
+      graze: { dur: 1600, act(t, a, x, y) { rot(a.s_.head, 30 * Math.sin(Math.PI * seg(t, 0, 1400))); if (ctx.once(a, 'm', t > 500)) fx.text('munch', x, y - 30 * a.s, { italic: true, size: Math.max(11, 12 * a.s / .8), fill: MUTED, dur: 800, dy: -10 * a.s }); } },
+      rally: { dur: 1500, act(t, a, x, y) { const b = prop(a, function b() { return E('circle', { r: 3, fill: '#d6e04a', ...ST, 'stroke-width': .9 }, svg); }); b.setAttribute('cx', x - 22 * a.s * (a.flip ? -1 : 1)); b.setAttribute('cy', y - 50 * a.s - Math.abs(Math.sin(t / 160)) * 30 * a.s); } },
+    };
+    let t = 0, last = performance.now();
     word.classList.add('fed-wait');
     requestAnimationFrame(function f(now) {
-      const dt = Math.min(50, now - last); last = now; t += dt;
+      const dt = Math.min(50, now - last); last = now; t += dt; ctx.dt = dt;
+      fx.tick(dt);
       const r = word.getBoundingClientRect();
       const cx = r.left + r.width / 2, cy = r.top + r.height * .62, hw = Math.min(r.width * .42, W * .4);
       let alive = false, near = 0;
       actors.forEach(a => {
-        const u = t - a.d;
-        let x, y, walking = true;
-        if (u < 0) { x = a.sx; y = a.sy; }
-        else if (u < a.t1) {
-          const q = u / a.t1, e = eio(q);
+        if (t < a.d) { a.dy = 0; return position(a, 0, false); }
+        // stand still for their moment, or keep walking
+        let B = a.beat && !a.beat.done && a.prog >= a.beat.at ? (ACTS[a.beat.name] || extra[a.beat.name]) : null;
+        let walking = !B;
+        if (B) { if (a.beat.t === 0) a.flip0 = a.flip; a.beat.t += dt; if (a.beat.t >= B.dur) { a.beat.done = true; Object.values(a.props).forEach(p => p.remove()); a.props = {}; a.dy = 0; if (a.flip0 != null) a.flip = a.flip0; B = null; } }
+        else { const sp = (a.prog < 1 ? 1 / a.t1 : 1 / a.t2) * a.speed * a.zoom; a.prog = Math.min(2, a.prog + dt * sp); }
+        // a partner waits for the other
+        if (a.partner && a.partner.beat && !a.partner.beat.done && a.partner.prog >= a.partner.beat.at && !B && a.prog >= a.partner.prog) { a.prog = a.partner.prog; walking = false; }
+        if (a.prog < 2) alive = true;
+        if ((a.prog > .85 && a.prog < 1.2)) near++;
+        position(a, a.prog, walking, B);
+      });
+      function position(a, s, walking, B) {
+        let x, y;
+        if (s <= 1) {
+          const q = s, e = eio(q);
           const tx = cx + a.ox * hw * lerp(1.6, 1, q), ty = cy + a.oy * 14 * k;
-          // side-comers jump out first, then fall in with the crowd
           const hop = a.side ? Math.sin(Math.PI * cl(q * 3.2)) * 50 * k : 0;
-          x = lerp(a.sx, tx, a.side ? eo(q) : e) + Math.sin(u / 380 + a.ph) * 10 * k * (1 - q);
+          x = lerp(a.sx, tx, a.side ? eo(q) : e) + Math.sin(s * 9 + a.ph) * 10 * k * (1 - q);
           y = lerp(a.sy, ty, a.side ? e : q) - hop;
-          if (q > .85) near++;
         } else {
-          const q = cl((u - a.t1) / a.t2);
-          if (!a.passed) { a.passed = true; arrived++; }
+          const q = cl(s - 1);
           const fx0 = cx + a.ox * hw, fy0 = cy + a.oy * 14 * k;
           x = lerp(fx0, cx + a.ex * W * .28, ei(q) * .7 + q * .3);
           y = lerp(fy0, H + 140 * k, ei(q) * .6 + q * .4);
-          if (q < .2) near++;
-          if (q >= 1) { walking = false; }
         }
-        if (u < a.t1 + a.t2) alive = true;
-        const dx = x - a.lx; if (Math.abs(dx) > .3) a.flip = dx > 0; a.lx = x;
+        x += a.dx;
+        if (!B) { const ddx = x - a.lx; if (Math.abs(ddx) > .3) a.flip = ddx > 0; }
+        a.lx = x;
         const ph = t / 85 + a.ph, sc = a.s, fl = a.flip ? -1 : 1;
         if (a.kind === 'fig') {
-          walk(a.f, ph, walking ? 1 : 0);
+          walk(a.f, ph, walking ? 1 : 0, walking ? 1 : 0);
           a.f.lean = -6;
-          place(a.f, x, y, sc, a.flip);
+          if (!walking) pose(a.f, { lf: 0, lb: 0, kf: 0, kb: 0, af: 4, ab: -4, ef: 8, eb: 8, lean: 0 });
+          if (B) B.act(a.beat.t, a, x, y, ctx);
+          place(a.f, x, y + a.dy, sc, a.flip);
         } else if (a.kind === 'sheep') {
-          const sw = Math.sin(ph * 1.3) * 22;
+          const sw = walking ? Math.sin(ph * 1.3) * 22 : 0;
           a.s_.legs.forEach((l, j) => rot(l, (j % 2 ? sw : -sw)));
-          T(a.s_.g, x, y - Math.abs(Math.sin(ph * 1.3)) * 2 * sc, 0, sc * .95 * fl, sc * .95);
+          if (B) B.act(a.beat.t, a, x, y); else rot(a.s_.head, 0);
+          T(a.s_.g, x, y - (walking ? Math.abs(Math.sin(ph * 1.3)) * 2 * sc : 0), 0, sc * .95 * fl, sc * .95);
         } else if (a.kind === 'rabbit') {
-          T(a.r.g, x, y - Math.abs(Math.sin(ph * .9)) * 14 * sc, 0, sc * .9 * fl, sc * .9);
+          if (B) B.act(a.beat.t, a, x, y);
+          T(a.r.g, x, y - (walking ? Math.abs(Math.sin(ph * .9)) * 14 * sc : 0), 0, sc * .9 * fl, sc * .9);
         } else {
           const flap = Math.sin(t / 55 + a.ph);
           a.c.wF.setAttribute('transform', `translate(2 -3) scale(1 ${flap.toFixed(2)})`);
           a.c.wB.setAttribute('transform', `translate(3 -3) scale(1 ${(flap * .85).toFixed(2)})`);
           T(a.c.g, x, y - 30 * k, Math.sin(t / 200 + a.ph) * 8, sc * .8 * -fl, sc * .8);
         }
-      });
+        // a heart between a couple when they stop together
+        if (a.partner && B && a.dx === 0 && ctx.once(a, 'heart', a.beat.t > 500)) fx.heart(x + 13 * k, y - 100 * sc, sc / .8, { dy: -50 * sc });
+      }
+      // flowers grow, milk bottles wait, then everything left behind fades
+      for (let i = lefts.length - 1; i >= 0; i--) {
+        const L = lefts[i]; L.t += dt;
+        if (L.grow) { const g = cl(L.t / L.el._gms); T(L.el, L.el._x, L.el._y, 0, Math.max(.001, L.el._s * eo(g))); if (g >= 1) lefts.splice(i, 1); continue; }
+        if (L.t > L.ms) { L.el.setAttribute('opacity', Math.max(0, 1 - (L.t - L.ms) / (L.quick ? 200 : 700))); if (L.t > L.ms + (L.quick ? 200 : 700)) { L.el.remove(); lefts.splice(i, 1); } }
+      }
       word.classList.toggle('fed', near > 4);
-      if (alive || t < 1000) requestAnimationFrame(f);
+      if (alive || lefts.length || t < 1000) requestAnimationFrame(f);
       else { svg.remove(); word.classList.remove('fed', 'fed-wait'); }
     });
   }
