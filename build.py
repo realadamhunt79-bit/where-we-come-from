@@ -8,7 +8,7 @@ GG = lambda n: "great-" * n + "grand"
 # Each chapter: id, side, year (for the era dial), era label, kicker, title, sub, img, caption,
 # paragraphs, links [(label, url)], places [place ids], ornament key, facts [(big, small)]
 CHAPTERS = [
- dict(id="peter-margaret", photos=[('f_pm_children.jpg', "Peter and Maggie with their children, Jim (Hector's Pops) and Judith"), ('f_pm_special.jpg', 'Peter and Maggie, dressed for a special day'), ('f_pm_ritz.jpg', 'At the Ritz for their diamond wedding anniversary'), ('f_pm_smiles.jpg', 'Maggie and Peter, all smiles'), ('f_pm_dayout.jpg', 'A family day out with Maggie and Peter'), ('f_pm_grandchild.jpg', 'Maggie with a new grandchild')], side="leech", year=1955, era="Post-war Britain", kicker="Hector's great-grandparents",
+ dict(id="peter-margaret", photos=[('f_pm_children.jpg', "Peter and Maggie with their children, Jim (Hector's Pops) and Judith"), ('f_pm_special.jpg', 'Peter and Maggie, dressed for a special day'), ('f_pm_ritz.jpg', 'At the Ritz for their diamond wedding anniversary'), ('f_pm_smiles.jpg', 'Maggie and Peter, all smiles'), ('f_pm_dayout.jpg', 'A family day out with Maggie and Peter'), ('f_pm_grandchild.jpg', 'Maggie with a new grandchild (Emma or Daniel?)')], side="leech", year=1955, era="Post-war Britain", kicker="Hector's great-grandparents",
   title="The bank manager and his nurse", sub="Peter Leech and Maggie Stubbs", img="ventnor.jpg",
   caption="The hospital on the Undercliff at Ventnor, Isle of Wight: beds out on the balconies, where Peter was a patient and Maggie was his nurse",
   body=[
@@ -93,19 +93,19 @@ CHAPTERS = [
   links=[("The Cotswolds", W("Cotswolds")), ("The Cotswold wool trade", W("Cotswold_sheep"))],
   places=["luckington", "hawkesbury", "tetbury", "northwich"], orn="sheep", facts=[("1709", "oldest Leech-side wedding"), ("1764", "Theobald the flatman marries"), ("300+", "years of family")]),
 
- dict(id="maurice-celia", photos=[('f_celia_snow.jpg', 'Celia and her sister Judy in the snow at Harrogate, 1941'), ('f_celia_flowers.jpg', 'Celia and her sister Penje gathering flowers at the Norfolk cottage, in a magazine feature'), ('f_happisburgh.jpg', 'Summer at Happisburgh, 1973: Clare and Nick in the sand'), ('f_cottage.jpg', 'Uncle Adam outside the family cottage in Norfolk')], side="ridgewell", year=1960, era="Post-war holidays", kicker="Hector's great-grandparents",
+ dict(id="maurice-celia", photos=[('f_celia_snow.jpg', 'Celia and her sister Judy in the snow at Harrogate, 1941'), ('f_celia_flowers.jpg', 'Celia and her sister Penje gathering flowers at the Norfolk cottage, in a magazine feature'), ('f_happisburgh.jpg', 'Summer at Happisburgh, 1973: Clare and Nick in the sand, with Granny Nancie and Celia behind'), ('f_cottage.jpg', 'Uncle Adam outside the family cottage, Laurel Lodge, where the family spent their holidays and where he went to write his book, The Specialised Mind, between 2016 and 2019')], side="ridgewell", year=1960, era="Post-war holidays", kicker="Hector's great-grandparents",
   title="Maurice and Celia", sub="Maurice Ridgewell and Celia Hunt", img="torquay.jpg",
   caption="Summer by the sea in Torquay, where Celia stepped into the road and met Maurice",
   body=[
    "Maurice Ridgewell and Celia Hunt (Hector's great-grandparents) met on holiday in [[Torquay|" + W("Torquay") + "]]. Maurice was there with his friend Richard, who had a [[Lambretta|" + W("Lambretta") + "]], and Celia with her friend Julie. The girls decided there weren't many men about, so they went looking.",
    "Outside the San Remo Hotel, Celia stepped boldly into the road and said, “May I introduce you to the San Remo Hotel?” Richard took one look and said something like, “This one seems a bit tricky for me. Maybe you'd better handle this one, Maurice.” And that was the start of Maurice and Celia.",
    "Maurice was the son of Reginald Ridgewell, who served in the RAF, and Dorothy Woolmer, a milkman's daughter (Hector's great-great-grandparents). Celia was the daughter of Percy Hunt, a civil servant, and Nancie Hudson, a schoolmaster's daughter, both of Kingston upon Thames (two more of Hector's great-great-grandparents). Their daughter Clare is Hector's grandmother, his Nana.",
-   "Maurice made his career in business. He joined a company owned by Americans, worked his way up the ladder, and in the end took over the European side of the business. Over the years he ran businesses of his own as well.",
-   "His great love was tennis. In 1977 he joined St George's Hill Tennis Club in Weybridge, and he was part of the club for more than forty years. He started a group there called the Rabbits, who met every week for friendly games, and for twenty years he and Celia never missed the club's New Year's Eve ball."],
+   "Maurice made his career in business. He joined a company owned by Americans, worked his way up the ladder, and in the end took over the European side of the business. Over the years he ran businesses of his own as well. He did well!",
+   "His great love was tennis. In 1977 he joined St George's Hill Tennis Club in Weybridge, and he was part of the club for more than forty years. He started a group there called the Rabbits, who met every week for friendly games, and for twenty years he and Celia never missed the club's New Year's Eve ball. In the summer of 2026 the club welcomed him back for a visit. He brought along an old photograph of himself being handed a trophy by his friend Janet Ayers, and Janet came down to the courts to see him."],
   links=[("The English Riviera", W("English_Riviera")), ("Lambretta scooters", W("Lambretta"))],
   places=["torquay", "weybridge"], orn="tennis", facts=[("Torquay", "where they met"), ("1977", "joins the tennis club"), ("40+ years", "with the Rabbits")]),
 
- dict(id="reginald-dorothy", side="ridgewell", year=1931, era="Between the wars", kicker="Hector's great-great-grandparents",
+ dict(id="reginald-dorothy", photos=[('f_dorothy_daniel.jpg', 'Dorothy in old age, with her great-grandson Daniel, now Uncle Adam')], side="ridgewell", year=1931, era="Between the wars", kicker="Hector's great-great-grandparents",
   title="The gardener's son and the milkman's daughter", sub="Reginald Ridgewell and Dorothy Woolmer, Maurice's parents", img="raf.jpg",
   caption="RAF ground crew in the 1930s, the life Reginald and Dorothy followed from station to station",
   body=[
@@ -113,7 +113,7 @@ CHAPTERS = [
    "Both lost a parent young. Reginald's mother had died by the time he was six, and he was brought up in Clapham by his father and his big sister Florence. Dorothy was thirteen when her father died, ten days before Christmas. They married in east London in the summer of 1931. He was 26 and she was 23.",
    "Reginald served in the ranks of the [[RAF|" + W("Royal_Air_Force") + "]], a service younger than he was: it was formed in 1918, when he was thirteen. Most of the Air Force worked on the ground, mending engines, patching wings, driving lorries and keeping the stores, and moved from station to station every few years with their families following.",
    "When war was declared in September 1939, Dorothy was keeping house at [[10 Homeland Road|https://www.familysearch.org/en/tree/person/details/GZK3-M4S]] in [[King's Lynn|" + W("King%27s_Lynn") + "]], in Norfolk. The county was full of airfields, and the RAF stations at [[Marham|" + W("RAF_Marham") + "]] and Bircham Newton were both a short drive from the town.",
-   "Reginald died in Surrey in 1986. Dorothy lived to ninety and died in 1998, and some of us remember her. She was born a few months before the first aeroplane flight in Britain, when milk still came round in a can, and she lived to see men walk on the moon."],
+   "Reginald died in Surrey in 1986. Dorothy lived to ninety and died in 1998, and Emma still remembers her. She was born a few months before the first aeroplane flight in Britain, when milk still came round in a can, and she lived to see men walk on the moon."],
   links=[("RAF Bircham Newton", W("RAF_Bircham_Newton")), ("The 1939 Register", "https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/1939-register/")],
   places=["clapham", "kingslynn", "marham"], orn="plane", facts=[("1918", "the RAF is born"), ("1931", "Reginald marries Dorothy"), ("1969", "Dorothy watches the Moon landing")]),
 
@@ -212,7 +212,7 @@ CHAPTERS = [
   links=[("Belvoir Castle", W("Belvoir_Castle")), ("Singer Motors", W("Singer_Motors"))],
   places=["bottesford", "kingston", "willingham", "skegness"], orn="bell", facts=[("14", "a pupil teacher"), ("1907", "teaching in Kingston"), ("2013", "a letter from Australia")]),
 
- dict(id="jim-clare", feature=("jim_clare_pair.png", "Pops and Nana at Emma and Charles's wedding: one for the camera, and one for each other"), photos=[('f_christmas.jpg', 'Christmas Day 2019 at Hersham: Leeches and Ridgewells around one table'), ('f_weybridge.jpg', "In the garden at Weybridge: Clare (Hector's Nana) with Maurice, Celia and Penje")], side="both", year=1984, era="Where the families meet", kicker="Where the two families meet",
+ dict(id="jim-clare", feature=("jim_clare_pair.png", "Pops and Nana at Emma and Charles's wedding: one for the camera, and one for each other"), photos=[('f_christmas.jpg', "Christmas Day 2019 at Hersham, when Clare and Jim hosted all the cousins. Around the table, from the far left corner up to the head and back down: Nick Ridgewell, Maurice and Celia Ridgewell, Penje Hunt, Ella Mulligan (Judith's daughter), Emma (now Instone, Hector's mum), Abby Ridgewell, Harry Ridgewell at the head, Ben Mulligan, Daniel Leech (now Uncle Adam), Julia and Michelle Ridgewell, Judith Leech, and Clare and Jim, Hector's Nana and Pops"), ('f_weybridge.jpg', "A summer afternoon in Weybridge: Clare (Hector's Nana) with her parents, Maurice and Celia, and Hector's great-great-aunt Penje")], side="both", year=1984, era="Where the families meet", kicker="Where the two families meet",
   title="Jim and Clare", sub="Hector's Pops and Nana", img="wires.jpg",
   caption="Telegraph wires over the City of London: the wires that both Jim's and Clare's great-grandfathers worked",
   body=[
@@ -369,7 +369,7 @@ PLACES_TO_VISIT = [
  ("leech", [("Ventnor Botanic Garden, Isle of Wight", "Built on the site of the hospital where Peter recovered and Maggie nursed.", "https://www.botanic.co.uk/"),
    ("Cherington, Gloucestershire", "The Cotswold village of the Cooks, and the Trouble House inn on the road nearby.", W("Cherington,_Gloucestershire")),
    ("Sutton, Surrey", "The streets off Lind Road where the Leeches lived for three generations.", W("Sutton,_London")),
-   ("Ancient High House, Stafford", "A Tudor house on the street John Stubbs ran his telegrams along.", W("Ancient_High_House")),
+   ("Ancient High House, Stafford", "A Tudor house on the street John Stubbs ran his telegrams along. Free, Tuesday to Saturday.", W("Ancient_High_House")),
    ("Lion Salt Works and Anderton Boat Lift", "The salt and the River Weaver that the Verdin barges carried.", W("Lion_Salt_Works")),
    ("Mersey Ferry to New Brighton", "Maggie's Wallasey, from the water.", W("Mersey_Ferry"))]),
  ("ridgewell", [("St James's Park and Green Park", "John Ridgewell's flower beds, outside Buckingham Palace.", "https://www.royalparks.org.uk/visit/parks/st-jamess-park"),
@@ -377,7 +377,7 @@ PLACES_TO_VISIT = [
    ("The Postal Museum and Postman's Park", "Joseph Hunt's world, a short walk from where he worked.", "https://www.postalmuseum.org/"),
    ("Kingston and Richmond Park", "Where the Hunts and the Hudsons grew up, and the deer at the end of Joseph's road.", W("Richmond_Park")),
    ("Great Torrington, Devon", "Castle Hill, and Whites Lane where the glove factory stood.", W("Great_Torrington")),
-   ("Bottesford, Leicestershire", "Fred Hudson's village, with St Mary's church, with Belvoir Castle on the hill.", W("Bottesford"))]),
+   ("Bottesford, Leicestershire", "Fred Hudson's village, with St Mary's church and Belvoir Castle on the hill.", W("Bottesford"))]),
 ]
 visit_html = ""
 for side, items in PLACES_TO_VISIT:
