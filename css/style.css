@@ -341,7 +341,6 @@ footer .swash path{animation:none;stroke-dashoffset:0;stroke:var(--gold-l)}
   .tl .y{font-size:26px;margin-bottom:2px}
   .tl::after{top:12px;left:-25px;margin-left:0}
   #era{display:none}
-  .hero .scene{display:none!important}
   .morse{flex-wrap:wrap;height:auto;row-gap:5px;max-width:100%}
 }
 
@@ -370,3 +369,21 @@ footer .swash path{animation:none;stroke-dashoffset:0;stroke:var(--gold-l)}
 .plate .feature img{width:100%;height:auto;display:block;transition:transform .4s ease}
 .plate .feature a:hover img{transform:scale(1.02) rotate(-.5deg)}
 .plate .feature span{display:block;font-style:italic;font-size:.9rem;opacity:.85;margin-top:4px}
+/* wedding */
+.wedding{max-width:980px}
+.wedding h2{font-size:72px}
+.wedhead{font-family:var(--label);font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin:46px 0 -18px}
+.wed-album.night img{background:#1d1b24}
+.wedding .instkick{margin-top:70px}
+.wed-album.inst a:first-child{grid-column:1 / -1}
+@media (max-width:600px){.wedding h2{font-size:52px}.wedding{padding-top:90px}}
+
+/* phones: the two hero scenes stack under the title card, each in its own band */
+@media (max-width:700px){
+  .hero{flex-direction:column;justify-content:flex-start;height:auto;min-height:100vh}
+  .hero .card{order:0;margin:13vh 18px 11vh}
+  .hero .scene.mob{position:relative;width:100%;height:auto;left:auto;right:auto;top:auto;padding:30px 0 34px;border-top:1px solid rgba(216,191,134,.35)}
+  .hero .scene.mob.left{order:1;background:var(--blue)}
+  .hero .scene.mob.right{order:2;background:var(--green)}
+  .hero .scene.mob svg{width:min(88vw,380px);height:auto;aspect-ratio:400/620;margin:0 auto}
+}
