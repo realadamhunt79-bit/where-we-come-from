@@ -622,18 +622,30 @@
   /* =====================================================================
      6. Hector and the big broom
      ===================================================================== */
+  let GING = null;
+  function gingham() {
+    if (GING) return GING;
+    const s = E('svg', { width: 0, height: 0, style: 'position:absolute', 'aria-hidden': 'true' });
+    const p = E('pattern', { id: 'gingham', width: 4, height: 4, patternUnits: 'userSpaceOnUse' }, E('defs', {}, s));
+    E('rect', { width: 4, height: 4, fill: '#f4f2ee' }, p);
+    E('rect', { width: 2, height: 4, fill: '#2b3550', opacity: .55 }, p);
+    E('rect', { width: 4, height: 2, fill: '#2b3550', opacity: .55 }, p);
+    document.body.appendChild(s);
+    return GING = 'url(#gingham)';
+  }
   function toddler(par) {
+    const CHECK = gingham(), TEE = '#5a9be0', TEED = '#3f7fc4';
     const g = E('g', {}, par), f = { g };
-    const leg = (dx, c) => { const h = E('g', {}, g); h._p = [dx, -20]; limb(h, 16, c, 8); E('path', { d: 'M3 14 Q4 21 0 21 L-9 21 Q-11 16 -5 14 Z', fill: '#b5463a', ...ST, 'stroke-width': 1.5 }, h); rot(h, 0); return h; };
-    f.legB = leg(2.5, '#2e4a6b'); f.legF = leg(-1.5, '#3d5a80');
+    const leg = (dx, c) => { const h = E('g', {}, g); h._p = [dx, -20]; limb(h, 15, c, 8.5); E('path', { d: 'M3 15 Q4 21 0 21 L-8 21 Q-10 17 -4 15 Z', fill: SKIN, ...ST, 'stroke-width': 1.4 }, h); E('path', { d: 'M-5 14.5 Q0 16.5 5 14.5', fill: 'none', stroke: '#2b3550', 'stroke-width': 1.2 }, h); rot(h, 0); return h; };
+    f.legB = leg(2.5, CHECK); f.legF = leg(-1.5, CHECK);
     const up = f.up = E('g', {}, g); up._p = [0, -20];
-    const arm = (bk) => { const s = E('g', {}, up); s._p = [bk ? 2 : -2, -15]; limb(s, 10, bk ? '#d29a2e' : '#e9b949', 6); const e = E('g', {}, s); e._p = [0, 10]; limb(e, 9, bk ? '#d29a2e' : '#e9b949', 5.5); E('circle', { cx: 0, cy: 10.5, r: 3.4, fill: SKIN, ...ST, 'stroke-width': 1.3 }, e); rot(s, 0); rot(e, 0); return { sh: s, el: e }; };
+    const arm = (bk) => { const s = E('g', {}, up); s._p = [bk ? 2 : -2, -15]; limb(s, 10, SKIN, 5.4); E('line', { x1: 0, y1: 0, x2: 0, y2: 5.5, stroke: INK, 'stroke-width': 10, 'stroke-linecap': 'round' }, s); E('line', { x1: 0, y1: 0, x2: 0, y2: 5.5, stroke: bk ? TEED : TEE, 'stroke-width': 7.4, 'stroke-linecap': 'round' }, s); const e = E('g', {}, s); e._p = [0, 10]; limb(e, 9, SKIN, 5); E('circle', { cx: 0, cy: 10.5, r: 3.4, fill: SKIN, ...ST, 'stroke-width': 1.3 }, e); rot(s, 0); rot(e, 0); return { sh: s, el: e }; };
     f.armB = arm(true);
-    E('path', { d: 'M-11 3 Q-14 -16 -2 -19.5 Q11 -19 10 3 Q0 7 -11 3 Z', fill: '#e9b949', ...ST }, up);
-    E('path', { d: 'M-12 -5 Q0 -3 11 -5 M-12 -11 Q0 -9 11 -11', fill: 'none', stroke: '#c98f2e', 'stroke-width': 2.2 }, up);
-    E('path', { d: 'M-11 2 L-12 6 Q0 10 11 6 L10 2', fill: '#3d5a80', ...ST }, up);
+    E('path', { d: 'M-11 4 Q-14 -16 -2 -19.5 Q11 -19 10 4 Q0 7 -11 4 Z', fill: TEE, ...ST }, up);
+    E('path', { d: 'M-6 -19 Q-1 -15.5 4 -19', fill: 'none', stroke: TEED, 'stroke-width': 1.6 }, up);
+    E('path', { d: 'M-11 3 L-12 7 Q0 11 11 7 L10 3 Q0 6 -11 3 Z', fill: CHECK, ...ST }, up);
     const head = f.head = E('g', {}, up); head._p = [-1, -18];
-    const HAIR = '#a87a4e';
+    const HAIR = '#ecbf72';
     const prof = f.prof = E('g', {}, head);
     E('ellipse', { cx: 9, cy: -12, rx: 2.8, ry: 3.8, fill: SKIN, ...ST, 'stroke-width': 1.3 }, prof);
     E('circle', { cx: -1, cy: -13, r: 13.5, fill: SKIN, ...ST }, prof);
@@ -659,14 +671,19 @@
   }
   function twalk(h, ph, a) { const s = Math.sin(ph); rot(h.legF, 30 * s * a); rot(h.legB, -30 * s * a); }
   function broom(par) {
+    // the big garden broom from the photo: black pole, orange bristles, a bit too big for him
     const g = E('g', {}, par);
-    E('line', { x1: -56, y1: -6, x2: 8, y2: -66, stroke: INK, 'stroke-width': 5.2, 'stroke-linecap': 'round' }, g);
-    E('line', { x1: -56, y1: -6, x2: 8, y2: -66, stroke: '#b9874f', 'stroke-width': 3, 'stroke-linecap': 'round' }, g);
-    E('path', { d: 'M-72 -1 L-42 -1 L-40 4 L-74 4 Z', fill: '#d6ae5a', ...ST, 'stroke-width': 1.4 }, g);
-    for (let i = 0; i < 8; i++) E('line', { x1: -70 + i * 4, y1: -1, x2: -71 + i * 4, y2: 4, stroke: '#9b7a36', 'stroke-width': .8 }, g);
-    E('rect', { x: -71, y: -10, width: 28, height: 9, rx: 2.5, fill: '#8a5a34', ...ST, 'stroke-width': 1.5 }, g);
+    E('line', { x1: -57, y1: -8, x2: 26, y2: -86, stroke: INK, 'stroke-width': 5.6, 'stroke-linecap': 'round' }, g);
+    E('line', { x1: -57, y1: -8, x2: 26, y2: -86, stroke: '#3a3936', 'stroke-width': 3.4, 'stroke-linecap': 'round' }, g);
+    E('line', { x1: -50, y1: -14.5, x2: -40, y2: -24, stroke: '#a0623a', 'stroke-width': 3.4, 'stroke-linecap': 'round' }, g);
+    E('line', { x1: 22, y1: -82, x2: 26, y2: -86, stroke: '#c8572e', 'stroke-width': 3.4, 'stroke-linecap': 'round' }, g);
+    E('path', { d: 'M-92 -1 L-22 -1 L-20 6 L-94 6 Z', fill: '#e8743a', ...ST, 'stroke-width': 1.4 }, g);
+    for (let i = 0; i < 17; i++) E('line', { x1: -90 + i * 4.2, y1: 0, x2: -91 + i * 4.2, y2: 6, stroke: '#b9532a', 'stroke-width': .9 }, g);
+    E('rect', { x: -92, y: -8, width: 70, height: 7.5, rx: 1.5, fill: '#2b2a26', ...ST, 'stroke-width': 1.5 }, g);
+    E('circle', { cx: -57, cy: -8.5, r: 3.6, fill: '#e8743a', ...ST, 'stroke-width': 1.2 }, g);
     return g;
   }
+
   function hectorScene({ svg, W, H, k, G, fx, bx, bw }) {
     k = k * 1.3;
     const world = E('g', {}, svg);
@@ -727,7 +744,7 @@
       const bw = broomFall * 50;
       bg.setAttribute('transform', `translate(${hx} ${G + h.bob * k * .3}) scale(${dir < 0 ? k : -k} ${k}) rotate(${bw} -57 2) rotate(${moving ? wob * .3 : 0} -57 2)`);
       // --- leaves: flutter down, then get swept
-      const front = hx + dir * 74 * k, pushing = moving && Math.abs(hx - lastHx) > .01 && broomFall < .1;
+      const front = hx + dir * 96 * k, pushing = moving && Math.abs(hx - lastHx) > .01 && broomFall < .1;
       const goingDir = Math.sign(hx - lastHx) || dir;
       leaves.forEach(L => {
         if (L.state === 'fall') {
