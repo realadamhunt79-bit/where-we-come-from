@@ -299,6 +299,11 @@ footer .swash path{animation:none;stroke-dashoffset:0;stroke:var(--gold-l)}
 .scene .ink-fountain .stroke{stroke:#d9e6f2}.scene .ink-fountain .dotink{fill:#d9e6f2}
 .scene .ink-biro .stroke{stroke:#a9cbef}.scene .ink-biro .dotink{fill:#a9cbef}
 .scene .twin{opacity:.75}
+.scene .hw{stroke:none}
+.scene .hw.q{font-family:'IM Fell English',Georgia,serif;font-style:italic;font-size:21px;fill:#ead8b0}
+.scene .hw.d{font-family:'Pinyon Script',cursive;font-size:22px;fill:#f6efe0}
+.scene .hw.f{font-family:'La Belle Aurore',cursive;font-size:19px;fill:#d9e6f2}
+.scene .hw.b{font-family:'Caveat',cursive;font-weight:500;font-size:22px;fill:#a9cbef}
 .scene .tw{font-family:'Special Elite','Courier New',monospace;font-size:16.5px;fill:#f6efe0}
 .scene .vt{font-family:'VT323',ui-monospace,monospace;font-size:21px;fill:#a6e8b0}
 .scene .cursor{fill:#a6e8b0}
