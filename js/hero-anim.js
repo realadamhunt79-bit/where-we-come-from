@@ -101,9 +101,19 @@
   scenes.left = scene('left');
   scenes.right = scene('right');
 
+  const mobQ = matchMedia('(max-width:700px)');
   function place() {
     const card = hero.querySelector('.card');
     if (!card) return;
+    if (mobQ.matches) {   // phones: each scene gets its own full-width band under the card
+      for (const side of ['left', 'right']) {
+        const s = scenes[side].wrap;
+        s.classList.add('mob');
+        s.style.cssText = '';
+      }
+      return true;
+    }
+    for (const side of ['left', 'right']) scenes[side].wrap.classList.remove('mob');
     const hr = hero.getBoundingClientRect(), cr = card.getBoundingClientRect();
     const gutter = cr.left - hr.left;
     let w = Math.min(gutter - Math.max(24, gutter * .1), 440);
@@ -690,8 +700,14 @@
   defs.innerHTML = `<filter id="deckle" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter>`;
 
   /* ---------- start, pause when out of view ---------- */
-  new IntersectionObserver(([e]) => { paused = !e.isIntersecting; }, { threshold: .05 }).observe(hero);
-  document.addEventListener('visibilitychange', () => { if (document.hidden) paused = true; else paused = hero.getBoundingClientRect().bottom < 0; });
+  // run only while a scene is on screen (on a phone the scenes sit below the title card)
+  const seen = new Map();
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => seen.set(e.target, e.isIntersecting));
+    paused = ![...seen.values()].some(Boolean);
+  }, { threshold: .08 });
+  io.observe(scenes.left.wrap); io.observe(scenes.right.wrap);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) paused = true; else paused = ![...seen.values()].some(Boolean); });
 
   const go = () => {
     const ok = place();

@@ -165,8 +165,31 @@
     const W = innerWidth, H = innerHeight;
     const k = cl(Math.min(W / 1000, H / 760) * 1.12, .56, 1.12);
     const svg = E('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}` }, layer);
-    const fx = FX(svg);
-    const step = scene({ svg, W, H, k, G: H - 8, fx });
+    let step, fx;
+    if (scene.u && W < 700 && H > W) {
+      /* phones: the walkers come round a U. The scene is drawn on one long strip whose
+         ground runs down the right edge from halfway up, along the bottom, and up the left
+         edge to halfway; three copies of the strip, each bent to its own edge, show it. */
+      const g = 8, Hs = Math.round(Math.min(W * .42, 230)), arm = H / 2 - g;
+      const c1 = arm, bw = W - 2 * g, c2 = c1 + bw, L = c2 + arm;
+      const uid = 'u' + Date.now();
+      const defs = E('defs', {}, svg);
+      const clip = (id, pts) => { const c = E('clipPath', { id: uid + id, clipPathUnits: 'userSpaceOnUse' }, defs); E('polygon', { points: pts.map(p => p.join(',')).join(' ') }, c); return `url(#${uid + id})`; };
+      const cB = clip('b', [[0, H], [Hs, H - Hs], [W - Hs, H - Hs], [W, H]]);
+      const cL = clip('l', [[0, H / 2], [Hs, H / 2], [Hs, H - Hs], [0, H]]);
+      const cR = clip('r', [[W, H], [W - Hs, H - Hs], [W - Hs, H / 2], [W, H / 2]]);
+      const gb = E('g', { 'clip-path': cB }, svg);
+      const strip = E('g', { id: uid, transform: `translate(${g - c1} ${H - Hs})` }, gb);
+      const inner = E('g', {}, strip);
+      strip.removeAttribute('id'); inner.setAttribute('id', uid);
+      E('use', { href: '#' + uid, transform: `matrix(0 1 -1 0 ${Hs} ${H - g - c1})` }, E('g', { 'clip-path': cL }, svg));
+      E('use', { href: '#' + uid, transform: `matrix(0 -1 1 0 ${W - Hs} ${H - g + c2})` }, E('g', { 'clip-path': cR }, svg));
+      fx = FX(inner);
+      step = scene({ svg: inner, W: L, H: Hs, k, G: Hs - g, fx, bx: c1, bw });
+    } else {
+      fx = FX(svg);
+      step = scene({ svg, W, H, k, G: H - 8, fx, bx: 0, bw: W });
+    }
     let t = 0, last = performance.now();
     requestAnimationFrame(function f(now) {
       const dt = Math.min(50, now - last) * 1.25; last = now; t += dt;
@@ -216,7 +239,7 @@
     E('path', { d: 'M-2 -42 Q-2 -48 8 -48 L46 -48 Q52 -47 50 -42 Z', fill: '#6b4a2f', ...ST }, g);
     s.g = g; return s;
   }
-  function lambretta({ svg, W, k, G, fx }) {
+  function lambretta({ svg, W, k, G, fx, bx, bw }) {
     const world = E('g', {}, svg);
     const shC = shadowEl(world), shM = shadowEl(world), shS = shadowEl(world);
     const celia = fig(world, { legs: SKIN, legW: 5.5, shoe: '#7a2e24', top: '#d46a52', arms: SKIN, armW: 5.2, skirt: '#d46a52', dots: true, hair: hairCelia });
@@ -231,7 +254,7 @@
     const RIDE_M = { lf: 52, kf: -44, lb: 46, kb: -42, af: 64, ef: 34, ab: 58, eb: 38, lean: -6, hd: 0 };
     const STAND = { lf: 0, kf: 0, lb: 0, kb: 0, af: 4, ef: 8, ab: -4, eb: 8, lean: 0, hd: 0 };
     pose(richard, RIDE_R); place(richard, 8, -1, 1);
-    const cx = W * .36, xStop = cx + 96 * k, x0 = W + 110 * k, xOut = -160 * k;
+    const cx = bx + bw * .36, xStop = cx + 96 * k, x0 = W + 110 * k, xOut = -160 * k;
     const bub1 = bubble(svg, ['May I introduce you', 'to the San Remo Hotel?'], W);
     const bub2 = bubble(svg, ['This one seems a bit tricky for me.', 'Better handle this one, Maurice!'], W);
     const bub3 = bubble(svg, ['Hello.'], W);
@@ -406,10 +429,10 @@
     rot(head, 0);
     return s;
   }
-  function flock({ svg, W, k, G, fx }) {
+  function flock({ svg, W, k, G, fx, bx, bw }) {
     const world = E('g', {}, svg);
-    const N = W < 600 ? 5 : 7, star = Math.floor(N / 2);
-    const sp = 64 * k, speed = 120 * k;
+    const N = bw < 600 ? 5 : 7, star = Math.floor(N / 2);
+    const sp = 64 * k, speed = 120 * k * Math.pow(W / bw, .6);
     const F = [];
     for (let i = 0; i < N; i++) { const sh = shadowEl(world); F.push({ sh, s: sheep(world), x: W + 50 * k + i * sp + rnd(-8, 8) * k, ph: rnd(0, 6), sc: k * rnd(.88, 1.06), st: 0 }); }
     F[star].sc = k * 1.02;
@@ -420,7 +443,7 @@
       F.forEach((f, i) => {
         let v = speed * (1 + Math.sin(i * 1.7) * .05), trot = 1;
         if (i === star) {
-          if (tStop < 0 && f.x < W * .5) tStop = t;
+          if (tStop < 0 && f.x < bx + bw * .5) tStop = t;
           if (tStop >= 0) {
             const u = t - tStop;
             if (u < 3200) { v = speed * (1 - seg(u, 0, 400)); trot = 1 - seg(u, 0, 400); }
@@ -445,7 +468,7 @@
         shadow(f.sh, f.x, G + 1, 24, f.sc);
         if (f.x > -60 * k) out = false;
       });
-      if (t > 900 && t < 1000 && !F._b) { F._b = 1; fx.text('baa', W - 60 * k, G - 70 * k, { italic: true, size: 16 * k, fill: MUTED, dur: 1100 }); }
+      if (t > 900 && t < 1000 && !F._b) { F._b = 1; fx.text('baa', bx + bw - 60 * k, G - 70 * k, { italic: true, size: 16 * k, fill: MUTED, dur: 1100 }); }
       return !out;
     };
   }
@@ -453,7 +476,7 @@
   /* =====================================================================
      4. John Cook, butler: glides in, consults the watch, bows
      ===================================================================== */
-  function butlerScene({ svg, W, k, G, fx }) {
+  function butlerScene({ svg, W, k, G, fx, bx, bw }) {
     const world = E('g', {}, svg);
     const sh = shadowEl(world);
     const b = fig(world, {
@@ -477,7 +500,7 @@
     const dial = E('circle', { cx: 0, cy: -2, r: 4, fill: CREAM, opacity: 0 }, watch);
     const hand = E('line', { x1: 0, y1: -2, x2: 0, y2: -5.4, stroke: INK, 'stroke-width': .9, opacity: 0 }, watch);
     E('circle', { cx: 0, cy: -8.4, r: 1.3, fill: '#d4b25a', ...ST, 'stroke-width': .8 }, watch);
-    const xMid = W * .5, x0 = W + 60 * k, xOut = -80 * k;
+    const xMid = bx + bw * .5, x0 = W + 60 * k, xOut = -80 * k;
     const TRAY = { af: 6, ef: 98 };
     let ticks = 0;
     const bub = bubble(svg, ['Ahem.'], W);
@@ -644,18 +667,18 @@
     E('rect', { x: -71, y: -10, width: 28, height: 9, rx: 2.5, fill: '#8a5a34', ...ST, 'stroke-width': 1.5 }, g);
     return g;
   }
-  function hectorScene({ svg, W, H, k, G, fx }) {
+  function hectorScene({ svg, W, H, k, G, fx, bx, bw }) {
     k = k * 1.3;
     const world = E('g', {}, svg);
     const leafG = E('g', {}, world);
     const COLS = ['#c4682f', '#d9a441', '#8f4a2a', '#6f8a3a', '#e6c3e0', '#c9a6d8', '#b5463a', '#d9a441'];
-    const NL = W < 600 ? 22 : 40;
+    const NL = bw < 600 ? 22 : 40;
     const leaves = [];
     for (let i = 0; i < NL; i++) {
       const el = E('g', {}, leafG), c = COLS[i % COLS.length];
       E('path', { d: 'M0 -6 Q6 -2 0 6 Q-6 -2 0 -6 Z', fill: c, stroke: INK, 'stroke-width': .8, 'stroke-opacity': .5 }, el);
       E('line', { x1: 0, y1: -5, x2: 0, y2: 5, stroke: INK, 'stroke-width': .6, opacity: .4 }, el);
-      const gx = rnd(.12, .92) * W;
+      const gx = bx + rnd(.12, .92) * bw;
       leaves.push({ el, x: gx + rnd(-60, 60), y: -rnd(10, 160), gx, gy: G - rnd(1, 5) * k, r: rnd(0, 360), gr: rnd(60, 120) * (Math.random() < .5 ? 1 : -1), delay: rnd(0, 900), s: k * rnd(1, 1.5), ph: rnd(0, 6), state: 'fall' });
     }
     const sh = shadowEl(world);
@@ -664,7 +687,7 @@
     const h = toddler(world);
     let hx = W + 90 * k, dir = -1, lastHx = hx, plonked = false, giggle = false, flew = false, oops = false;
     const bub = bubble(svg, ['Oops!'], W);
-    const xMid = W * .56;
+    const xMid = bx + bw * .56;
     return (t0, dt) => {
       const t = t0 - 1500;
       const d = dt / 1000;
@@ -742,13 +765,16 @@
     const o = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { o.disconnect(); setTimeout(() => play(scene), 500); } }), { threshold: thr });
     o.observe(n);
   };
+  lambretta.u = flock.u = butlerScene.u = hectorScene.u = true;
+  // each one waits for the quiet end of its chapter (the map chips and reading links),
+  // well after the chapter's own drawing has played
+  const endOf = id => document.querySelector(`#${id} .extras`) || document.getElementById(id);
   addEventListener('load', () => {
-    fire('#maurice-celia', lambretta, .3);
-    const tp = [...document.querySelectorAll('#maurice-celia p')].find(p => /Rabbits/.test(p.textContent));
-    fire(tp, tennis, 1);
-    fire('#leech-roots', flock, .3);
-    fire('#cook', butlerScene, .3);
-    fire('#radwinter', crows, .3);
-    fire('.hector-album', hectorScene, .4);
+    fire(endOf('maurice-celia'), lambretta, .6);
+    fire(endOf('maurice-celia'), tennis, .6);
+    fire(endOf('leech-roots'), flock, .6);
+    fire(endOf('cook'), butlerScene, .6);
+    fire(endOf('radwinter'), crows, .6);
+    fire('.hector-album', hectorScene, .5);
   });
 })();
