@@ -164,6 +164,8 @@
       nurse: `<path d="M-3.2 -22.6h6.4v-1.8h-6.4z" fill="#fff" stroke="${col}" stroke-width=".7"/>`,
       flat: `<path d="M-3.4 -21.8q3.4-3 6.8 0l1.6 .6" fill="${col}" stroke="${col}" stroke-width="1"/>`,
       bonnet: `<path d="M-3.8 -19q0-6 3.8-6t3.8 6" fill="${fill}" stroke="${col}" stroke-width=".9"/>`,
+      boater: `<path d="M-5.2 -21.4h10.4" stroke="${col}" stroke-width="1.1"/><path d="M-3 -21.4v-2.6h6v2.6z" fill="#e8d6a0" stroke="${col}" stroke-width=".8"/><path d="M-3 -22.4h6" stroke="#9c3b2c" stroke-width=".9"/>`,
+      cloche: `<path d="M-3.8 -19.6q0-5.6 3.8-5.6t3.8 5.6l1 .6h-9.6z" fill="#6f8a9a" stroke="${col}" stroke-width=".8"/>`,
     };
     S.frag(`${body}<circle cx="0" cy="-19.5" r="2.9" fill="${C.paper}" stroke="${col}" stroke-width="1"/>${hat ? hats[hat] : ''}`, inner);
     const o = {
@@ -883,7 +885,7 @@
   }
 
   /* =====================================================================
-     14. Percy: a holiday watercolour, a dash for the train, and the bonsai
+     14. Percy: a holiday watercolour, then a dash for the train
      ===================================================================== */
   async function paint(S) {
     let L = S.layer();
@@ -892,21 +894,22 @@
     mk('clipPath', { id: 'win-' + id }, S.defs).appendChild(mk('rect', { x: 30, y: 20, width: 250, height: 150, rx: 6 }));
     const view = mk('g', { 'clip-path': `url(#win-${id})` }, L);
     S.frag(`<rect x="30" y="20" width="250" height="150" fill="#e4ecee" stroke="none"/><path d="M30 112 C80 90 130 104 180 92 S250 86 280 98 V170 H30Z" fill="#c9d6b0" stroke="none"/><path d="M30 128 C90 116 160 126 280 118 V170 H30Z" fill="#b5c79a" stroke="none"/><path d="M60 128v-14M53 116h14" stroke="${C.sepia}" stroke-width="1.6"/><path d="M110 124v-10" stroke="${C.sepia}" stroke-width="1.6"/><circle cx="110" cy="108" r="8" fill="#8fae7a" stroke="${C.green}" stroke-width=".8"/>`, view);
-    // the railway line and a little country station
     S.frag(`<path d="M30 156H280" stroke="${C.ink}" stroke-width="1"/>${Array.from({ length: 26 }, (_, i) => `<path d="M${34 + i * 10} 154v4" stroke="${C.sepia}" stroke-width=".8"/>`).join('')}<path d="M226 156v-6h54v6" fill="#cfc6b0" stroke="${C.ink}" stroke-width=".8"/><path d="M236 150v-18h26v18" fill="#efe6d0" stroke="${C.ink}" stroke-width=".8"/><path d="M232 132l17 -9l17 9z" fill="#8a3a2a" stroke="${C.ink}" stroke-width=".8"/><path d="M246 150v-10h6v10" fill="${C.blue}" stroke="none"/>`, view);
     const frame = S.frag(`<rect x="30" y="20" width="250" height="150" rx="6" stroke="${C.gold}" stroke-width="2"/>`, L);
     await S.drawIn(frame, 1000, .4);
-    // the sketchbook
-    const book = S.frag(`<rect x="312" y="30" width="226" height="148" fill="#fbf8f1" stroke="${C.muted}"/>${Array.from({ length: 14 }, (_, i) => `<circle cx="${320 + i * 16}" cy="30" r="3" fill="none" stroke="${C.muted}" stroke-width=".8"/>`).join('')}`, L);
+    // the sketchbook, and the painting on it
+    const pad = mk('g', {}, L);
+    const book = S.frag(`<rect x="312" y="30" width="226" height="148" fill="#fbf8f1" stroke="${C.muted}"/>${Array.from({ length: 14 }, (_, i) => `<circle cx="${320 + i * 16}" cy="30" r="3" fill="none" stroke="${C.muted}" stroke-width=".8"/>`).join('')}`, pad);
     await S.drawIn(book, 900, .3);
     const wc = `url(#wc-${id})`;
     mk('clipPath', { id: 'pg-' + id }, S.defs).appendChild(mk('rect', { x: 318, y: 38, width: 214, height: 134 }));
-    const art = mk('g', { 'clip-path': `url(#pg-${id})` }, L);
+    const art = mk('g', { 'clip-path': `url(#pg-${id})` }, pad);
     const washes = [
       `<rect x="318" y="38" width="214" height="80" fill="#9cc0d4" fill-opacity=".55" stroke="none" filter="${wc}"/>`,
       `<path d="M318 118 C360 98 410 110 450 100 S510 94 532 104 V172 H318Z" fill="#8fb07a" fill-opacity=".65" stroke="none" filter="${wc}"/>`,
       `<path d="M318 140 C380 128 450 136 532 128 V172 H318Z" fill="#6f9a5a" fill-opacity=".6" stroke="none" filter="${wc}"/>`,
       `<path d="M470 128v-22" stroke="#6b4a2a" stroke-width="3" filter="${wc}"/><circle cx="470" cy="96" r="16" fill="#4f7a44" fill-opacity=".7" stroke="none" filter="${wc}"/>`,
+      `<path d="M340 118v-12M334 108h12" stroke="#6b4a2a" stroke-width="1.6" filter="${wc}"/>`,
     ];
     const brushG = S.frag(`<path d="M0 0l22 -40" stroke="${C.sepia}" stroke-width="2.4"/><path d="M0 0l3 -6" stroke="${C.ink}" stroke-width="3.5"/>`, L);
     const stroke = async (m, ms) => {
@@ -914,45 +917,118 @@
       const bb = w.getBBox();
       await S.tween(ms, p => { w.style.opacity = easeOut(p); tr(brushG, bb.x + bb.width * (p * 3 % 1), bb.y + bb.height * (.3 + .4 * p)); }, lin);
     };
-    await stroke(washes[0], 1400);
-    await stroke(washes[1], 1400);
-    // a train in the distance, puffing towards the station
-    S.say('But there was always a train to catch');
+    for (let i = 0; i < 4; i++) await stroke(washes[i], 1300);
+    // the train appears in the distance
     const train = S.frag(`<g><rect x="-150" y="138" width="40" height="14" fill="#8a3a2a" stroke="${C.ink}" stroke-width=".8"/><rect x="-104" y="138" width="40" height="14" fill="#8a3a2a" stroke="${C.ink}" stroke-width=".8"/>${[-146, -136, -126, -100, -90, -80].map(x => `<rect x="${x}" y="141" width="7" height="5" fill="#e9dcb0" stroke="none"/>`).join('')}<path d="M-58 152v-13h28v-8h10v8h16v13z" fill="#3e3c34" stroke="${C.ink}" stroke-width=".8"/><path d="M-10 139v-9h5v9" fill="#3e3c34" stroke="${C.ink}" stroke-width=".8"/>${[-140, -118, -94, -72, -48, -34, -14].map(x => `<circle cx="${x}" cy="153" r="3" fill="${C.ink}" stroke="none"/>`).join('')}</g>`, view);
     let tx = -10, puffT = 0;
     const puffs = [];
     S.tick(dt => {
       puffT += dt;
       if (puffT > 260) { puffT = 0; const c = mk('circle', { cx: tx - 7, cy: 128, r: 3, fill: '#f4f1ea', 'fill-opacity': .9, stroke: '#cfc8b8', 'stroke-width': .6 }, view); c._a = 0; puffs.push(c); }
-      for (let i = puffs.length - 1; i >= 0; i--) { const c = puffs[i]; c._a += dt / 1800; const cy = 128 - c._a * 40; c.setAttribute('cy', cy); c.setAttribute('r', 3 + c._a * 9); c.setAttribute('fill-opacity', Math.max(0, .9 - c._a)); if (c._a >= 1) { c.remove(); puffs.splice(i, 1); } }
+      for (let i = puffs.length - 1; i >= 0; i--) { const c = puffs[i]; c._a += dt / 1800; c.setAttribute('cy', 128 - c._a * 40); c.setAttribute('r', 3 + c._a * 9); c.setAttribute('fill-opacity', Math.max(0, .9 - c._a)); if (c._a >= 1) { c.remove(); puffs.splice(i, 1); } }
     });
-    const run = S.tween(5200, p => { tx = lerp(-10, 236, p); tr(train, tx, 0); }, easeOut);
-    // the brush hurries to finish
-    await stroke(washes[2], 650);
-    await stroke(washes[3], 650);
-    const sig = S.text(L, 520, 168, 'P.H.', { size: 11, col: C.sepia, anchor: 'end', op: 0 });
-    await S.tween(300, p => tr(brushG, lerp(470, 520, p), 164), ease);
-    await S.write(sig, 450);
-    S.say('One last brushstroke, then a dash for the station');
-    S.fade(brushG, 1, 0, 250);
+    S.say('Then, far off: a whistle');
+    const toot = S.text(L, 70, 112, 'toot toot!', { size: 11, col: C.sepia, op: 0 });
+    S.fade(toot, 0, 1, 300).then(() => S.wait(1200)).then(() => S.fade(toot, 1, 0, 400));
+    const run = S.tween(4400, p => { tx = lerp(-10, 236, p); tr(train, tx, 0); }, easeOut);
+    // one last hurried dab, initials, done
+    await stroke(washes[4], 500);
+    const sig = S.text(pad, 520, 168, 'P.H.', { size: 11, col: C.sepia, anchor: 'end', op: 0 });
+    await S.tween(260, p => tr(brushG, lerp(470, 520, p), 164), ease);
+    await S.write(sig, 350);
     await run;
-    await S.wait(1400);
-    await S.fade(L, 1, 0, 800); L.remove(); S.tickers = [];
-    // the bonsai
+    // quick! the painting shrinks into the bag
+    S.say('Quick! Into the bag with it');
+    const bag = S.frag(`<path d="M392 186 L398 146 Q425 136 452 146 L458 186 Z" fill="#8a5a3a" stroke="${C.ink}" stroke-width="1.2"/><path d="M398 158 Q425 152 452 158 M396 172 Q425 166 454 172" stroke="#c9a06a" stroke-width="1.2"/><path d="M410 146 Q425 120 440 146" stroke="${C.ink}" stroke-width="2.2"/>`, L);
+    const mouth = S.frag(`<path d="M398 146 Q425 156 452 146" stroke="${C.ink}" stroke-width="1.2" fill="#3a2a1e"/>`, L);
+    bag.style.opacity = 0; mouth.style.opacity = 0;
+    S.fade(bag, 0, 1, 250); S.fade(mouth, 0, 1, 250);
+    const cx = 425, cy = 104;
+    await S.tween(900, p => { const s = lerp(1, .06, p); pad.setAttribute('transform', `translate(${lerp(cx, 425, p)} ${lerp(cy, 146, p)}) rotate(${p * 200}) scale(${s}) translate(${-cx} ${-cy})`); }, easeIn);
+    pad.remove();
+    await S.tween(450, p => tr(brushG, lerp(520, 430, p), lerp(164, 150, p) - Math.sin(p * Math.PI) * 40, p * 260), lin);
+    brushG.remove();
+    const snap = S.text(L, 462, 140, 'snap!', { size: 11, col: C.sepia });
+    await S.tween(160, p => mouth.setAttribute('transform', `translate(0 ${-4 * p})`));
+    await S.wait(700); snap.remove();
+    await S.fade(L, 1, 0, 600); L.remove(); S.tickers = [];
+
+    // ---- the dash for the train
     L = S.layer();
-    S.say('And at home, little trees, grown in clay pots');
-    const table = S.frag(`<path d="M120 178h320" stroke="${C.sepia}" stroke-width="1.4"/>`, L);
-    const pot = S.frag(`<path d="M226 176h108l-8 -22h-92z" fill="#a5603a" fill-opacity=".85" stroke="#6b3a20"/><path d="M230 154h100" stroke="#6b3a20" stroke-width="2.2"/><path d="M240 176v4M320 176v4" stroke="#6b3a20" stroke-width="2"/>`, L);
-    await S.drawIn(table, 500); await S.drawIn(pot, 1000, .4);
-    const trunk = S.frag(`<path d="M282 153 C276 132 294 120 286 100 S262 84 270 68" stroke="#6b4a2a" stroke-width="7"/><path d="M286 104 C304 98 318 96 332 90" stroke="#6b4a2a" stroke-width="4"/><path d="M280 86 C266 84 252 86 240 80" stroke="#6b4a2a" stroke-width="3.4"/><path d="M274 128 C258 124 246 126 236 120" stroke="#6b4a2a" stroke-width="3"/>`, L);
-    await S.drawIn(trunk, 2200, .5);
-    const pads = [[270, 58, 30, 13], [336, 82, 28, 11], [236, 72, 26, 10], [230, 112, 24, 9], [302, 70, 18, 8]];
-    const leaves = pads.map(([x, y, rx, ry]) => { const g = S.frag(`<ellipse cx="0" cy="0" rx="${rx}" ry="${ry}" fill="#5d8a4a" fill-opacity=".85" stroke="${C.green}" stroke-width=".9"/><path d="M${-rx * .6} -2q${rx * .3} -5 ${rx * .6} 0q${rx * .3} -5 ${rx * .6} 0" stroke="#3f6a33" stroke-width=".8"/>`, L); tr(g, x, y, 0, 0); return { g, x, y }; });
-    for (const l of leaves) await S.tween(500, p => tr(l.g, l.x, l.y, 0, easeOut(p)), lin);
-    const seal = S.frag(`<rect x="380" y="128" width="24" height="24" fill="${C.red}" stroke="none"/>`, L);
-    S.text(seal, 392, 145, 'PH', { size: 10, col: C.paper, cls: 'lab', anchor: 'middle' });
-    await S.fade(seal, 0, 1, 700);
-    S.say('Chinese and Japanese art were his great passion');
+    S.say('And then the whole family ran for it');
+    const scene = S.frag(`<path d="M0 162H${W}" stroke="${C.ink}" stroke-width="1"/><rect x="0" y="163" width="${W}" height="37" fill="#e7dcc3" stroke="none"/><path d="M0 166H${W}" stroke="${C.goldl}" stroke-width="2.4" stroke-dasharray="10 6"/>
+      <path d="M20 62H210" stroke="${C.ink}" stroke-width="1.2"/><path d="M14 62l10 -10h182l10 10" fill="#8a3a2a" fill-opacity=".85" stroke="${C.ink}" stroke-width="1"/>${[0, 1, 2, 3].map(i => `<path d="M${36 + i * 56} 62v100" stroke="${C.ink}" stroke-width="1.4"/>`).join('')}
+      <circle cx="120" cy="80" r="9" fill="#fbf8f1" stroke="${C.ink}" stroke-width="1"/><path d="M120 80V74M120 80l4 2" stroke="${C.ink}" stroke-width="1"/><path d="M120 62v9" stroke="${C.ink}" stroke-width=".8"/>`, L);
+    await S.drawIn(scene, 1100, .4);
+    // the train waits at the platform, steam up
+    const T2 = S.frag(`<g>
+      ${[0, 1].map(c => `<rect x="${150 + c * 118}" y="112" width="112" height="40" rx="3" fill="#8a3a2a" stroke="${C.ink}" stroke-width="1"/><path d="M${150 + c * 118} 112h112" stroke="#6b2a1e" stroke-width="3"/>${[0, 1, 2, 3, 4].map(w => `<rect x="${158 + c * 118 + w * 21}" y="119" width="13" height="12" fill="#e9dcb0" stroke="${C.ink}" stroke-width=".6"/>`).join('')}`).join('')}
+      <path d="M392 152v-26h70v26z" fill="#3e3c34" stroke="${C.ink}"/><path d="M462 152v-34h30v34z" fill="#3e3c34" stroke="${C.ink}"/><path d="M466 118v-6h22v6" fill="#2b2a26" stroke="${C.ink}"/><rect x="470" y="124" width="14" height="10" fill="#e9dcb0" stroke="${C.ink}" stroke-width=".6"/>
+      <path d="M408 126v-16h10v16" fill="#2b2a26" stroke="${C.ink}"/><path d="M436 126v-8a6 6 0 0 1 12 0v8" fill="${C.gold}" stroke="${C.ink}" stroke-width=".8"/><path d="M380 152h8l-4 6z" fill="${C.ink}"/>
+      ${[164, 200, 236, 282, 318, 354, 404, 430, 470, 486].map(x => `<circle cx="${x}" cy="156" r="${x > 460 ? 7 : 5}" fill="${C.ink}" stroke="${C.ink}"/>`).join('')}
+    </g>`, L);
+    // the carriage door the family climbs into
+    const door = S.frag(`<rect x="0" y="0" width="16" height="34" fill="#a04a36" stroke="${C.ink}" stroke-width="1"/><rect x="3" y="4" width="10" height="10" fill="#e9dcb0" stroke="${C.ink}" stroke-width=".6"/>`, L);
+    const DX = 244; let doorA = 1;
+    const setDoor = a => { doorA = a; door.setAttribute('transform', `translate(${DX} 116) scale(${lerp(1, -.25, a)} 1)`); };
+    setDoor(0);
+    await S.fade(T2, 0, 1, 500);
+    let tX = 0, ph = 0;
+    const steam = [];
+    S.tick(dt => {
+      ph += dt;
+      if (ph > 300) { ph = 0; const c = mk('circle', { cx: 413 + tX, cy: 108, r: 4, fill: '#f4f1ea', 'fill-opacity': .9, stroke: '#cfc8b8', 'stroke-width': .6 }, L); c._a = 0; steam.push(c); }
+      for (let i = steam.length - 1; i >= 0; i--) { const c = steam[i]; c._a += dt / 2000; c.setAttribute('cy', 108 - c._a * 60); c.setAttribute('cx', +c.getAttribute('cx') - dt * .012); c.setAttribute('r', 4 + c._a * 14); c.setAttribute('fill-opacity', Math.max(0, .9 - c._a)); if (c._a >= 1) { c.remove(); steam.splice(i, 1); } }
+    });
+    // the guard
+    const guard = person(S, L, { x: 520, y: 192, s: 1.45, col: C.ink, fill: '#2f3b4f', hat: 'cap' });
+    guard.face(true);
+    const flag = S.frag(`<path d="M0 0v-14" stroke="${C.sepia}" stroke-width="1"/><path d="M0 -14h9v6h-9z" fill="#4f8a4a" stroke="${C.ink}" stroke-width=".6"/>`, L);
+    tr(flag, 512, 170); flag.style.opacity = 0;
+    // the family: Percy with the bag, Nancie holding her hat, and the three girls
+    const fam = [
+      { p: person(S, L, { x: -30, y: 194, s: 1.55, col: C.ink, fill: '#4a4a52', hat: 'boater' }), lag: 0 },
+      { p: person(S, L, { x: -60, y: 194, s: 1.45, col: C.ink, fill: '#b85d6a', dress: true, hat: 'cloche' }), lag: 320 },
+      { p: person(S, L, { x: -84, y: 194, s: 1.05, col: C.ink, fill: '#e3b04a', dress: true }), lag: 520 },
+      { p: person(S, L, { x: -104, y: 194, s: 1, col: C.ink, fill: '#7aa2c4', dress: true }), lag: 700 },
+      { p: person(S, L, { x: -122, y: 194, s: .9, col: C.ink, fill: '#c9a6d8', dress: true }), lag: 880 },
+    ];
+    const carry = S.frag(`<path d="M-7 0 L-6 -9 Q0 -11 6 -9 L7 0 Z" fill="#8a5a3a" stroke="${C.ink}" stroke-width=".9"/><path d="M-3 -9 Q0 -14 3 -9" stroke="${C.ink}" stroke-width="1"/>`, L);
+    const peep = S.text(L, 506, 148, 'peep!', { size: 11, col: C.sepia, op: 0 });
+    S.fade(peep, 0, 1, 200).then(() => S.wait(700)).then(() => S.fade(peep, 1, 0, 300));
+    const doorOpen = S.tween(400, p => setDoor(p));
+    // they run along the platform
+    await S.tween(3600, q => {
+      fam.forEach((f, i) => {
+        const t = clamp((q * 3600 - f.lag) / 2900);
+        const x = lerp(-30 - i * 24, DX + 8 - i * 2, easeOut(t));
+        f.p.move(x, 194); f.p.step(q * 3600 / 55 + i, t < .98 ? 30 : 0);
+      });
+      const pp = fam[0].p; tr(carry, pp.x + 7, 190 - Math.abs(Math.sin(q * 60)) * 1.5);
+    }, lin);
+    await doorOpen;
+    S.say('All aboard!');
+    // one by one they hop up into the carriage
+    for (const [i, f] of fam.entries()) {
+      const x0 = f.p.x;
+      await S.tween(380, p => { f.p.move(lerp(x0, DX + 8, p), 194 - Math.sin(p * Math.PI) * 18 - p * 10); if (i === 0) tr(carry, f.p.x + 7, f.p.y - 4); f.p.g.style.opacity = 1 - clamp((p - .6) / .4); }, ease);
+      if (i === 0) carry.remove();
+      f.p.g.remove();
+    }
+    const slam = S.text(L, DX + 20, 108, 'slam!', { size: 11, col: C.sepia });
+    await S.tween(220, p => setDoor(1 - p), easeIn);
+    await S.wait(400); slam.remove();
+    // the guard waves them off; Percy's painting waves from the window
+    flag.style.opacity = 1;
+    const peep2 = S.text(L, 506, 148, 'peeeep!', { size: 11, col: C.sepia });
+    S.tick((dt, t) => tr(flag, 512, 170, Math.sin(t / 120) * 18));
+    const wave = S.frag(`<rect x="-5" y="-4" width="10" height="7" fill="#9cc0d4" stroke="${C.ink}" stroke-width=".6"/><path d="M-5 1 Q0 -1 5 0" stroke="#6f9a5a" stroke-width="1.6"/>`, L);
+    S.tick((dt, t) => tr(wave, 221 + tX, 110 + Math.sin(t / 140) * 2, Math.sin(t / 110) * 22));
+    await S.wait(700); peep2.remove();
+    S.say('Just in time, every time');
+    // and away
+    await S.tween(4200, p => { tX = 600 * easeIn(p); tr(T2, tX, 0); door.setAttribute('transform', `translate(${DX + tX} 116)`); }, lin);
+    await S.wait(800);
   }
 
   /* =====================================================================
@@ -1143,7 +1219,7 @@
     morse: 'HECTOR sent in Morse code, and a telegraph boy', brush: 'A painter graining pine to look like oak and plaster like marble', watch: 'John Cook’s pocket watch passing down four generations',
     sheep: 'Cotswold hills, a dry-stone wall and sheep', tennis: 'A Lambretta in Torquay, then a game of tennis', plane: 'An RAF biplane takes off, then the Moon',
     petals: 'Crocuses and scarlet geraniums in St James’s Park, 1911', plough: 'A horse-drawn plough turning furrows', greats: 'Fifteen generations from Thaxted church to Hector',
-    churn: 'The milk train at night, and a milkman’s round at dawn', paint: 'A holiday watercolour, a dash for the train, and a bonsai', tube: 'Telegrams by pneumatic tube under London',
+    churn: 'The milk train at night, and a milkman’s round at dawn', paint: 'A holiday watercolour, a bag, and a dash for the train', tube: 'Telegrams by pneumatic tube under London',
     counter: 'A glove cut from leather, and a thousand cottage windows', bell: 'A blackboard, then a vintage Singer car driving to Skegness', wires: 'Two family telegraph lines meeting at BT Centre',
   };
   function start(host) {

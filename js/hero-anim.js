@@ -450,7 +450,7 @@
     <path class="ln hair" d="M-54 -12 C -47 -12 -45 12 -54 14"/>`;
   const PHONE = `<rect class="lf" x="-36" y="-62" width="72" height="124" rx="12"/><rect class="scrn" x="-32" y="-56" width="64" height="112" rx="9"/>
     <rect class="fillln" x="-9" y="-52" width="18" height="5" rx="2.5"/>
-    <path class="ln hair" d="M0 -34 L-15 -6 L-8 -6 L-20 18 L20 18 L8 -6 L15 -6 Z M0 -40 L1.5 -36.5 L5 -36.5 L2.2 -34.3 L3.2 -31 L0 -33 L-3.2 -31 L-2.2 -34.3 L-5 -36.5 L-1.5 -36.5 Z"/>
+    <path class="ln hair" d="M-6 -32 a10 11 0 1 0 12 0 a10 11 0 1 0 -12 0 Z M-22 22 Q-22 -2 0 -4 Q22 -2 22 22 M-6 -40 Q0 -46 8 -38"/>
     <circle class="lf" cx="0" cy="42" r="7"/><circle class="ln" cx="0" cy="42" r="9.5"/>`;
 
   /* --- pictures; each returns {g, w, h, develop} built around 0,0 --- */
@@ -541,56 +541,55 @@
     };
   }
   function digitalPic(layer) {
+    // Peter and Maggie at the Ritz: drawn in, then the pixels arrive, then the real print
+    const P = (window.HERO_PHOTOS || {}).ritz;
     const g = mk('g', {}, layer);
-    mk('rect', { x: -104, y: -80, width: 208, height: 160, class: 'print' }, g);
+    const mount = mk('rect', { x: -104, y: -80, width: 208, height: 172, class: 'print' }, g);
     const s = mk('g', { transform: 'translate(-100 -76)' }, g);
-    frag(`<rect width="200" height="152" style="fill:#cfe0ea"/><rect y="112" width="200" height="40" style="fill:#8fb07a"/>
-      <g class="art">
-        <path d="M14 30 C 10 50 20 62 18 112 M18 60 C 6 52 2 40 6 30 M18 70 C 30 60 34 48 30 36" style="fill:none"/>
-        <path d="M2 30 C -4 12 20 2 30 14 C 40 4 52 20 44 32 C 50 42 34 52 26 44 C 18 54 0 46 2 30 Z" style="fill:#6f8f5a"/>
-        <path d="M46 70 L60 44 L170 44 L184 70 Z" style="fill:#6d6a70"/>
-        <rect x="70" y="28" width="9" height="18" style="fill:#9a5a3e"/><rect x="150" y="30" width="9" height="16" style="fill:#9a5a3e"/>
-        <rect x="52" y="70" width="126" height="48" style="fill:#b8754f"/>
-        <rect x="64" y="80" width="22" height="20" style="fill:#f6f4ee"/><path d="M75 80 V100 M64 90 H86"/>
-        <rect x="142" y="80" width="22" height="20" style="fill:#f6f4ee"/><path d="M153 80 V100 M142 90 H164"/>
-        <rect x="104" y="84" width="16" height="34" style="fill:#4a5d48"/><circle cx="116" cy="101" r="1.2"/>
-        <path d="M40 118 C 44 104 58 102 64 112 C 70 100 86 104 88 118 Z" style="fill:#5f8a4f"/>
-        <path d="M136 118 C 140 104 156 102 162 112 C 168 102 186 106 190 118 Z" style="fill:#5f8a4f"/>
-        <path d="M0 118 H200"/>
-      </g>`, s);
+    const lines = mk('g', { class: 'contours grey' }, s);
+    if (P) P.d.forEach(d => mk('path', { d }, lines));
+    const img = mk('image', { href: 'img/anim_ritz.jpg', x: 0, y: 0, width: 200, height: 152, preserveAspectRatio: 'xMidYMid slice' }, s);
+    img.style.opacity = 0;
     const px = mk('g', {}, s), cells = [];
-    for (let yy = 0; yy < 152; yy += 19) for (let xx = 0; xx < 200; xx += 20) {
-      const c = mk('rect', { x: xx, y: yy, width: 20.5, height: 19.5, style: `fill:${yy > 100 ? '#86a370' : yy > 40 && xx > 40 && xx < 190 ? '#a3705a' : '#c4d6df'}` }, px);
-      c.dataset.t = Math.random(); cells.push(c);
-    }
+    if (P && P.cells) P.cells.forEach((row, r) => row.forEach((col, c) => {
+      const el = mk('rect', { x: c * 20, y: r * 19, width: 20.4, height: 19.4, style: `fill:${col}` }, px);
+      el.style.opacity = 0; el.dataset.t = Math.random(); cells.push(el);
+    }));
+    const name = mk('text', { class: 'filename', x: 0, y: 87, 'text-anchor': 'middle' }, g);
+    name.textContent = 'IMG_0412.JPG'; name.style.opacity = 0;
     return {
-      g, w: 208, h: 160, async develop() {
-        await drawIn(s.querySelector('.art'), 1500, .7);
-        await tween(1300, p => cells.forEach(c => c.style.opacity = p > +c.dataset.t ? 0 : 1), lin);
+      g, w: 208, h: 172, async develop() {
+        await drawIn(wrapOne(mount), 400, .3);
+        await drawIn(lines, 1600, .75);
+        await tween(700, p => cells.forEach(c => c.style.opacity = p > +c.dataset.t * .8 ? 1 : 0), lin);
+        img.style.opacity = 1; lines.style.opacity = 0;
+        await tween(1100, p => cells.forEach(c => c.style.opacity = p > +c.dataset.t ? 0 : 1), lin);
         px.remove();
+        await fade(name, 0, 1, 500);
       }
     };
   }
   function phonePic(layer) {
+    // Uncle Adam's selfie outside the cottage
+    const P = (window.HERO_PHOTOS || {}).selfie;
     const g = mk('g', {}, layer);
     mk('rect', { x: -58, y: -100, width: 116, height: 200, rx: 14, class: 'screenpic' }, g);
-    const s = frag(`<g class="art">
-      <path d="M0 -62 L-24 -24 L-12 -24 L-34 10 L-18 10 L-42 48 L42 48 L18 10 L34 10 L12 -24 L24 -24 Z" style="fill:#3f7a4d"/>
-      <path d="M-14 -20 Q 0 -12 14 -22 M-24 12 Q 0 24 26 10 M-34 44 Q 0 52 36 42" class="garland"/>
-      <path d="M0 -76 L3 -68 L11 -68 L5 -63 L7 -55 L0 -60 L-7 -55 L-5 -63 L-11 -68 L-3 -68 Z" style="fill:#e8c76a"/>
-      <rect x="-6" y="48" width="12" height="12" style="fill:#6b4a2b"/>
-      <rect x="-40" y="58" width="22" height="18" style="fill:#b5553c"/><path d="M-29 58 V76 M-40 67 H-18"/>
-      <rect x="18" y="62" width="18" height="14" style="fill:#d9b84a"/><path d="M27 62 V76"/>
-      <circle cx="-8" cy="-34" r="3" style="fill:#e8c76a"/><circle cx="10" cy="-6" r="3.4" style="fill:#c45a44"/>
-      <circle cx="-16" cy="22" r="3.4" style="fill:#e8c76a"/><circle cx="20" cy="30" r="3.4" style="fill:#c45a44"/><circle cx="-26" cy="38" r="3" style="fill:#e8c76a"/>
-      </g>`, g);
-    const tx = mk('text', { class: 'phonecap', x: 0, y: 92, 'text-anchor': 'middle' }, g);
-    tx.textContent = 'Christmas 2026'; tx.style.opacity = 0;
+    const cp = mk('clipPath', { id: 'selfieclip' }, g);
+    mk('rect', { x: -52, y: -88, width: 104, height: 176, rx: 6 }, cp);
+    const s = mk('g', { 'clip-path': 'url(#selfieclip)' }, g);
+    const lines = mk('g', { class: 'contours light', transform: 'translate(-52 -88)' }, s);
+    if (P) P.d.forEach(d => mk('path', { d }, lines));
+    const img = mk('image', { href: 'img/anim_selfie.jpg', x: -52, y: -88, width: 104, height: 176, preserveAspectRatio: 'xMidYMid slice' }, s);
+    img.style.opacity = 0;
+    // a camera-app shutter ring at the bottom of the screen
+    const ring = mk('circle', { cx: 0, cy: 76, r: 7, class: 'shutter' }, g);
+    const tx = mk('text', { class: 'phonecap', x: 0, y: -91, 'text-anchor': 'middle' }, g);
+    tx.textContent = 'Laurel Lodge'; tx.style.opacity = 0;
     return {
       g, w: 116, h: 200, async develop() {
-        await drawIn(s, 2000, .7);
-        const twinkles = [...s.querySelectorAll('circle')];
-        await tween(900, p => twinkles.forEach((c, i) => c.style.opacity = .55 + .45 * Math.abs(Math.sin(p * 9 + i))), lin);
+        await drawIn(lines, 1500, .75);
+        await tween(220, p => ring.setAttribute('r', 7 - 2.5 * Math.sin(p * Math.PI)));
+        await Promise.all([fade(img, 0, 1, 900), fade(lines, 1, 0, 900), fade(ring, 1, 0, 600)]);
         await fade(tx, 0, 1, 600);
       }
     };

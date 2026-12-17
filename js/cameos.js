@@ -757,24 +757,242 @@
     };
   }
 
+
+  /* =====================================================================
+     Stafford: John Stubbs, telegraph boy, fifteen and in a hurry
+     ===================================================================== */
+  function telegraph({ svg, W, k, G, fx, bx, bw }) {
+    const world = E('g', {}, svg);
+    const sh = shadowEl(world);
+    const NAVY = '#24304d', PIPE = '#b5463a';
+    const boy = fig(world, {
+      legs: NAVY, shoe: '#141312', top: NAVY, arms: NAVY, armW: 6,
+      hair: h => { E('path', { d: 'M-12.5 -18 Q-13 -27 -2 -27.5 Q10 -27 10.5 -16 L8 -17 Q6 -22 -3 -22 Q-9 -22 -12.5 -18 Z', fill: '#7a5230', ...ST, 'stroke-width': 1.4 }, h); },
+      front: up => {
+        E('path', { d: 'M-1 -27 L-1 2', stroke: PIPE, 'stroke-width': 1.3, fill: 'none' }, up);
+        [-21, -14, -7].forEach(y => E('circle', { cx: -3.5, cy: y, r: 1.1, fill: '#d4b25a' }, up));
+        E('path', { d: 'M-9.6 -4 L9.6 -4', stroke: '#5a3a22', 'stroke-width': 3.2 }, up);
+        E('rect', { x: 3, y: -5, width: 8, height: 8, rx: 1.5, fill: '#7a5230', ...ST, 'stroke-width': 1.2 }, up);
+        E('path', { d: 'M-9 -27 L-5 -24 M9 -27 L5 -24', stroke: PIPE, 'stroke-width': 1.6, fill: 'none' }, up);
+      }
+    });
+    // the pillbox cap, kept separate so the wind can take it
+    const cap = E('g', {}, world);
+    E('path', { d: 'M-9 0 L-8 -8 L8 -8 L9 0 Z', fill: NAVY, ...ST, 'stroke-width': 1.4 }, cap);
+    E('path', { d: 'M-8.6 -2.6 L8.6 -2.6', stroke: PIPE, 'stroke-width': 1.6 }, cap);
+    E('ellipse', { cx: 0, cy: -8, rx: 8, ry: 1.6, fill: '#2f3d5e', ...ST, 'stroke-width': 1 }, cap);
+    E('path', { d: 'M-9 0 L-14 1.5 L-8 2', fill: '#141312', ...ST, 'stroke-width': 1 }, cap);
+    // the telegram
+    const env = E('g', {}, world);
+    E('rect', { x: -7, y: -5, width: 14, height: 10, rx: .8, fill: '#f3ead2', ...ST, 'stroke-width': 1.2 }, env);
+    E('path', { d: 'M-7 -5 L0 1 L7 -5', fill: 'none', ...ST, 'stroke-width': 1 }, env);
+    E('rect', { x: 3, y: -3.6, width: 2.6, height: 2.6, fill: PIPE }, env);
+    const gusts = [0, 1, 2, 3].map(() => E('path', { fill: 'none', stroke: MUTED, 'stroke-width': 1.4, 'stroke-linecap': 'round', opacity: 0 }, world));
+    const xs = bx + bw * .52, x0 = W + 70 * k, xOut = -140 * k;
+    const bub = bubble(svg, ['Telegram!'], W), bubQ = bubble(svg, ['Which house', 'was it now...?'], W);
+    let lastX = x0, puffT = 0, capFly = null, said = false, bang = false;
+    const capOn = (x, flip) => {
+      const L = rad(boy.lean), r = [-1, -57.5], rx = Math.cos(L) * r[0] - Math.sin(L) * r[1], ry = Math.sin(L) * r[0] + Math.cos(L) * r[1];
+      return [x + (flip ? -1 : 1) * rx * k, G + boy.bob * k + (-44 - boy.lift + ry) * k, boy.lean * (flip ? -1 : 1)];
+    };
+    return (t, dt) => {
+      const d = dt / 1000;
+      let x = xs, flip = false, run = 0, p = { lean: 0, hd: 0 };
+      if (t < 2500) { x = lerp(x0, xs, seg(t, 0, 2500)); run = 1.5; p = { lean: -16, hd: -6, af: 110 + Math.sin(t / 50) * 10, ef: 20 }; }
+      else if (t < 2900) { const q = seg(t, 2500, 2900); x = xs - 22 * k * Math.sin(q * Math.PI / 2); p = { lean: 10 * (1 - q), lf: -24 * (1 - q), lb: 18 * (1 - q), kf: 0, kb: -10 * (1 - q), af: 90, ef: 30, hd: 4 }; if (t - dt < 2500) for (let i = 0; i < 5; i++) fx.puff(x + rnd(0, 20) * k, G - rnd(0, 4) * k, rnd(3, 5) * k, { vx: rnd(10, 50) * k, vy: -rnd(6, 20) * k, dur: 800, fill: '#e3d6bb' }); }
+      else if (t < 4700) { x = xs - 22 * k; p = { lean: 0, af: 72, ef: 70, ab: 66, eb: 76, hd: 12 + Math.sin(t / 300) * 4 }; }
+      else if (t < 5300) { x = xs - 22 * k; p = { lean: 4, af: 40, ef: 30, ab: 10, eb: 10, hd: -10 }; }
+      else if (t < 6200) { flip = true; x = lerp(xs - 22 * k, xs + 104 * k, seg(t, 5300, 6200)); run = 1.4; p = { lean: -14, af: 30, ef: 20 }; }
+      else if (t < 6700) { flip = true; x = xs + 104 * k; const q = Math.sin(Math.PI * seg(t, 6200, 6700)); p = { lean: -40 * q, af: 70 * q, ef: 10, hd: 10 * q }; }
+      else if (t < 7900) { x = xs + 104 * k; p = { lean: 0, af: 150 + Math.sin(t / 90) * 10, ef: 40, ab: 0, eb: 10, hd: -4 }; }
+      else { x = lerp(xs + 104 * k, xOut, Math.pow(seg(t, 7900, 10300), 1.15)); run = 1.7; p = { lean: -20, hd: -8, af: 120 + Math.sin(t / 45) * 12, ef: 14 }; }
+      if (run) walk(boy, t / (run > 1.6 ? 42 : 50), run, 1); else walk(boy, 0, 0, 0);
+      pose(boy, p);
+      place(boy, x, G, k, flip);
+      shadow(sh, x, G + 1, 13, k);
+      if (run && (puffT -= dt) <= 0) { fx.puff(x + (flip ? -14 : 14) * k, G - 3 * k, 2.8 * k, { vx: (flip ? -30 : 30) * k, vy: -10 * k, dur: 600, fill: '#e3d6bb' }); puffT = 150; }
+      if (t > 7900 && !bang) { bang = true; for (let i = 0; i < 3; i++) fx.text('—', x + (14 + i * 10) * k, G - (40 + i * 14) * k, { size: 18 * k, fill: MUTED, dur: 500, dy: 0 }); }
+      // the telegram stays in his front hand
+      const hf = handAt(boy, 'f');
+      T(env, x + (flip ? -1 : 1) * hf[0] * k, G + boy.bob * k + (hf[1] - 2) * k, (flip ? -1 : 1) * (t > 2900 && t < 4700 ? -8 : 20), k * (t > 2900 && t < 4700 ? 1.25 : 1));
+      // the cap: on his head, until the gust
+      if (t > 4750 && !capFly) { const [cx, cy, cr] = capOn(x, flip); capFly = { x: cx, y: cy, r: cr, vx: 210 * k, vy: -240 * k, vr: 420 }; fx.text('!', x - 2 * k, G - 128 * k, { bold: true, size: 30 * k, dur: 700, dy: -14 * k }); }
+      if (capFly && t < 6450) {
+        capFly.vy += 620 * k * d; capFly.x += capFly.vx * d; capFly.y += capFly.vy * d; capFly.r += capFly.vr * d;
+        if (capFly.y > G - 1 * k) { capFly.y = G - 1 * k; capFly.vx *= .6; capFly.vy *= -.25; capFly.vr *= .4; if (Math.abs(capFly.vy) < 20 * k) { capFly.vy = 0; capFly.vx *= .8; capFly.r = lerp(capFly.r, Math.round(capFly.r / 360) * 360, .2); } }
+        capFly.x = Math.min(capFly.x, xs + 104 * k + 26 * k);
+        T(cap, capFly.x, capFly.y, capFly.r, k);
+      } else { const [cx, cy, cr] = capOn(x, flip); T(cap, cx, cy, cr, (flip ? -1 : 1) * k, k); }
+      // the gust itself
+      gusts.forEach((g, i) => {
+        const q = seg(t, 4550 + i * 90, 5350 + i * 90);
+        if (q <= 0 || q >= 1) { g.setAttribute('opacity', 0); return; }
+        const gx = lerp(xs - 220 * k, xs + 260 * k, q), gy = G - (60 + i * 22) * k;
+        g.setAttribute('d', `M${gx - 60 * k} ${gy} q ${30 * k} ${-8 * k} ${60 * k} 0 q ${12 * k} ${4 * k} ${8 * k} ${-6 * k}`);
+        g.setAttribute('opacity', .55 * Math.sin(q * Math.PI));
+      });
+      bubQ.show(t, 3200, 4300, x - 4 * k, G - 112 * k, k);
+      bub.show(t, 7000, 8000, x - 4 * k, G - 112 * k, k);
+      lastX = x;
+      return t < 10500;
+    };
+  }
+
+
+  /* =====================================================================
+     Finale: everyone in the story pours down into Hector's name
+     ===================================================================== */
+  const H_ = {
+    top: c => h => { E('path', { d: 'M-12.5 -18 Q-13 -27 -2 -27.5 Q10 -27 10.5 -16 L8 -17 Q6 -22 -3 -22 Q-9 -22 -12.5 -18 Z', fill: c, ...ST, 'stroke-width': 1.4 }, h); },
+    long: c => h => { E('path', { d: 'M8 -24 Q20 -22 17 0 Q13 -6 9 -10 Z', fill: c, ...ST, 'stroke-width': 1.4 }, h); E('path', { d: 'M-12.5 -18 Q-13 -30 0 -29.5 Q12 -29 10.5 -14 Q8 -10 6 -13 Q5 -22 -5 -22.5 Q-10 -22 -12.5 -18 Z', fill: c, ...ST, 'stroke-width': 1.4 }, h); },
+    bun: c => h => { E('circle', { cx: 9, cy: -25, r: 5, fill: c, ...ST, 'stroke-width': 1.3 }, h); H_.top(c)(h); },
+    tophat: h => { E('rect', { x: -10, y: -46, width: 17, height: 19, fill: INK, ...ST, 'stroke-width': 1.2 }, h); E('path', { d: 'M-15 -27 H12', stroke: INK, 'stroke-width': 3, 'stroke-linecap': 'round' }, h); },
+    bowler: h => { E('path', { d: 'M-12 -24 Q-11 -38 -1 -38 Q10 -38 10 -24 Z', fill: '#1d1c1a', ...ST, 'stroke-width': 1.2 }, h); E('path', { d: 'M-16 -24 H13', stroke: INK, 'stroke-width': 2.6, 'stroke-linecap': 'round' }, h); },
+    boater: h => { E('rect', { x: -10, y: -33, width: 18, height: 7, fill: '#e8d6a0', ...ST, 'stroke-width': 1.2 }, h); E('path', { d: 'M-10 -30 H8', stroke: '#9c3b2c', 'stroke-width': 2 }, h); E('path', { d: 'M-17 -26 H14', stroke: INK, 'stroke-width': 2.4, 'stroke-linecap': 'round' }, h); },
+    cloche: c => h => { E('path', { d: 'M-13.5 -16 Q-14 -33 -1 -33 Q12 -33 12 -16 L14 -15 L-15 -15 Z', fill: c, ...ST, 'stroke-width': 1.3 }, h); },
+    flat: c => h => { E('path', { d: 'M-12 -22 Q-11 -31 1 -31 Q11 -30 11 -21 Z', fill: c, ...ST, 'stroke-width': 1.3 }, h); E('path', { d: 'M-12 -22 L-21 -20 Q-15 -17.5 -9 -20.5', fill: c, ...ST, 'stroke-width': 1.2 }, h); },
+    peak: c => h => { E('path', { d: 'M-11 -23 L-11 -31 Q0 -35 11 -30 L10 -23 Z', fill: c, ...ST, 'stroke-width': 1.3 }, h); E('path', { d: 'M-11 -23 L-20 -21 L-10 -20', fill: INK, ...ST, 'stroke-width': 1 }, h); E('circle', { cx: -4, cy: -28, r: 1.6, fill: '#d4b25a' }, h); },
+    pill: h => { E('path', { d: 'M-9 -25 L-8 -33 L8 -33 L9 -25 Z', fill: '#24304d', ...ST, 'stroke-width': 1.3 }, h); E('path', { d: 'M-8.6 -27.6 H8.6', stroke: '#b5463a', 'stroke-width': 1.6 }, h); },
+    nurse: h => { E('path', { d: 'M-11 -24 L-9 -32 L8 -32 L10 -24 Z', fill: '#fff', ...ST, 'stroke-width': 1.2 }, h); E('path', { d: 'M-3 -30 h4 M-1 -32 v4', stroke: '#c8352b', 'stroke-width': 1.3 }, h); },
+    veil: c => h => { E('path', { d: 'M6 -27 Q24 -18 22 14 Q14 4 8 -4 Z', fill: '#fbfbf8', opacity: .9, ...ST, 'stroke-width': 1 }, h); H_.long(c)(h); },
+  };
+  const both = (...fs) => h => fs.forEach(f => f(h));
+  const CAST = [
+    { legs: SKIN, legW: 5.5, shoe: '#7a2e24', top: '#d46a52', arms: SKIN, armW: 5.2, skirt: '#d46a52', dots: true, hair: hairCelia },
+    { legs: '#5d6470', top: '#b48a55', arms: '#b48a55', hair: hairMaurice },
+    { legs: '#2f3b4f', top: '#6b4a2f', arms: '#6b4a2f', hair: hairRichard },
+    { legs: '#7c7d80', shoe: '#141312', top: '#1f1e1c', arms: '#1f1e1c', hair: H_.top('#8a857c'), behind: up => E('path', { d: 'M6 -4 L16 26 L9 25 L2 3 Z', fill: '#1f1e1c', ...ST }, up), front: up => E('path', { d: 'M-10 -25 L-2.5 -25 L-8.5 -6 Z', fill: '#fbf7ee', ...ST, 'stroke-width': 1.4 }, up) },
+    { legs: '#24304d', shoe: '#141312', top: '#24304d', arms: '#24304d', hair: both(H_.top('#7a5230'), H_.pill), front: up => E('path', { d: 'M-9.6 -4 L9.6 -4', stroke: '#5a3a22', 'stroke-width': 3.2 }, up) },
+    { legs: '#6d553a', shoe: '#3b2a20', top: '#d9c9a0', arms: '#d9c9a0', skirt: '#d9c9a0', skirtD: 'M-9 -8 L-14 12 Q0 15 14 12 L9 -8 Z', hair: H_.flat('#6b4a2f') },
+    { legs: '#6b6a66', top: '#6b6a66', arms: '#6b6a66', hair: both(H_.top('#5b4636'), H_.boater) },
+    { legs: SKIN, legW: 5.5, shoe: '#3b2a20', top: '#b85d6a', arms: '#b85d6a', armW: 5.2, skirt: '#b85d6a', hair: H_.cloche('#6f8a9a') },
+    { legs: '#2f3340', shoe: '#141312', top: '#2f3340', arms: '#2f3340', hair: both(H_.top('#3b2a20'), H_.bowler), front: up => E('path', { d: 'M-7 -25 L-4 -12 L-1 -25', fill: '#9c3b2c', ...ST, 'stroke-width': .8 }, up) },
+    { legs: SKIN, legW: 5.5, shoe: '#fbfbf8', top: '#fbfbf8', arms: '#fbfbf8', armW: 5.2, skirt: '#fbfbf8', hair: both(H_.bun('#3b2a20'), H_.nurse) },
+    { legs: '#5b6f8a', shoe: '#141312', top: '#5b6f8a', arms: '#5b6f8a', hair: both(H_.top('#3b2a20'), H_.peak('#4a5d78')) },
+    { legs: SKIN, legW: 5.5, shoe: '#3b2a20', top: '#7aa2c4', arms: '#7aa2c4', armW: 5.2, skirt: '#7aa2c4', hair: H_.long('#a0703a'), front: up => { E('rect', { x: -16, y: -2, width: 8, height: 11, rx: 1.5, fill: '#c9ccd0', ...ST, 'stroke-width': 1.2 }, up); } },
+    { legs: '#6d6a52', top: '#e8e0cc', arms: '#e8e0cc', hair: H_.flat('#5f6b4a'), front: up => E('path', { d: 'M-9 -14 L9 -14 L11 6 L-11 6 Z', fill: '#4f7a44', ...ST, 'stroke-width': 1.2 }, up) },
+    { legs: '#1f1e1c', shoe: '#141312', top: '#1f1e1c', arms: '#1f1e1c', hair: both(H_.top('#8a857c'), H_.tophat), front: up => E('path', { d: 'M-9 -25 Q0 -12 9 -25', fill: 'none', stroke: '#d4b25a', 'stroke-width': 2.2, 'stroke-dasharray': '2 1.5' }, up) },
+    { legs: '#3b3a35', top: '#2f4a6a', arms: '#2f4a6a', hair: H_.flat('#3b3a35'), front: up => [-20, -13, -6].forEach(y => E('path', { d: `M-9.5 ${y} H9.5`, stroke: '#e8e0cc', 'stroke-width': 2 }, up)) },
+    { legs: '#4a4a52', top: '#e8e0cc', arms: '#e8e0cc', hair: H_.top('#3b2a20'), front: up => { E('path', { d: 'M-9 -25 L-9 2 L9 2 L9 -25', fill: '#5b4a6a', ...ST, 'stroke-width': 1.1 }, up); E('path', { d: 'M-6 -27 L-6 -4 M6 -27 L6 -6', stroke: '#e6c04a', 'stroke-width': 2.2 }, up); } },
+    { legs: '#5b4636', top: '#5b4636', arms: '#5b4636', hair: both(H_.top('#3b2a20'), H_.bowler) },
+    { legs: SKIN, legW: 5.5, shoe: '#141312', top: '#fbf7ee', arms: '#fbf7ee', armW: 5.2, skirt: '#2f3b4f', hair: H_.bun('#6b4a2f') },
+    { legs: '#3c4f6e', top: '#8fb0d4', arms: '#8fb0d4', hair: H_.top('#b8b4ac') },
+    { legs: '#6b6457', legW: 5.5, top: '#e8d2b8', arms: '#e8d2b8', armW: 5.2, skirt: '#6b6457', hair: H_.long('#d8b878') },
+    { legs: '#fbfbf8', legW: 5.5, shoe: '#fbfbf8', top: '#fbfbf8', arms: SKIN, armW: 5, skirt: '#fbfbf8', skirtD: 'M-9 -8 L-24 24 Q0 30 24 24 L9 -8 Z', hair: H_.veil('#6b4a2f') },
+    { legs: '#1f1e1c', shoe: '#141312', top: '#1f1e1c', arms: '#1f1e1c', hair: H_.top('#3b2a20'), front: up => { E('path', { d: 'M-6 -25 L-3 -14 L0 -25', fill: '#fbf7ee', ...ST, 'stroke-width': .8 }, up); E('path', { d: 'M-6 -26 l-3 -2 v4 z M-3 -26 l3 -2 v4 z', fill: INK }, up); } },
+    { legs: '#2f3b4f', top: '#7a5a3a', arms: '#7a5a3a', hair: H_.top('#c9a06a'), front: up => [-22, -16, -10, -4].forEach(y => E('path', { d: `M-9.5 ${y} H9.5`, stroke: '#3b2a20', 'stroke-width': .8, opacity: .6 }, up)) },
+  ];
+  let finaleDone = false;
+  function finale(word) {
+    if (finaleDone) return; finaleDone = true;
+    if (!layer) { layer = document.createElement('div'); layer.className = 'cameo'; layer.setAttribute('aria-hidden', 'true'); document.body.appendChild(layer); }
+    const W = innerWidth, H = innerHeight;
+    const k = cl(Math.min(W / 1000, H / 760) * 1.12, .56, 1.12) * .82;
+    const svg = E('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}` }, layer);
+    const actors = [];
+    const start = () => {
+      const fromTop = Math.random() < .62;
+      if (fromTop) return [rnd(.04, .96) * W, -rnd(50, 160) * k, 0];
+      const side = Math.random() < .5 ? -1 : 1;
+      return [side < 0 ? -50 * k : W + 50 * k, rnd(.02, .32) * H, side];
+    };
+    const add = (kind, make) => { const [sx, sy, side] = start(); actors.push({ kind, ...make(), sx, sy, side, ox: rnd(-1, 1), oy: rnd(-1, 1), ex: rnd(-1, 1), d: rnd(0, 1700), t1: rnd(2100, 2700), t2: rnd(1500, 2100), s: k * rnd(.9, 1.06), ph: rnd(0, 6), flip: false, lx: sx }); };
+    const order = CAST.map((o, i) => i).sort(() => Math.random() - .5);
+    // the sheep and rabbits go in behind, the people in front
+    for (let i = 0; i < 4; i++) add('sheep', () => ({ s_: sheep(svg) }));
+    for (let i = 0; i < 3; i++) add('rabbit', () => ({ r: rabbit(svg, i === 0 ? { racket: true, band: true } : { fur: ['#c8b69c', '#a99579'][i - 1] }) }));
+    order.forEach(i => add('fig', () => ({ f: fig(svg, CAST[i]) })));
+    for (let i = 0; i < 6; i++) add('crow', () => ({ c: crow(svg) }));
+    let t = 0, last = performance.now(), arrived = 0;
+    word.classList.add('fed-wait');
+    requestAnimationFrame(function f(now) {
+      const dt = Math.min(50, now - last); last = now; t += dt;
+      const r = word.getBoundingClientRect();
+      const cx = r.left + r.width / 2, cy = r.top + r.height * .62, hw = Math.min(r.width * .42, W * .4);
+      let alive = false, near = 0;
+      actors.forEach(a => {
+        const u = t - a.d;
+        let x, y, walking = true;
+        if (u < 0) { x = a.sx; y = a.sy; }
+        else if (u < a.t1) {
+          const q = u / a.t1, e = eio(q);
+          const tx = cx + a.ox * hw * lerp(1.6, 1, q), ty = cy + a.oy * 14 * k;
+          // side-comers jump out first, then fall in with the crowd
+          const hop = a.side ? Math.sin(Math.PI * cl(q * 3.2)) * 50 * k : 0;
+          x = lerp(a.sx, tx, a.side ? eo(q) : e) + Math.sin(u / 380 + a.ph) * 10 * k * (1 - q);
+          y = lerp(a.sy, ty, a.side ? e : q) - hop;
+          if (q > .85) near++;
+        } else {
+          const q = cl((u - a.t1) / a.t2);
+          if (!a.passed) { a.passed = true; arrived++; }
+          const fx0 = cx + a.ox * hw, fy0 = cy + a.oy * 14 * k;
+          x = lerp(fx0, cx + a.ex * W * .28, ei(q) * .7 + q * .3);
+          y = lerp(fy0, H + 140 * k, ei(q) * .6 + q * .4);
+          if (q < .2) near++;
+          if (q >= 1) { walking = false; }
+        }
+        if (u < a.t1 + a.t2) alive = true;
+        const dx = x - a.lx; if (Math.abs(dx) > .3) a.flip = dx > 0; a.lx = x;
+        const ph = t / 85 + a.ph, sc = a.s, fl = a.flip ? -1 : 1;
+        if (a.kind === 'fig') {
+          walk(a.f, ph, walking ? 1 : 0);
+          a.f.lean = -6;
+          place(a.f, x, y, sc, a.flip);
+        } else if (a.kind === 'sheep') {
+          const sw = Math.sin(ph * 1.3) * 22;
+          a.s_.legs.forEach((l, j) => rot(l, (j % 2 ? sw : -sw)));
+          T(a.s_.g, x, y - Math.abs(Math.sin(ph * 1.3)) * 2 * sc, 0, sc * .95 * fl, sc * .95);
+        } else if (a.kind === 'rabbit') {
+          T(a.r.g, x, y - Math.abs(Math.sin(ph * .9)) * 14 * sc, 0, sc * .9 * fl, sc * .9);
+        } else {
+          const flap = Math.sin(t / 55 + a.ph);
+          a.c.wF.setAttribute('transform', `translate(2 -3) scale(1 ${flap.toFixed(2)})`);
+          a.c.wB.setAttribute('transform', `translate(3 -3) scale(1 ${(flap * .85).toFixed(2)})`);
+          T(a.c.g, x, y - 30 * k, Math.sin(t / 200 + a.ph) * 8, sc * .8 * -fl, sc * .8);
+        }
+      });
+      word.classList.toggle('fed', near > 4);
+      if (alive || t < 1000) requestAnimationFrame(f);
+      else { svg.remove(); word.classList.remove('fed', 'fed-wait'); }
+    });
+  }
+  window.__finale = () => { finaleDone = false; finale(document.querySelector('#hector h2')); };
+
   /* ---------- when each one appears ---------- */
-  const SCENES = { lambretta, tennis, sheep: flock, butler: butlerScene, crows, hector: hectorScene };
+  const SCENES = { telegraph, lambretta, tennis, sheep: flock, butler: butlerScene, crows, hector: hectorScene };
   window.__cameo = n => play(SCENES[n]);
   const fire = (sel, scene, thr = .35) => {
     const n = typeof sel === 'string' ? document.querySelector(sel) : sel; if (!n) return;
     const o = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { o.disconnect(); setTimeout(() => play(scene), 500); } }), { threshold: thr });
     o.observe(n);
   };
-  lambretta.u = flock.u = butlerScene.u = hectorScene.u = true;
-  // each one waits for the quiet end of its chapter (the map chips and reading links),
-  // well after the chapter's own drawing has played
-  const endOf = id => document.querySelector(`#${id} .extras`) || document.getElementById(id);
+  lambretta.u = flock.u = butlerScene.u = telegraph.u = true;
+  // each one waits until the chapter's own drawing near the top has scrolled away,
+  // so the two never compete; chapters without a drawing fall back to their last block
+  const after = (id, scene) => {
+    const sec = document.getElementById(id); if (!sec) return;
+    const orn = sec.querySelector('.ornament') || sec.querySelector('h2');
+    let armed = false, done = false;
+    const check = () => {
+      if (done) return;
+      const r = orn.getBoundingClientRect(), s = sec.getBoundingClientRect();
+      if (r.top < innerHeight) armed = true;
+      if (armed && r.bottom < 0 && s.bottom > innerHeight * .4) { done = true; removeEventListener('scroll', check); setTimeout(() => play(scene), 300); }
+    };
+    addEventListener('scroll', check, { passive: true });
+  };
   addEventListener('load', () => {
-    fire(endOf('maurice-celia'), lambretta, .6);
-    fire(endOf('maurice-celia'), tennis, .6);
-    fire(endOf('leech-roots'), flock, .6);
-    fire(endOf('cook'), butlerScene, .6);
-    fire(endOf('radwinter'), crows, .6);
-    fire('.hector-album', hectorScene, .5);
+    after('maurice-celia', lambretta);
+    after('maurice-celia', tennis);
+    after('leech-roots', flock);
+    after('stubbs', telegraph);
+    after('cook', butlerScene);
+    after('radwinter', crows);
+    // when Hector's name comes into view, everyone in the story pours down into it
+    const hw = document.querySelector('#hector h2');
+    if (hw) { const o = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { o.disconnect(); setTimeout(() => finale(hw), 250); } }), { threshold: .9 }); o.observe(hw); }
+    // Hector and his broom come as soon as the broom photo is on screen
+    const broomImg = document.querySelector('.hector-album img[src*="broom"]');
+    if (broomImg) fire(broomImg.closest('a') || broomImg, hectorScene, .55);
   });
 })();
