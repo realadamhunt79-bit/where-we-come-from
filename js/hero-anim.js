@@ -244,10 +244,10 @@
   }
 
   const PENS = [
-    { name: 'quill', markup: quillMarkup(), lean: 36, ink: 'ink-quill', st: { slant: .38, xh: 8.5, asc: 22, desc: 13, gw: 9.5, loop: 1.15, jit: .7, space: 12, w: 1.7 }, nib: true, speed: 3.4 },
-    { name: 'dip pen', markup: DIP, lean: 31, ink: 'ink-dip', st: { slant: .55, xh: 7, asc: 25, desc: 16, gw: 8.5, loop: 1.3, jit: .35, space: 13, w: 1.1 }, nib: true, speed: 3.1 },
-    { name: 'fountain pen', markup: FOUNTAIN, lean: 28, ink: 'ink-fountain', st: { slant: .3, xh: 8, asc: 18, desc: 12, gw: 9, loop: 1, jit: .3, space: 12, w: 1.4 }, speed: 2.9 },
-    { name: 'biro', markup: BIRO, lean: 24, ink: 'ink-biro', st: { slant: .14, xh: 7.6, asc: 15, desc: 10, gw: 8.6, loop: .9, jit: .35, space: 11, w: 1.15 }, speed: 2.6 },
+    { name: 'quill', hw: 'q', markup: quillMarkup(), lean: 36, ink: 'ink-quill', st: { slant: .38, xh: 8.5, asc: 22, desc: 13, gw: 9.5, loop: 1.15, jit: .7, space: 12, w: 1.7 }, nib: true, speed: 3.4 },
+    { name: 'dip pen', hw: 'd', markup: DIP, lean: 31, ink: 'ink-dip', st: { slant: .55, xh: 7, asc: 25, desc: 16, gw: 8.5, loop: 1.3, jit: .35, space: 13, w: 1.1 }, nib: true, speed: 3.1 },
+    { name: 'fountain pen', hw: 'f', markup: FOUNTAIN, lean: 28, ink: 'ink-fountain', st: { slant: .3, xh: 8, asc: 18, desc: 12, gw: 9, loop: 1, jit: .3, space: 12, w: 1.4 }, speed: 2.9 },
+    { name: 'biro', hw: 'b', markup: BIRO, lean: 24, ink: 'ink-biro', st: { slant: .14, xh: 7.6, asc: 15, desc: 10, gw: 8.6, loop: .9, jit: .35, space: 11, w: 1.15 }, speed: 2.6 },
   ];
 
   async function writeByHand(layer, i, pen) {
@@ -283,6 +283,42 @@
       }
     }
     await tween(220, t => pos(lerp(px, px + 10, t), lerp(py, py - 12, t)), ease);
+    drawOut(tool, 520);
+    await wait(260);
+  }
+
+
+  /* real words, in each pen's own hand: revealed left to right as the nib moves along */
+  let clipN = 0;
+  async function writeWords(layer, i, pen, text) {
+    const base = BASE(i);
+    const ink = mk('g', { class: 'ink ' + pen.ink }, layer);
+    const t = mk('text', { class: 'hw ' + pen.hw, x: LINE_X0 + 3, y: base }, ink);
+    t.textContent = text;
+    let w = t.getComputedTextLength();
+    const room = LINE_X1 - LINE_X0 - 8;
+    if (w > room) { const fs = parseFloat(getComputedStyle(t).fontSize) * room / w; t.style.fontSize = fs.toFixed(1) + 'px'; w = room; }
+    const id = 'hwclip' + (++clipN);
+    const cp = mk('clipPath', { id }, layer);
+    const r = mk('rect', { x: LINE_X0 - 6, y: base - 40, width: 0, height: 60 }, cp);
+    t.setAttribute('clip-path', `url(#${id})`);
+    const tool = frag(pen.markup, layer, { class: 'tool' });
+    const pos = (x, y, wob = 0) => tool.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(pen.lean + wob).toFixed(1)})`);
+    const x0 = LINE_X0 + 3;
+    pos(x0, base - 6);
+    await drawIn(tool, 650, .5);
+    if (pen.name === 'quill') mk('circle', { cx: x0 + 1, cy: base + 1, r: 2.2, class: 'blot' }, ink);
+    // the nib rides up and down the letters as it goes, a little faster through the spaces
+    const ms = Math.max(1600, w * pen.speed * 6.2);
+    let lastSpace = 0;
+    await tween(ms, p => {
+      const x = x0 + w * p;
+      r.setAttribute('width', (x - LINE_X0 + 8).toFixed(1));
+      const h = Math.abs(Math.sin(p * text.length * 1.6)) * pen.st.xh * 1.2;
+      pos(x + 2, base - 2 - h, Math.sin(p * 60) * 2);
+    }, lin);
+    t.removeAttribute('clip-path'); cp.remove();
+    await tween(220, q => pos(lerp(x0 + w + 2, x0 + w + 14, q), lerp(base - 4, base - 16, q)), ease);
     drawOut(tool, 520);
     await wait(260);
   }
@@ -387,16 +423,24 @@
     await wait(1200);
     await drawIn(rules, 1600, .6);
     const NAMES = ['quill', 'dip pen', 'fountain pen', 'biro', 'typewriter', 'computer', 'phone'];
+    // one sentence, carried down the centuries, a line per way of writing
+    const VERSES = [
+      ['Long ago, in Thaxted,', 'by barge, by field and by fire,', 'through two world wars,', 'down to Pops and Nana:', 'this is where we come from,', 'the Leeches & the Ridgewells,', 'for Hector'],
+      ['Telegrams in Stafford,', 'a butler and his pocket watch,', 'a nurse who married her patient,', 'a cottage by the Norfolk sea:', 'every one of them family,', 'every one of them a story,', 'for Hector'],
+      ['Gloves sewn in Torrington,', 'a milkman’s round at dawn,', 'a painting, then a dash for the train,', 'a Lambretta in Torquay:', 'all of it handed down,', 'from them, to us,', 'and on to Hector'],
+    ];
+    let verse = 0;
     while (true) {
+      const LINES = VERSES[verse++ % VERSES.length];
       const layer = mk('g', {}, L);
       for (let i = 0; i < 7; i++) {
         const lab = mk('text', { class: 'lab', x: LINE_X0 - 9, y: BASE(i) + 1, 'text-anchor': 'end' }, labels);
         lab.textContent = NAMES[i];
         fade(lab, 0, 1, 700);
-        if (i < 4) await writeByHand(layer, i, PENS[i]);
-        else if (i === 4) await typewriter(layer, i, 'Where we come from,');
-        else if (i === 5) await computer(layer, i, 'the Leeches & the Ridgewells');
-        else await phone(layer, i, 'for Hector');
+        if (i < 4) await writeWords(layer, i, PENS[i], LINES[i]);
+        else if (i === 4) await typewriter(layer, i, LINES[4]);
+        else if (i === 5) await computer(layer, i, LINES[5]);
+        else await phone(layer, i, LINES[6]);
       }
       if (reduced) return;
       await wait(5200);
@@ -717,5 +761,6 @@
     scenes.left.wrap.classList.add('on'); scenes.right.wrap.classList.add('on');
     leftLoop(); rightLoop();
   };
-  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(() => setTimeout(go, reduced ? 0 : 900));
+  const hands = document.fonts && document.fonts.load ? Promise.all(['italic 21px "IM Fell English"', '22px "Pinyon Script"', '19px "La Belle Aurore"', '500 22px "Caveat"', '16px "Special Elite"', '21px "VT323"'].map(f => document.fonts.load(f).catch(() => {}))) : Promise.resolve();
+  Promise.race([Promise.all([hands, document.fonts ? document.fonts.ready : null]), new Promise(r => setTimeout(r, 4000))]).then(() => setTimeout(go, reduced ? 0 : 900));
 })();
