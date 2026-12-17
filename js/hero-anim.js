@@ -425,9 +425,9 @@
     const NAMES = ['quill', 'dip pen', 'fountain pen', 'biro', 'typewriter', 'computer', 'phone'];
     // one sentence, carried down the centuries, a line per way of writing
     const VERSES = [
-      ['Long ago, in Thaxted,', 'by barge, by field and by fire,', 'through two world wars,', 'down to Pops and Nana:', 'this is where we come from,', 'the Leeches & the Ridgewells,', 'for Hector'],
-      ['Telegrams in Stafford,', 'a butler and his pocket watch,', 'a nurse who married her patient,', 'a cottage by the Norfolk sea:', 'every one of them family,', 'every one of them a story,', 'for Hector'],
-      ['Gloves sewn in Torrington,', 'a milkman’s round at dawn,', 'a painting, then a dash for the train,', 'a Lambretta in Torquay:', 'all of it handed down,', 'from them, to us,', 'and on to Hector'],
+      ['Long ago, in Thaxted,', 'by barge, by field and by fire,', 'through two world wars,', 'down to Pops and Nana:', 'this is where we come from,', 'the Leeches & the Ridgewells,', 'now born in Hector Instone'],
+      ['Telegrams in Stafford,', 'a butler and his pocket watch,', 'a nurse who married her patient,', 'a cottage by the Norfolk sea:', 'every one of them family,', 'every one of them a story,', 'now born in Hector Instone'],
+      ['Gloves sewn in Torrington,', 'a milkman’s round at dawn,', 'a painting, then a dash for the train,', 'a Lambretta in Torquay:', 'all of it handed down,', 'from them, to us,', 'now born in Hector Instone'],
     ];
     let verse = 0;
     while (true) {
