@@ -51,7 +51,7 @@ export class Sound {
   /* looping music: parts [{inst, notes, vol, oct}], bpm */
   music(parts, bpm, { fade = 1.2, vol = .5, once } = {}) {
     if (!this.x) { this.pendingMusic = [parts, bpm, { fade, vol, once }]; return; }
-    this.stopMusic(.5); const id = this.mid = {}, sp = 60 / bpm; this.bpm = bpm; this.mus.gain.cancelScheduledValues(this.t); this.mus.gain.setValueAtTime(.001, this.t); this.mus.gain.linearRampToValueAtTime(vol, this.t + fade);
+    this.stopMusic(.5); const id = this.mid = {}, sp = 60 / bpm; this.bpm = bpm; this.m0 = this.t + .15; this.mus.gain.cancelScheduledValues(this.t); this.mus.gain.setValueAtTime(.001, this.t); this.mus.gain.linearRampToValueAtTime(vol, this.t + fade);
     const ps = parts.map(p => ({ ...p, i: 0, t: this.t + .15 }));
     const go = () => { if (this.mid !== id) return; const until = this.t + .5; for (const p of ps) { let guard = 0; while (p.t < until && guard++ < 200) { if (p.i >= p.notes.length) { if (once) { p.t = 1e9; break; } p.i = 0; } const [n, b] = p.notes[p.i++]; if (n && !(p.gate && !p.gate())) for (const m of n) this.play(p.inst, m + (p.oct || 0) * 12, p.t + (p.hum ? rnd(p.hum) : 0), b * sp, p.vol || .2); p.t += b * sp; } } id.h = setTimeout(go, 150); };
     go();
