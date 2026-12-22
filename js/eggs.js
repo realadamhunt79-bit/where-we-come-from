@@ -2,9 +2,9 @@
    a barrel has rolled out of another, and a telegram is stuck behind a third. */
 (() => {
   const EGGS = {
-    crows: { chapter: 'radwinter', label: 'A crow, perched on the picture frame', tip: 'Shoo!', keep: 'A crow’s feather', game: 'The Crow Boy', hint: 'Look where the crows follow the plough' },
-    salt: { chapter: 'verdin', label: 'A barrel of salt, rolled out of the picture', tip: 'All aboard!', keep: 'A pinch of salt', game: 'Salt for Liverpool', hint: 'Look for the salt boat on the Weaver' },
-    telegram: { chapter: 'stubbs', label: 'A telegram, tucked behind the picture', tip: 'Urgent!', keep: 'The last telegram', game: 'The Last Telegram', hint: 'Look behind the telegraph boy' },
+    crows: { chapter: 'radwinter', label: 'A crow, perched on the picture frame', tip: 'Shoo!', what: 'the crow', keep: 'A crow’s feather', game: 'The Crow Boy', hint: 'Look where the crows follow the plough' },
+    salt: { chapter: 'verdin', label: 'A barrel of salt, rolled out of the picture', tip: 'All aboard!', what: 'the barrel', keep: 'A pinch of salt', game: 'Salt for Liverpool', hint: 'Look for the salt boat on the Weaver' },
+    telegram: { chapter: 'stubbs', label: 'A telegram, tucked behind the picture', tip: 'Urgent!', what: 'the telegram', keep: 'The last telegram', game: 'The Last Telegram', hint: 'Look behind the telegraph boy' },
   };
   const ART = {
     crows: `<svg viewBox="0 0 100 78" aria-hidden="true"><g class="e-body"><path d="M66 44 L97 58 L90 62 L94 66 L62 54Z" fill="#17181d"/><path d="M23 33C26 22 42 22 55 31c12 8 19 16 21 23-12 8-34 9-46 0-8-6-10-13-7-21Z" fill="#23252d"/><path d="M27 40c5 9 17 15 31 15-10 5-22 4-29-2-4-4-4-9-2-13Z" fill="#3a3d49" opacity=".7"/><g class="e-wing"><path d="M36 34c14-6 32 4 47 21-15 3-34 2-43-8-4-4-6-9-4-13Z" fill="#14151a"/><path d="M44 40c12 0 23 6 33 14M43 45c10 1 19 4 27 9M41 36c11-2 25 4 36 14" fill="none" stroke="#4b5a7c" stroke-width="1.1" stroke-linecap="round" opacity=".75"/></g><g class="e-head"><path d="M15 21 C8 21 3 25 0 29 C6 30 12 30 17 28Z" fill="#33353d"/><path d="M1 28.6C6 27 11 26 16 25.6" stroke="#0d0e11" stroke-width=".9" fill="none"/><circle cx="26" cy="24" r="12.5" fill="#23252d"/><path d="M18 15c6-5 16-3 19 5-6-4-13-5-19-5Z" fill="#4b5a7c" opacity=".55"/><circle cx="21.5" cy="21.8" r="2.6" fill="#e4c274"/><circle cx="21.1" cy="21.8" r="1.5" fill="#0c0c0e"/><circle cx="20.6" cy="21.2" r=".5" fill="#fff"/></g></g><g stroke="#2b2a26" stroke-width="2" fill="none" stroke-linecap="round"><path d="M44 58 L42 73 M36 75 L42 73 L48 75 M42 73 L41 76"/><path d="M54 58 L54 73 M48 75.5 L54 73 L60 75 M54 73 L53.5 76"/></g></svg>`,
@@ -19,6 +19,7 @@
   const store = () => { try { return JSON.parse(localStorage.getItem('wwcf.games') || '{}'); } catch (e) { return {}; } };
   const found = () => Object.keys(EGGS).filter(k => (store()[k] || {}).found);
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, wait = ms => new Promise(r => setTimeout(r, ms));
+  const opened = () => { try { return JSON.parse(localStorage.getItem('wwcf.opened') || '[]'); } catch (e) { return []; } }, known = id => opened().includes(id) || found().includes(id), verb = matchMedia('(hover:hover)').matches ? 'Click' : 'Tap';
   let open = null, warmed = false;
 
   // fetch the game files quietly once somebody is near one, so that it opens quickly
@@ -31,12 +32,20 @@
     b.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); play(id, b); });
     b.addEventListener('pointerenter', warm); b.addEventListener('focus', warm);
     new IntersectionObserver(([e]) => { b.classList.toggle('live', e.isIntersecting); if (e.isIntersecting) (window.requestIdleCallback || setTimeout)(warm); }, { rootMargin: '10% 0px' }).observe(b);
+    // "What's that?": a little note beside it, until somebody has had a look
+    const n = document.createElement('button'); n.type = 'button'; n.className = `eggnote note-${id}`; n.tabIndex = -1; n.setAttribute('aria-hidden', 'true'); n.innerHTML = `<b>What’s that?</b><small>${verb} ${E.what}</small><svg viewBox="0 0 40 26"><path d="M3 6C13 1 26 4 34 17M35 18l-9-3M35 18l1-10"/></svg>`; w.append(n);
+    n.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); play(id, b); });
+    let t1, t2; const on = v => { n.classList.toggle('in', v); b.classList.toggle('hey', v); };
+    new IntersectionObserver(([e]) => { clearTimeout(t1); clearTimeout(t2); if (!e.isIntersecting || known(id)) return on(false); t1 = setTimeout(() => { if (known(id) || open) return; on(true); t2 = setTimeout(() => on(false), 14000); }, 900); }, { rootMargin: '-60px 0px -12% 0px', threshold: .85 }).observe(b);
   }
+
+  // take somebody to one of them
+  function goTo(id) { const c = document.getElementById(EGGS[id].chapter); if (!c) return; const off = () => c.getBoundingClientRect().top - 84, at = s => scrollTo({ top: off() + scrollY, behavior: s }); at(calm ? 'instant' : 'smooth'); let k = 0, last = 1e9; const fix = setInterval(() => { const y = scrollY, still = Math.abs(y - last) < 2; last = y; if (++k > 14) return clearInterval(fix); if (still) { if (Math.abs(off()) < 24) clearInterval(fix); else at('smooth'); } }, 350); for (const e of ['wheel', 'touchstart', 'keydown']) addEventListener(e, () => clearInterval(fix), { once: true, passive: true }); }
 
   async function play(id, from) {
     if (open) return; const E = EGGS[id], r = from.getBoundingClientRect(), box = document.createElement('div'); open = { id, from, had: found().includes(id), y: scrollY };
     box.id = 'eggplay'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', E.game); box.style.setProperty('--x', r.left + r.width / 2 + 'px'); box.style.setProperty('--y', r.top + r.height / 2 + 'px');
-    box.innerHTML = `<div class="hold"><div class="art">${KEEP[id]}</div></div><button class="shut" type="button" aria-label="Back to the story">×</button>`; document.body.append(box); open.box = box; box.querySelector('.shut').onclick = shut; from.classList.add('go'); warm();
+    box.innerHTML = `<div class="hold"><div class="art">${KEEP[id]}</div></div><button class="shut" type="button" aria-label="Back to the story">×</button>`; document.body.append(box); open.box = box; box.querySelector('.shut').onclick = shut; from.classList.add('go'); warm(); try { if (!opened().includes(id)) localStorage.setItem('wwcf.opened', JSON.stringify([...opened(), id])); } catch (e) {} document.querySelectorAll('.eggnote.in').forEach(n => n.classList.remove('in')); document.querySelectorAll('.egg.hey').forEach(n => n.classList.remove('hey'));
     try { history.pushState({ egg: id }, ''); open.hist = true; } catch (e) {}
     await wait(calm ? 0 : 260); void box.offsetWidth; box.classList.add('on'); await wait(calm ? 50 : 820); if (!open || open.box !== box) return;
     document.documentElement.classList.add('gaming'); window.__still = true;
@@ -60,8 +69,13 @@
   function draw() {
     if (!shelf) return; const db = store(), F = found(), n = F.length; shelf.className = 'n' + n;
     shelf.innerHTML = `<p class="lead">${['Three things are hidden in this story.', 'One found. Two are still hiding.', 'Two found. One is still hiding.', 'All three found.'][n]}</p><div class="row">${Object.entries(EGGS).map(([id, E]) => F.includes(id) ? `<button type="button" class="kp has" data-id="${id}" aria-label="Play ${E.game} again"><span class="m">${KEEP[id]}</span><b>${E.keep}</b><small>Best ${(db[id].best || 0).toLocaleString()}</small></button>` : `<button type="button" class="kp" data-id="${id}" aria-label="Something hidden. Tap for a clue"><span class="m">?</span><b>&nbsp;</b><small>&nbsp;</small></button>`).join('')}</div>${n === 3 ? '<p class="secret">One boy was six, one was ten and one was fifteen.<br>Every one of them is your great-great-great-grandfather, Hector.</p>' : ''}<div class="fall" aria-hidden="true"></div>`;
-    shelf.querySelectorAll('.kp').forEach(b => b.onclick = () => { const id = b.dataset.id; if (b.classList.contains('has')) return play(id, b); b.querySelector('small').textContent = EGGS[id].hint; b.classList.remove('no'); void b.offsetWidth; b.classList.add('no', 'hinted'); });
+    shelf.querySelectorAll('.kp').forEach(b => b.onclick = () => { const id = b.dataset.id; if (b.classList.contains('has')) return play(id, b); if (b.classList.contains('hinted')) return goTo(id); b.querySelector('small').innerHTML = `${EGGS[id].hint}. <u>Take me there</u>`; b.classList.remove('no'); void b.offsetWidth; b.classList.add('no', 'hinted'); });
     if (n === 3 && !calm) { const f = shelf.querySelector('.fall'); f.innerHTML = Array.from({ length: 26 }, (_, i) => `<i class="f${i % 3}" style="left:${(i * 37 + 11) % 100}%;--d:${(6 + (i * 7) % 6).toFixed(1)}s;--w:-${(i * 1.7) % 11}s;--s:${.6 + (i * 3 % 7) / 9};--x:${(i % 2 ? 1 : -1) * (12 + i * 5 % 40)}px">${i % 3 === 0 ? KEEP.crows : i % 3 === 1 ? '' : '✶'}</i>`).join(''); }
   }
   draw();
+
+  // once, just after the story begins: three things are hidden
+  const tease = () => { if (scrollY < innerHeight * 1.3 || open) return; removeEventListener('scroll', tease); try { if (sessionStorage.getItem('wwcf.teased')) return; sessionStorage.setItem('wwcf.teased', '1'); } catch (e) {} if (Object.keys(EGGS).some(known)) return;
+    const t = document.createElement('button'); t.className = 'eggtoast tease'; t.type = 'button'; t.innerHTML = `<span class="art">${ART.crows}</span><span><b>Keep your eyes open</b><small>Three games are hidden in this story. ${verb} here to be shown the first.</small></span>`; document.body.append(t); t.onclick = () => { t.classList.remove('in'); goTo(['salt', 'telegram', 'crows'].find(i => !known(i) && document.querySelector('.egg-' + i).getBoundingClientRect().top > 0) || 'salt'); }; setTimeout(() => t.classList.add('in'), 500); setTimeout(() => t.classList.remove('in'), 11500); setTimeout(() => t.remove(), 12500); };
+  addEventListener('scroll', tease, { passive: true });
 })();
