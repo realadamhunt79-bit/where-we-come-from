@@ -437,3 +437,68 @@ html.lb-lock,html.lb-lock body{overflow:hidden}
   .lb-cap{font-size:1.05rem;max-height:30vh}
 }
 .lb [hidden]{display:none!important}
+
+/* three small things, hidden in the story */
+.eggwrap{position:relative;isolation:isolate}@media(min-width:901px){.plate.hasegg{top:138px}}
+.egg{position:absolute;z-index:3;border:0;padding:0;margin:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;color:inherit;font:inherit}
+.egg::before{content:'';position:absolute;inset:-10px}
+.egg .art,.egg .art svg{display:block;width:100%;height:auto;overflow:visible}
+.egg .art{filter:drop-shadow(0 5px 5px rgba(43,42,38,.28));transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.egg:focus-visible{outline:2px solid var(--gold);outline-offset:8px;border-radius:8px}
+.egg .tip{position:absolute;left:50%;bottom:calc(100% + 6px);transform:translate(-50%,8px) rotate(-3deg);opacity:0;transition:.3s;font-family:var(--display);font-style:italic;font-size:21px;line-height:1;white-space:nowrap;color:var(--ink);pointer-events:none;text-shadow:0 0 8px var(--cream),0 0 4px var(--cream)}
+.egg .glint{position:absolute;width:16px;height:16px;pointer-events:none;opacity:0;background:radial-gradient(circle,#fff 0 12%,rgba(255,226,150,.9) 13% 22%,transparent 60%),linear-gradient(90deg,transparent 0 6%,#ffe9a8 50%,transparent 94%) center/100% 1.5px no-repeat,linear-gradient(transparent 0 6%,#ffe9a8 50%,transparent 94%) center/1.5px 100% no-repeat}
+.egg.live .glint{animation:eggglint 6.5s ease-in-out 1.6s infinite}
+@keyframes eggglint{0%,84%,100%{opacity:0;transform:scale(.2) rotate(0)}90%{opacity:1;transform:scale(1.5) rotate(50deg)}96%{opacity:0;transform:scale(.4) rotate(90deg)}}
+.egg *{transform-box:fill-box}
+.egg svg{transform-box:border-box}
+/* the crow */
+.egg-crows{width:62px;right:15%;bottom:calc(100% + 5px)}.egg-crows .glint{left:-3px;top:14px}
+.egg-crows .e-head{transform-origin:70% 80%}.egg-crows .e-wing{transform-origin:8% 12%}.egg-crows .e-body{transform-origin:50% 100%}
+.egg-crows.live .e-head{animation:crowlook 7.3s infinite}
+.egg-crows.live .e-wing{animation:crowwing 7.3s infinite}
+.egg-crows.live .art{animation:crowhop 7.3s infinite}
+@keyframes crowlook{0%,12%,100%{transform:none}14%,27%{transform:rotate(-16deg) translateY(1px)}29%,44%{transform:rotate(11deg)}46%,52%{transform:rotate(24deg) translate(-3px,9px)}54%,56%{transform:rotate(6deg)}58%,63%{transform:rotate(26deg) translate(-3px,10px)}66%{transform:none}}
+@keyframes crowwing{0%,72%,86%,100%{transform:none}75%{transform:rotate(-20deg) scaleY(1.15)}78%{transform:rotate(4deg)}81%{transform:rotate(-16deg) scaleY(1.1)}}
+@keyframes crowhop{0%,72%,86%,100%{transform:none}76%{transform:translate(-7px,-11px) rotate(-3deg)}79%{transform:translate(-13px,0)}83%{transform:translate(-5px,-7px)}}
+.egg-crows.go .art{animation:none;transition:transform .7s cubic-bezier(.5,0,.8,.6),opacity .7s;transform:translate(-60px,-150px) rotate(14deg) scale(1.5);opacity:0}
+.egg-crows.go .e-wing{animation:crowfly .16s ease-in-out infinite alternate}@keyframes crowfly{from{transform:rotate(-52deg) scaleY(1.5)}to{transform:rotate(18deg) scaleY(.7)}}
+/* the barrel of salt */
+.egg-salt{width:92px;right:7%;bottom:-13px}.egg-salt .glint{left:20px;top:34px}
+.egg-salt .e-barrel{transform-origin:50% 100%}.egg-salt.live .e-barrel{animation:barrel 6.2s ease-in-out infinite}
+@keyframes barrel{0%,60%,100%{transform:none}66%{transform:rotate(-5deg) translateX(-2px)}72%{transform:rotate(3.4deg) translateX(1px)}78%{transform:rotate(-2deg)}84%{transform:rotate(1deg)}}
+.egg-salt em{position:absolute;left:14px;bottom:4px;width:3px;height:3px;border-radius:1px;background:#fff;box-shadow:0 0 0 .5px #b9ab8c;opacity:0}
+.egg-salt.live em{animation:grain 6.2s cubic-bezier(.5,0,1,.6) infinite}.egg-salt em:nth-of-type(2){left:6px;animation-delay:.12s!important}.egg-salt em:nth-of-type(3){left:22px;animation-delay:.2s!important}.egg-salt em:nth-of-type(4){left:1px;animation-delay:.32s!important}.egg-salt em:nth-of-type(5){left:29px;animation-delay:.38s!important}
+@keyframes grain{0%,65%{opacity:0;transform:none}67%{opacity:1}82%{opacity:1;transform:translate(-7px,44px) rotate(200deg)}86%,100%{opacity:0;transform:translate(-8px,50px)}}
+.egg-salt.go .art{transform:rotate(-16deg) translateX(-16px) scale(1.12)}
+/* the telegram */
+.egg-telegram{width:84px;left:13%;bottom:calc(100% + 8px);height:34px;overflow:visible;z-index:-1}.egg-telegram .art{transform:rotate(-7deg)}.egg-telegram .glint{right:4px;top:-4px}
+.egg-telegram.live .art{animation:peek 5.8s cubic-bezier(.4,0,.3,1) infinite}
+@keyframes peek{0%,62%,100%{transform:translateY(0) rotate(-7deg)}68%{transform:translateY(-9px) rotate(-3deg)}71%{transform:translateY(-8px) rotate(-10deg)}74%{transform:translateY(-10px) rotate(-3deg)}77%{transform:translateY(-8px) rotate(-10deg)}80%{transform:translateY(-9px) rotate(-6deg)}90%{transform:translateY(0) rotate(-7deg)}}
+.egg-telegram.go .art{animation:none;transform:translateY(-60px) rotate(8deg) scale(1.3)}
+@media(hover:hover){.egg:hover .tip{opacity:1;transform:translate(-50%,0) rotate(-3deg)}.egg-salt:hover .art{transform:translateY(-3px) rotate(-3deg)}.egg-telegram:hover .art{animation:none;transform:translateY(-14px) rotate(-4deg)}.egg-crows:hover .e-wing{animation:crowwing 1s infinite}}
+@media(max-width:900px){.egg-crows{width:56px}.egg-telegram{width:78px}.egg-salt{width:84px}}
+/* the game itself, opening like an iris */
+#eggplay{position:fixed;inset:0;z-index:9999;background:#14120f;clip-path:circle(0px at var(--x) var(--y));transition:clip-path .82s cubic-bezier(.65,0,.2,1);overscroll-behavior:contain;touch-action:none}
+#eggplay.on{clip-path:circle(150vmax at var(--x) var(--y))}#eggplay.off{pointer-events:none}
+#eggplay iframe{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;transition:opacity .35s;background:#14120f}#eggplay iframe.in{opacity:1}
+#eggplay .hold{position:absolute;inset:0;display:grid;place-items:center}#eggplay .hold .art{width:104px;height:104px;padding:17px;border-radius:50%;background:radial-gradient(circle at 50% 35%,#fbf4e2,#e4d3a6);box-shadow:0 0 0 6px rgba(216,191,134,.16),0 0 60px rgba(255,220,150,.28);animation:holdup 1.2s ease-in-out infinite alternate}#eggplay .hold svg{width:100%;display:block}#eggplay.ready .hold{visibility:hidden}
+@keyframes holdup{from{transform:translateY(6px) rotate(-4deg)}to{transform:translateY(-8px) rotate(5deg)}}
+#eggplay .shut{position:absolute;right:max(12px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top));z-index:2;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,240,210,.35);background:rgba(20,18,15,.5);color:#f6efe0;font-size:26px;line-height:1;cursor:pointer}#eggplay.ready .shut{display:none}
+html.gaming,html.gaming body{overflow:hidden}html.gaming body>*:not(#eggplay){visibility:hidden!important}html.gaming body>*:not(#eggplay) *{animation-play-state:paused!important}
+.eggtoast{position:fixed;left:50%;bottom:max(22px,env(safe-area-inset-bottom));z-index:900;display:flex;align-items:center;gap:14px;max-width:calc(100vw - 28px);transform:translate(-50%,140%);opacity:0;transition:.7s cubic-bezier(.2,1.2,.4,1);background:var(--cream);color:var(--ink);border:1px solid var(--gold);box-shadow:0 14px 40px rgba(43,42,38,.35);padding:10px 22px 10px 14px;text-align:left;cursor:pointer;font-family:var(--body)}.eggtoast.in{transform:translate(-50%,0);opacity:1}
+.eggtoast .art{width:46px;flex:none}.eggtoast svg{display:block;width:100%}.eggtoast b{display:block;font-family:var(--display);font-weight:600;font-size:22px;line-height:1.1}.eggtoast small{font-size:15px;line-height:1.3;color:var(--muted)}
+/* the shelf at the very end */
+#keepsakes{position:relative;margin:46px auto 0;padding:26px 12px 4px;max-width:640px;border-top:1px solid rgba(216,191,134,.28)}
+#keepsakes .lead{font-size:20px;opacity:.75;margin:0 0 16px}
+#keepsakes .row{display:flex;justify-content:center;gap:clamp(14px,5vw,44px)}
+#keepsakes .kp{width:128px;background:none;border:0;padding:0;color:var(--cream);cursor:pointer;font-family:var(--body);-webkit-tap-highlight-color:transparent}
+#keepsakes .m{display:grid;place-items:center;width:74px;height:74px;margin:0 auto 10px;border-radius:50%;border:1px dashed rgba(216,191,134,.55);font-family:var(--display);font-style:italic;font-size:30px;color:rgba(216,191,134,.6);transition:.4s}
+#keepsakes .has .m{border:1px solid var(--gold-l);background:radial-gradient(circle at 50% 35%,#fbf4e2,#e4d3a6);box-shadow:0 0 0 5px rgba(216,191,134,.14),0 0 34px rgba(255,220,140,.28)}#keepsakes .has:hover .m,#keepsakes .has:focus-visible .m{transform:translateY(-4px) rotate(-4deg)}
+#keepsakes .m svg{width:50px;display:block}#keepsakes .kp b{display:block;font-family:var(--display);font-weight:600;font-size:18px;line-height:1.15}#keepsakes .kp small{display:block;font-size:14px;line-height:1.25;opacity:.75;margin-top:3px}
+#keepsakes .kp.no .m{animation:kpno .5s}#keepsakes .kp.hinted b{display:none}@keyframes kpno{25%{transform:rotate(-9deg)}50%{transform:rotate(8deg)}75%{transform:rotate(-5deg)}}
+#keepsakes .secret{font-size:clamp(21px,3.4vw,27px);line-height:1.35;color:var(--gold-l);margin:30px auto 6px}
+#keepsakes .fall{position:absolute;inset:-160px -20vw -40px;overflow:hidden;pointer-events:none;-webkit-mask:linear-gradient(transparent,#000 25%,#000 70%,transparent);mask:linear-gradient(transparent,#000 25%,#000 70%,transparent)}
+#keepsakes .fall i{position:absolute;top:-8%;font-style:normal;animation:kpfall var(--d) linear var(--w) infinite;transform:scale(var(--s))}#keepsakes .f0 svg{width:22px;opacity:.75}#keepsakes .f0 path:first-child{fill:#8ea8cf}#keepsakes .f0 path+path{stroke:#1f4466}#keepsakes .f1{width:4px;height:4px;background:#fff;border-radius:1px;opacity:.8}#keepsakes .f2{color:#dfe9ff;font-size:14px;opacity:.7}
+@keyframes kpfall{from{top:-8%;transform:translateX(0) rotate(0) scale(var(--s))}50%{transform:translateX(var(--x)) rotate(140deg) scale(var(--s))}to{top:106%;transform:translateX(0) rotate(300deg) scale(var(--s))}}
+@media(prefers-reduced-motion:reduce){.egg *,.egg .art,.egg .glint{animation:none!important}#eggplay{transition:none}}
+@media print{.egg,#keepsakes{display:none}}
