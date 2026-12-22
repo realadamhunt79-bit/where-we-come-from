@@ -7,7 +7,7 @@ import { cottage, church, windmillBody, windmillSails } from './core/build.js';
 import { Game } from './game.js';
 import { tune } from './core/audio.js';
 
-const T_END = 108, SEG = [0, 20, 40, 62, 84, T_END];
+const T_END = 80, SEG = [0, 13, 27, 42, 57, T_END];
 const ACTS = ['Dawn', 'Morning', 'High noon', 'Golden hour', 'The great flock'];
 const M = {
   dawn: mood({ az: -34, el: 5, sun: '#ffb98a', sunI: 2.6, zen: '#5f7fb4', hor: '#f2c3b0', glow: '#ffb27c', fog: '#d9b9b8', fogSun: '#ffc9a0', fogD: .0095, fogH: .055, cloudL: '#ffd9cc', cloudD: '#a58fae', cloud: 0.6, sky: '#b9b6da', bounce: '#8d6a55', hemi: 1.15, rim: .3, rimCol: '#ffc7a6', exposure: 1.3, sat: 1.1, con: .3, rays: .85, rayCol: '#ffbe93', wind: .3, tintS: '#f2f0ff', bloom: .11 , zI: 1.1, fill: 0.34, fillC: '#ffd9d0'}),
@@ -22,7 +22,7 @@ const H = (x, z) => { const d = -z, a = .35 * Math.sin(x * .09) + .25 * Math.sin
 
 export default class Crows extends Game {
   constructor() {
-    super({ id: 'crows', hold: true, scale: .72, lift: .29, chapter: 'radwinter', kicker: 'Radwinter, Essex · 1876', title: 'The Crow Boy', stars: [5000, 27000],
+    super({ id: 'crows', hold: true, scale: .72, lift: .29, chapter: 'radwinter', kicker: 'Radwinter, Essex · 1876', title: 'The Crow Boy', stars: [5000, 28000],
       story: 'John Ridgewell is ten years old, and he has the most important job in the village. The wheat is ripe, the harvest is tomorrow, and every crow in Essex has heard about it.',
       how: 'Tap the crows to clack them away. Tap anywhere, as much as you like!' });
     this.build();
@@ -200,9 +200,9 @@ export default class Crows extends Game {
     const wc = c.wh ? '#fff6dc' : '#22232c'; for (let i = 0; i < (this.crows.length > 60 ? 3 : 6); i++) this.fx.add({ pos: c.p.clone().add(v3(rnd(-.3, .3), rnd(0, .3), rnd(-.3, .3))), vel: v3(rnd(-2.4, 2.4), rnd(1, 4), rnd(-2, 2)), life: rnd(1.1, 2.2), size: rnd(.14, .28), col: wc, glow: c.wh ? 1.4 : 1, type: 2, g: 2.4, drag: 2.2, spin: rnd(-4, 4), sway: .8, hold: .4 });
     this.fx.add({ pos: c.p, life: .4, size: .5, size1: 2.4, col: '#ffe9b0', type: 4, a: .55, add: .6 });
     this.chain++; this.chainT = 2.4; const m = Math.min(8, 1 + Math.floor(this.chain / 6)); if (m > this.ui.mult && [3, 5, 8].includes(m)) this.ui.word(m === 3 ? 'Shoo!' : m === 5 ? 'Bravo, John!' : 'What a racket!', 1100); this.ui.combo(m); this.stats.best = Math.max(this.stats.best, m); this.stats.scared++;
-    const base = c.kind === 'white' ? 150 : c.kind === 'mayor' ? 250 : c.kind === 'thief' ? 100 : 10; this.ui.add(base * m, { x: q.x, y: q.y - 20 }, c.kind === 'white' ? 'The white crow!' : c.kind === 'mayor' ? 'The mayor resigns!' : c.kind === 'thief' ? 'Give that back!' : '', base > 10 ? 'gold' : m > 2 ? 'hot' : ''); S.pop(Math.min(10, this.chain % 11), pan);
+    const base = c.kind === 'white' ? 150 : c.kind === 'mayor' ? 250 : c.kind === 'thief' ? 100 : 12; this.ui.add(base * m, { x: q.x, y: q.y - 20 }, c.kind === 'white' ? 'The white crow!' : c.kind === 'mayor' ? 'The mayor resigns!' : c.kind === 'thief' ? 'Give that back!' : '', base > 10 ? 'gold' : m > 2 ? 'hot' : ''); S.pop(Math.min(10, this.chain % 11), pan);
     if (Math.random() < .5) this.caw(pan, rnd(.85, 1.25)); if (c.kind === 'white') { this.eng.slow = .45; this.slowT = .7; S.chime(79, [0, 4, 7, 11, 14]); this.stats.white++; } if (c.kind === 'mayor') { this.stats.mayor = 1; S.chime(67); this.eng.shake = .12; }
-    if (this.hecT < 0) this.broom = Math.min(1, this.broom + 1 / 26);
+    if (this.hecT < 0) this.broom = Math.min(1, this.broom + 1 / 22);
     // startled neighbours follow
     if (!chained || this.chain % 2) for (const o of this.crows) if (o !== c && o.st === 'eat' && o.kind === 'crow' && o.p.distanceTo(c.p) < 1.7) this.queue.push([.13, o, c.p, true]);
   }
@@ -212,10 +212,10 @@ export default class Crows extends Game {
   spawner(dt) {
     const t = this.t; this.spawnT -= dt; const act = this.act, busy = this.crows.filter(c => c.st === 'in' || c.st === 'eat').length;
     const D = this.done, at = (k, s, f) => { if (!D[k] && t > s) { D[k] = 1; f(); } };
-    at('c1', 7, () => this.ui.say('A farm boy got a few pence a week for this. <b>Louder, John!</b>')); at('hare1', 27, () => this.runHare()); at('hare2', 58, () => this.runHare()); at('w1', 31, () => this.spawn({ kind: 'white', wh: 1, z: 15 })); at('w2', 55, () => this.spawn({ kind: 'white', wh: 1, z: 13 })); at('w3', 78, () => this.spawn({ kind: 'white', wh: 2, z: 13 }));
-    at('hat', 24, () => { const p = this.scare.position; this.spawn({ kind: 'thief', tg: v3(p.x, p.y + 2.75, p.z), s: 1.15 }); this.ui.say('Oi! <b>That one is after the scarecrow’s hat.</b>', 3600); });
-    at('mayor', 46, () => { this.spawn({ kind: 'mayor', hp: 6, s: 1.9, tg: this.spot(12.5), D: 4 }); this.ui.say('Good heavens. <b>It’s the Mayor of Crows.</b>', 4200); this.sound.duck(.5, 2); });
-    at('h2', 66, () => this.ui.say('The sun is going down, and John is getting good at this.', 3600));
+    at('c1', 5, () => this.ui.say('A farm boy got a few pence a week for this. <b>Louder, John!</b>')); at('hare1', 19, () => this.runHare()); at('hare2', 40, () => this.runHare()); at('w1', 22, () => this.spawn({ kind: 'white', wh: 1, z: 15 })); at('w2', 37, () => this.spawn({ kind: 'white', wh: 1, z: 13 })); at('w3', 52, () => this.spawn({ kind: 'white', wh: 2, z: 13 }));
+    at('hat', 15.5, () => { const p = this.scare.position; this.spawn({ kind: 'thief', tg: v3(p.x, p.y + 2.75, p.z), s: 1.15 }); this.ui.say('Oi! <b>That one is after the scarecrow’s hat.</b>', 3600); });
+    at('mayor', 29.5, () => { this.spawn({ kind: 'mayor', hp: 6, s: 1.9, tg: this.spot(12.5), D: 4 }); this.ui.say('Good heavens. <b>It’s the Mayor of Crows.</b>', 4200); this.sound.duck(.5, 2); });
+    at('h2', 44.5, () => this.ui.say('The sun is going down, and John is getting good at this.', 3600));
     if (act < 4) { const want = [7, 11, 15, 19][act]; if (this.spawnT <= 0 && busy < want) { const n = act === 0 ? 1 : Math.random() < .35 ? Math.round(rnd(3, 3 + act * 1.3)) : 1; const c0 = this.spot(); for (let i = 0; i < n; i++) { const q = i ? v3(c0.x + rnd(-1.6, 1.6), 0, c0.z + rnd(-1.4, 1.4)) : c0; q.y = H(q.x, q.z) + 1.0; this.spawn({ tg: q, delay: i * .15 }); } this.spawnT = [1.05, .8, .66, .55][act] * (busy < want * .4 ? .45 : 1); } }
     else { at('fl', SEG[4] + .6, () => { this.ui.word('The great flock!', 2200, 'big'); this.ui.say('Every crow in Essex, all at once. <b>Bash away!</b>', 4200); this.sound.duck(.3, 1.6); for (let i = 0; i < 5; i++) setTimeout(() => this.caw(rnd(-1, 1), rnd(.7, 1.3)), i * 160); });
       if (this.spawnT <= 0 && t < T_END - 4 && busy < (HIGH ? 95 : 70)) { const n = Math.round(rnd(4, 8)), side = Math.sin(t * .8), fr = v3(side * 26 + rnd(-4, 4), rnd(17, 25), -62); for (let i = 0; i < n; i++) this.spawn({ from: fr.clone().add(v3(rnd(-6, 6), rnd(-3, 3), rnd(-7, 7))), delay: i * .05, D: rnd(3.4, 5.4) }); this.spawnT = .34; } }
@@ -225,7 +225,7 @@ export default class Crows extends Game {
     const e = this.eng, t = e.time, play = this.state === 'play', S = this.sound; if (this.slowT > 0) { this.slowT -= dt; if (this.slowT <= 0) e.slow = 1; }
     // time of day
     if (play) { const T = this.t; let a = 0; while (a < 4 && T >= SEG[a + 1]) a++; if (a !== this.act) { this.act = a; if (a) { this.playMusic(a); if (a < 4) this.ui.word(ACTS[a], 1300); } } const seq = [M.dawn, M.morn, M.noon, M.gold, M.dusk], mid = i => (SEG[i] + SEG[i + 1]) / 2; let i = 0; while (i < 3 && T > mid(i + 1)) i++; this.at.set(mixMood(seq[i], seq[i + 1], smooth(mid(i), mid(i + 1), T))); this.ui.progress(T / T_END, ACTS[a]); this.spawner(dt); if (T >= T_END) this.end(); }
-    else if (this.state === 'end') { this.endT += dt; this.at.set(mixMood(M.dusk, M.moon, smooth(0, 5.5, this.endT))); if (this.endT > 5.6 && !this.shownEnd) { this.shownEnd = 1; this.results(); } }
+    else if (this.state === 'end') { this.endT += dt; this.at.set(mixMood(M.dusk, M.moon, smooth(0, 4.4, this.endT))); if (this.endT > 4.6 && !this.shownEnd) { this.shownEnd = 1; this.results(); } }
     // camera: a slow breathing drift
     const k = this.state === 'title' ? 1 : 0; this.camT = damp(this.camT ?? k, k, 1.1, dt); const up = this.state === 'end' ? smooth(0, 6, this.endT) : 0; const px = play && !MOBILE ? (this.ptr.x / e.w - .5) : 0; this.pxs = damp(this.pxs || 0, px, 2, dt);
     e.cam.position.set(this.cp.x + Math.sin(t * .13) * .25 + this.pxs * .9 + this.camT * Math.sin(t * .1) * 2.4, this.cp.y - this.camT * 1.9 + Math.sin(t * .19) * .08 + up * .7, this.cp.z + this.camT * 1.2); const L = v3(this.ct.x + this.pxs * .5 - this.camT * .4, this.ct.y + this.camT * 1.4 + up * 5.2, this.ct.z); e.cam.lookAt(L); this.at.place(v3(0, 0, -9)); e.grade.dofN = lerp(3.6, 4.4, this.camT); e.grade.dofF = 200; e.grade.dofA = HIGH ? .8 : 0;
