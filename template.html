@@ -15,6 +15,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Cinzel:wght@400;500&family=Special+Elite&family=VT323&family=IM+Fell+English:ital@1&family=Pinyon+Script&family=La+Belle+Aurore&family=Caveat:wght@500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="stylesheet" href="css/style.css">
+<script>/* hold this page's own animations still while a game is open */(()=>{const raf=window.requestAnimationFrame.bind(window),q=[];window.requestAnimationFrame=f=>window.__still?(q.push(f),0):raf(f);window.__stir=()=>q.splice(0).forEach(f=>raf(f));})();</script>
 </head>
 <body>
 <div id="progress"></div>
@@ -173,6 +174,7 @@
   <p>“Every family is a river with two sources.”</p>
   <p class="small">Where We Come From · The Leeches and the Ridgewells · Christmas 2026</p>
   <a href="#top" class="totop">Back to the beginning ↑</a>
+  <div id="keepsakes"></div>
 </footer>
 
 <script>window.FAMILY = {{DATA}};</script>
@@ -184,5 +186,6 @@
 <script src="js/cameos.js"></script>
 <script src="js/timeline-anim.js"></script>
 <script src="js/lightbox.js"></script>
+<script src="js/eggs.js"></script>
 </body>
 </html>
